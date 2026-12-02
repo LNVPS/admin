@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { HostDiskEditor } from "../components/HostDiskEditor";
 import { Modal } from "../components/Modal";
@@ -464,6 +464,7 @@ function CreateHostModal({
   onSuccess: () => void;
   regions: AdminRegionInfo[];
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -569,8 +570,11 @@ function CreateHostModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Host Name*</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Host Name*
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -580,8 +584,11 @@ function CreateHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">IP Address*</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              IP Address*
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={formData.ip}
               onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
@@ -594,8 +601,11 @@ function CreateHostModal({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Region*</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Region*
+            </label>
             <select
+              id={`${uid}-3`}
               value={formData.region_id}
               onChange={(e) => setFormData({ ...formData, region_id: e.target.value })}
               className=""
@@ -610,8 +620,11 @@ function CreateHostModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Host Type*</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Host Type*
+            </label>
             <select
+              id={`${uid}-4`}
               value={formData.kind}
               onChange={(e) => setFormData({ ...formData, kind: e.target.value })}
               className=""
@@ -624,7 +637,9 @@ function CreateHostModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">API Token*</label>
+          <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+            API Token*
+          </label>
           {formData.kind === "proxmox" ? (
             <ProxmoxTokenInput
               value={formData.api_token}
@@ -633,6 +648,7 @@ function CreateHostModal({
             />
           ) : (
             <input
+              id={`${uid}-5`}
               type="text"
               value={formData.api_token}
               onChange={(e) => setFormData({ ...formData, api_token: e.target.value })}
@@ -645,8 +661,11 @@ function CreateHostModal({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Cores*</label>
+            <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+              CPU Cores*
+            </label>
             <input
+              id={`${uid}-6`}
               type="number"
               min="1"
               value={formData.cpu}
@@ -656,8 +675,11 @@ function CreateHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Memory (GB)*</label>
+            <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+              Memory (GB)*
+            </label>
             <input
+              id={`${uid}-7`}
               type="number"
               min="1"
               value={formData.memory ? Math.round(formData.memory / (1024 * 1024 * 1024)) : 0}
@@ -672,8 +694,11 @@ function CreateHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">VLAN ID</label>
+            <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+              VLAN ID
+            </label>
             <input
+              id={`${uid}-8`}
               type="number"
               value={formData.vlan_id}
               onChange={(e) => setFormData({ ...formData, vlan_id: e.target.value })}
@@ -685,8 +710,11 @@ function CreateHostModal({
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Manufacturer</label>
+            <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+              CPU Manufacturer
+            </label>
             <select
+              id={`${uid}-9`}
               value={formData.cpu_mfg}
               onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}
               className=""
@@ -700,8 +728,11 @@ function CreateHostModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Architecture</label>
+            <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
+              CPU Architecture
+            </label>
             <select
+              id={`${uid}-10`}
               value={formData.cpu_arch}
               onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}
               className=""
@@ -715,8 +746,11 @@ function CreateHostModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Features</label>
+            <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+              CPU Features
+            </label>
             <MultiSelect
+              id={`${uid}-11`}
               options={Object.values(CpuFeature)}
               selected={formData.cpu_features}
               onChange={(features) => setFormData({ ...formData, cpu_features: features })}
@@ -724,8 +758,11 @@ function CreateHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">MTU</label>
+            <label htmlFor={`${uid}-12`} className="block text-xs font-medium text-white mb-2">
+              MTU
+            </label>
             <input
+              id={`${uid}-12`}
               type="number"
               value={formData.mtu}
               onChange={(e) => setFormData({ ...formData, mtu: e.target.value })}
@@ -737,8 +774,11 @@ function CreateHostModal({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">SSH User</label>
+            <label htmlFor={`${uid}-13`} className="block text-xs font-medium text-white mb-2">
+              SSH User
+            </label>
             <input
+              id={`${uid}-13`}
               type="text"
               value={formData.ssh_user}
               onChange={(e) => setFormData({ ...formData, ssh_user: e.target.value })}
@@ -747,8 +787,11 @@ function CreateHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">SSH Key</label>
+            <label htmlFor={`${uid}-14`} className="block text-xs font-medium text-white mb-2">
+              SSH Key
+            </label>
             <textarea
+              id={`${uid}-14`}
               value={formData.ssh_key}
               onChange={(e) => setFormData({ ...formData, ssh_key: e.target.value })}
               className="min-h-[80px]"
@@ -761,8 +804,11 @@ function CreateHostModal({
           <h4 className="text-sm font-medium text-white mb-2">Load Factors</h4>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">CPU Load (%)</label>
+              <label htmlFor={`${uid}-15`} className="block text-xs font-medium text-white mb-2">
+                CPU Load (%)
+              </label>
               <input
+                id={`${uid}-15`}
                 type="number"
                 step="1"
                 min="0"
@@ -778,8 +824,11 @@ function CreateHostModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Memory Load (%)</label>
+              <label htmlFor={`${uid}-16`} className="block text-xs font-medium text-white mb-2">
+                Memory Load (%)
+              </label>
               <input
+                id={`${uid}-16`}
                 type="number"
                 step="1"
                 min="0"
@@ -795,8 +844,11 @@ function CreateHostModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Disk Load (%)</label>
+              <label htmlFor={`${uid}-17`} className="block text-xs font-medium text-white mb-2">
+                Disk Load (%)
+              </label>
               <input
+                id={`${uid}-17`}
                 type="number"
                 step="1"
                 min="0"
@@ -815,8 +867,11 @@ function CreateHostModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Sunset Date</label>
+          <label htmlFor={`${uid}-18`} className="block text-xs font-medium text-white mb-2">
+            Sunset Date
+          </label>
           <input
+            id={`${uid}-18`}
             type="date"
             value={formData.sunset_date}
             onChange={(e) => setFormData({ ...formData, sunset_date: e.target.value })}
@@ -868,6 +923,7 @@ function EditHostModal({
   onSuccess: () => void;
   regions: AdminRegionInfo[];
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   // A marketplace node runs on hardware LNVPS does not own: its address comes
@@ -952,8 +1008,11 @@ function EditHostModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Host Name</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Host Name
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -963,13 +1022,14 @@ function EditHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
               {isNode ? "Tunnel Address" : "IP Address"}
             </label>
             {isNode ? (
               <p className="text-sm text-gray-300 font-mono py-2">{host.ip || "not allocated yet"}</p>
             ) : (
               <input
+                id={`${uid}-2`}
                 type="text"
                 value={formData.ip}
                 onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
@@ -983,8 +1043,11 @@ function EditHostModal({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Region</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Region
+            </label>
             <select
+              id={`${uid}-3`}
               value={formData.region_id}
               onChange={(e) => setFormData({ ...formData, region_id: e.target.value })}
               className=""
@@ -999,13 +1062,15 @@ function EditHostModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Host Type</label>
+            <span className="block text-xs font-medium text-white mb-2">Host Type</span>
             <p className="text-sm text-gray-300 py-2">{host.kind}</p>
           </div>
         </div>
 
         <div className={isNode ? "hidden" : undefined}>
-          <label className="block text-xs font-medium text-white mb-2">API Token</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            API Token
+          </label>
           {formData.kind === "proxmox" ? (
             <ProxmoxTokenInput
               value={formData.api_token}
@@ -1013,6 +1078,7 @@ function EditHostModal({
             />
           ) : (
             <input
+              id={`${uid}-4`}
               type="text"
               value={formData.api_token}
               onChange={(e) => setFormData({ ...formData, api_token: e.target.value })}
@@ -1025,8 +1091,11 @@ function EditHostModal({
 
         <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${isNode ? "hidden" : ""}`}>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">VLAN ID</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              VLAN ID
+            </label>
             <input
+              id={`${uid}-5`}
               type="number"
               value={formData.vlan_id}
               onChange={(e) => setFormData({ ...formData, vlan_id: e.target.value })}
@@ -1035,8 +1104,11 @@ function EditHostModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">MTU</label>
+            <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+              MTU
+            </label>
             <input
+              id={`${uid}-6`}
               type="number"
               value={formData.mtu}
               onChange={(e) => setFormData({ ...formData, mtu: e.target.value })}
@@ -1048,7 +1120,7 @@ function EditHostModal({
 
         {isNode ? (
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU</label>
+            <span className="block text-xs font-medium text-white mb-2">CPU</span>
             <p className="text-sm text-gray-300">
               {[host.cpu_mfg, host.cpu_arch].filter(Boolean).join(" ") || "not reported yet"}
             </p>
@@ -1062,8 +1134,11 @@ function EditHostModal({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">CPU Manufacturer</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                CPU Manufacturer
+              </label>
               <select
+                id={`${uid}-7`}
                 value={formData.cpu_mfg}
                 onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}
                 className=""
@@ -1077,8 +1152,11 @@ function EditHostModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">CPU Architecture</label>
+              <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+                CPU Architecture
+              </label>
               <select
+                id={`${uid}-8`}
                 value={formData.cpu_arch}
                 onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}
                 className=""
@@ -1092,8 +1170,11 @@ function EditHostModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">CPU Features</label>
+              <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+                CPU Features
+              </label>
               <MultiSelect
+                id={`${uid}-9`}
                 options={Object.values(CpuFeature)}
                 selected={formData.cpu_features}
                 onChange={(features) => setFormData({ ...formData, cpu_features: features })}
@@ -1105,8 +1186,11 @@ function EditHostModal({
 
         <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${isNode ? "hidden" : ""}`}>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">SSH User</label>
+            <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
+              SSH User
+            </label>
             <input
+              id={`${uid}-10`}
               type="text"
               value={formData.ssh_user}
               onChange={(e) => setFormData({ ...formData, ssh_user: e.target.value })}
@@ -1116,8 +1200,11 @@ function EditHostModal({
             {host.ssh_key_configured && <p className="text-xs text-green-400 mt-1">SSH key is configured</p>}
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">SSH Key</label>
+            <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+              SSH Key
+            </label>
             <textarea
+              id={`${uid}-11`}
               value={formData.ssh_key}
               onChange={(e) => setFormData({ ...formData, ssh_key: e.target.value })}
               className="min-h-[80px]"
@@ -1131,8 +1218,11 @@ function EditHostModal({
           <h4 className="text-sm font-medium text-white mb-2">Load Factors</h4>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">CPU Load (%)</label>
+              <label htmlFor={`${uid}-12`} className="block text-xs font-medium text-white mb-2">
+                CPU Load (%)
+              </label>
               <input
+                id={`${uid}-12`}
                 type="number"
                 step="1"
                 min="0"
@@ -1148,8 +1238,11 @@ function EditHostModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Memory Load (%)</label>
+              <label htmlFor={`${uid}-13`} className="block text-xs font-medium text-white mb-2">
+                Memory Load (%)
+              </label>
               <input
+                id={`${uid}-13`}
                 type="number"
                 step="1"
                 min="0"
@@ -1165,8 +1258,11 @@ function EditHostModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Disk Load (%)</label>
+              <label htmlFor={`${uid}-14`} className="block text-xs font-medium text-white mb-2">
+                Disk Load (%)
+              </label>
               <input
+                id={`${uid}-14`}
                 type="number"
                 step="1"
                 min="0"
@@ -1185,8 +1281,11 @@ function EditHostModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Sunset Date</label>
+          <label htmlFor={`${uid}-15`} className="block text-xs font-medium text-white mb-2">
+            Sunset Date
+          </label>
           <input
+            id={`${uid}-15`}
             type="date"
             value={formData.sunset_date}
             onChange={(e) => setFormData({ ...formData, sunset_date: e.target.value })}
@@ -1236,6 +1335,7 @@ function ImportVmModal({
   host: AdminHostInfo;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error } = useToast();
   const [loading, setLoading] = useState(false);
@@ -1331,12 +1431,18 @@ function ImportVmModal({
           <form onSubmit={handleImport} className="space-y-4">
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <label className="block text-xs font-medium text-white">Select VM to import *</label>
+                <span id={`${uid}-1`} className="block text-xs font-medium text-white">
+                  Select VM to import *
+                </span>
                 <button type="button" onClick={discover} className="text-xs text-blue-400 hover:underline">
                   {discovering ? "Refreshing..." : "Refresh"}
                 </button>
               </div>
-              <div className="max-h-64 overflow-y-auto rounded-md border border-gray-700">
+              <div
+                role="radiogroup"
+                aria-labelledby={`${uid}-1`}
+                className="max-h-64 overflow-y-auto rounded-md border border-gray-700"
+              >
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-gray-800 text-left text-xs uppercase tracking-wider text-gray-400">
                     <tr>
@@ -1390,11 +1496,11 @@ function ImportVmModal({
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-medium text-white">
+              <label htmlFor={`${uid}-2`} className="mb-2 block text-xs font-medium text-white">
                 <UserIcon className="mr-2 inline h-4 w-4" />
                 Assign to User *
               </label>
-              <select value={userId} onChange={(e) => setUserId(e.target.value)} required>
+              <select id={`${uid}-2`} value={userId} onChange={(e) => setUserId(e.target.value)} required>
                 <option value="">Select a user...</option>
                 {users.map((user) => (
                   <option key={user.id} value={user.id}>
@@ -1405,8 +1511,11 @@ function ImportVmModal({
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-medium text-white">Reason (optional)</label>
+              <label htmlFor={`${uid}-3`} className="mb-2 block text-xs font-medium text-white">
+                Reason (optional)
+              </label>
               <input
+                id={`${uid}-3`}
                 type="text"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}

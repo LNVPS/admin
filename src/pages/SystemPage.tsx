@@ -1,5 +1,5 @@
 import { Cog6ToothIcon, GlobeAltIcon, KeyIcon, ServerIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Card, DetailList, DetailRow } from "../components/Card";
 import { Modal } from "../components/Modal";
@@ -16,6 +16,7 @@ interface SystemSettings {
 }
 
 export function SystemPage() {
+  const uid = useId();
   const [settings, setSettings] = useState<SystemSettings>({
     apiUrl: "https://api.lnvps.com",
     defaultRegion: "us-east",
@@ -137,12 +138,15 @@ export function SystemPage() {
             {typeof settings[editingKey] === "boolean" ? (
               <div className="flex items-center space-x-2">
                 <input
+                  id={`${uid}-1`}
                   type="checkbox"
                   checked={editValue}
                   onChange={(e) => setEditValue(e.target.checked)}
                   className="h-4 w-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
                 />
-                <label className="text-sm text-gray-300">Enabled</label>
+                <label htmlFor={`${uid}-1`} className="text-sm text-gray-300">
+                  Enabled
+                </label>
               </div>
             ) : Array.isArray(settings[editingKey]) ? (
               <textarea

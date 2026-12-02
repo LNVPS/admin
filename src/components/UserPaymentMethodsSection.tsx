@@ -1,5 +1,5 @@
 import { CreditCardIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useToast } from "../hooks/useToast";
 import { useUserRoles } from "../hooks/useUserRoles";
@@ -177,6 +177,7 @@ function EditUserPaymentMethodModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: showError } = useToast();
   const [loading, setLoading] = useState(false);
@@ -208,8 +209,11 @@ function EditUserPaymentMethodModal({
     <Modal isOpen={true} onClose={onClose} title="Edit Payment Method">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Label</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Label
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}

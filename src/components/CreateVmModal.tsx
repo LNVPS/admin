@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import type {
   AdminCreateCustomVmRequest,
@@ -83,6 +83,7 @@ const inputClass =
   "w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:border-blue-500";
 
 export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: CreateVmModalProps) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -321,11 +322,12 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* User Selection */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-2">
                 <UserIcon className="h-4 w-4 inline mr-2" />
                 Target User *
               </label>
               <select
+                id={`${uid}-1`}
                 value={formData.user_id}
                 onChange={(e) => setField("user_id", e.target.value)}
                 className={inputClass}
@@ -347,11 +349,12 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
             {mode === "template" ? (
               /* Template Selection */
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-2">
                   <ComputerDesktopIcon className="h-4 w-4 inline mr-2" />
                   VM Template *
                 </label>
                 <select
+                  id={`${uid}-2`}
                   value={formData.template_id}
                   onChange={(e) => setField("template_id", e.target.value)}
                   className={inputClass}
@@ -373,11 +376,12 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
               <>
                 {/* Custom pricing plan */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-2">
                     <CurrencyDollarIcon className="h-4 w-4 inline mr-2" />
                     Custom Pricing Plan *
                   </label>
                   <select
+                    id={`${uid}-3`}
                     value={formData.pricing_id}
                     onChange={(e) => setField("pricing_id", e.target.value)}
                     className={inputClass}
@@ -414,8 +418,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                 {/* Spec */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">vCPU Cores *</label>
+                    <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-2">
+                      vCPU Cores *
+                    </label>
                     <input
+                      id={`${uid}-4`}
                       type="number"
                       min={1}
                       value={formData.cpu}
@@ -425,8 +432,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Memory (GiB) *</label>
+                    <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-2">
+                      Memory (GiB) *
+                    </label>
                     <input
+                      id={`${uid}-5`}
                       type="number"
                       min={1}
                       value={formData.memory_gib}
@@ -436,8 +446,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Disk Size (GiB) *</label>
+                    <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-2">
+                      Disk Size (GiB) *
+                    </label>
                     <input
+                      id={`${uid}-6`}
                       type="number"
                       min={1}
                       value={formData.disk_gib}
@@ -448,8 +461,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">Disk Type *</label>
+                      <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-2">
+                        Disk Type *
+                      </label>
                       <select
+                        id={`${uid}-7`}
                         value={formData.disk_type}
                         onChange={(e) => setField("disk_type", e.target.value as DiskType)}
                         className={inputClass}
@@ -462,8 +478,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">Interface *</label>
+                      <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-2">
+                        Interface *
+                      </label>
                       <select
+                        id={`${uid}-8`}
                         value={formData.disk_interface}
                         onChange={(e) => setField("disk_interface", e.target.value as DiskInterface)}
                         className={inputClass}
@@ -481,8 +500,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                 {/* IP counts */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">IPv4 Addresses</label>
+                    <label htmlFor={`${uid}-9`} className="block text-sm font-medium text-gray-300 mb-2">
+                      IPv4 Addresses
+                    </label>
                     <input
+                      id={`${uid}-9`}
                       type="number"
                       min={selectedPricing?.min_ip4 ?? 0}
                       max={selectedPricing?.max_ip4}
@@ -492,8 +514,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">IPv6 Addresses</label>
+                    <label htmlFor={`${uid}-10`} className="block text-sm font-medium text-gray-300 mb-2">
+                      IPv6 Addresses
+                    </label>
                     <input
+                      id={`${uid}-10`}
                       type="number"
                       min={selectedPricing?.min_ip6 ?? 0}
                       max={selectedPricing?.max_ip6}
@@ -503,8 +528,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Monthly Transfer (GB)</label>
+                    <label htmlFor={`${uid}-11`} className="block text-sm font-medium text-gray-300 mb-2">
+                      Monthly Transfer (GB)
+                    </label>
                     <input
+                      id={`${uid}-11`}
                       type="number"
                       min={selectedPricing?.min_transfer_gb ?? 0}
                       max={selectedPricing?.max_transfer_gb}
@@ -520,8 +548,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Network Speed (Mbit/s)</label>
+                    <label htmlFor={`${uid}-12`} className="block text-sm font-medium text-gray-300 mb-2">
+                      Network Speed (Mbit/s)
+                    </label>
                     <input
+                      id={`${uid}-12`}
                       type="number"
                       min={selectedPricing?.min_network_mbps ?? 0}
                       max={selectedPricing?.max_network_mbps}
@@ -555,8 +586,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                       </p>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-300 mb-2">CPU Manufacturer</label>
+                          <label htmlFor={`${uid}-13`} className="block text-sm font-medium text-gray-300 mb-2">
+                            CPU Manufacturer
+                          </label>
                           <input
+                            id={`${uid}-13`}
                             type="text"
                             value={formData.cpu_mfg}
                             onChange={(e) => setField("cpu_mfg", e.target.value)}
@@ -565,8 +599,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-300 mb-2">CPU Architecture</label>
+                          <label htmlFor={`${uid}-14`} className="block text-sm font-medium text-gray-300 mb-2">
+                            CPU Architecture
+                          </label>
                           <input
+                            id={`${uid}-14`}
                             type="text"
                             value={formData.cpu_arch}
                             onChange={(e) => setField("cpu_arch", e.target.value)}
@@ -576,10 +613,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                         </div>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label htmlFor={`${uid}-15`} className="block text-sm font-medium text-gray-300 mb-2">
                           Required CPU Features (comma separated)
                         </label>
                         <input
+                          id={`${uid}-15`}
                           type="text"
                           value={formData.cpu_feature}
                           onChange={(e) => setField("cpu_feature", e.target.value)}
@@ -595,11 +633,12 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
 
             {/* OS Image Selection */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor={`${uid}-16`} className="block text-sm font-medium text-gray-300 mb-2">
                 <CommandLineIcon className="h-4 w-4 inline mr-2" />
                 OS Image *
               </label>
               <select
+                id={`${uid}-16`}
                 value={formData.image_id}
                 onChange={(e) => setField("image_id", e.target.value)}
                 className={inputClass}
@@ -621,7 +660,7 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
 
             {/* SSH Key Selection */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor={`${uid}-17`} className="block text-sm font-medium text-gray-300 mb-2">
                 <KeyIcon className="h-4 w-4 inline mr-2" />
                 SSH Key *
               </label>
@@ -631,6 +670,7 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
                 </div>
               ) : sshKeys.length > 0 ? (
                 <select
+                  id={`${uid}-17`}
                   value={formData.ssh_key_id}
                   onChange={(e) => setField("ssh_key_id", e.target.value)}
                   className={inputClass}
@@ -666,8 +706,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
 
             {/* Referral Code (Optional) */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Referral Code (Optional)</label>
+              <label htmlFor={`${uid}-18`} className="block text-sm font-medium text-gray-300 mb-2">
+                Referral Code (Optional)
+              </label>
               <input
+                id={`${uid}-18`}
                 type="text"
                 value={formData.ref_code}
                 onChange={(e) => setField("ref_code", e.target.value)}
@@ -678,8 +721,11 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
 
             {/* Reason (Optional) */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Admin Reason (Optional)</label>
+              <label htmlFor={`${uid}-19`} className="block text-sm font-medium text-gray-300 mb-2">
+                Admin Reason (Optional)
+              </label>
               <textarea
+                id={`${uid}-19`}
                 value={formData.reason}
                 onChange={(e) => setField("reason", e.target.value)}
                 placeholder="Enter reason for creating this VM (for audit trail)"

@@ -10,6 +10,7 @@ import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
 import {
+  type AdminApi,
   type AdminCostPlanInfo,
   type AdminRegionInfo,
   type AdminVmTemplateInfo,
@@ -450,7 +451,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
       };
 
       if (isEdit) {
-        const updates: any = {
+        const updates: Parameters<AdminApi["updateVmTemplate"]>[1] = {
           name: formData.name,
           enabled: formData.enabled,
           expires: formData.expires || null,
@@ -474,7 +475,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
         };
         await adminApi.updateVmTemplate(template?.id, updates);
       } else {
-        const data: any = {
+        const data: Parameters<AdminApi["createVmTemplate"]>[0] = {
           name: formData.name,
           enabled: formData.enabled,
           expires: formData.expires || null,
@@ -503,7 +504,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
 
         // Only include resource limits if set
         for (const [k, v] of Object.entries(resourceLimits)) {
-          if (v !== null) data[k] = v;
+          if (v !== null) Object.assign(data, { [k]: v });
         }
 
         await adminApi.createVmTemplate(data);

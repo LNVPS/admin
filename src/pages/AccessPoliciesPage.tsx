@@ -1,5 +1,5 @@
 import { KeyIcon, PencilIcon, PlusIcon, ServerIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { PaginatedTable } from "../components/PaginatedTable";
@@ -209,13 +209,7 @@ function CreateAccessPolicyModal({
     interface: "",
   });
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchRouters();
-    }
-  }, [isOpen]);
-
-  const fetchRouters = async () => {
+  const fetchRouters = useCallback(async () => {
     setLoadingRouters(true);
     try {
       const result = await adminApi.getRouters();
@@ -225,7 +219,13 @@ function CreateAccessPolicyModal({
     } finally {
       setLoadingRouters(false);
     }
-  };
+  }, [adminApi]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchRouters();
+    }
+  }, [isOpen, fetchRouters]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -358,13 +358,7 @@ function EditAccessPolicyModal({
     interface: policy.interface || "",
   });
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchRouters();
-    }
-  }, [isOpen]);
-
-  const fetchRouters = async () => {
+  const fetchRouters = useCallback(async () => {
     setLoadingRouters(true);
     try {
       const result = await adminApi.getRouters();
@@ -374,7 +368,13 @@ function EditAccessPolicyModal({
     } finally {
       setLoadingRouters(false);
     }
-  };
+  }, [adminApi]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchRouters();
+    }
+  }, [isOpen, fetchRouters]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -20,7 +20,7 @@ import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useToast } from "../hooks/useToast";
-import type { AdminHostInfo, AdminRegionInfo, AdminUnmanagedVm, AdminUserInfo } from "../lib/api";
+import type { AdminApi, AdminHostInfo, AdminRegionInfo, AdminUnmanagedVm, AdminUserInfo } from "../lib/api";
 import { CpuArch, CpuFeature, CpuMfg } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 import { formatBytes } from "../utils/formatBytes";
@@ -72,7 +72,7 @@ export function HostsPage() {
         setRegions(response.data);
       })
       .catch(console.error);
-  }, []);
+  }, [adminApi]);
 
   const handleEdit = (host: AdminHostInfo) => {
     setSelectedHost(host);
@@ -494,7 +494,7 @@ function CreateHostModal({
     setLoading(true);
 
     try {
-      const hostData: any = {
+      const hostData: Parameters<AdminApi["createHost"]>[0] = {
         name: formData.name,
         ip: formData.ip,
         api_token: formData.api_token,
@@ -957,7 +957,7 @@ function EditHostModal({
     setLoading(true);
 
     try {
-      const updates: any = {
+      const updates: Parameters<AdminApi["updateHost"]>[1] = {
         name: formData.name || undefined,
         region_id: parseInt(formData.region_id, 10) || undefined,
         sunset_date: formData.sunset_date ? new Date(formData.sunset_date).toISOString() : null,
@@ -1349,25 +1349,25 @@ function ImportVmModal({
   const [userId, setUserId] = useState("");
   const [reason, setReason] = useState("");
 
-  // Load users once when opened
+  const openHostId = isOpen ? host.id : null;
+
   useEffect(() => {
     if (!isOpen) return;
     adminApi
       .getUsers({ limit: 1000 })
       .then((res) => setUsers(res.data))
       .catch((err) => console.error("Failed to load users:", err));
-  }, [isOpen]);
+  }, [isOpen, adminApi]);
 
-  // Reset state when reopened for a different host
   useEffect(() => {
-    if (isOpen) {
+    if (openHostId !== null) {
       setUnmanaged(null);
       setSelectedVmId(null);
       setUserId("");
       setReason("");
       setDiscoverError(null);
     }
-  }, [isOpen, host.id]);
+  }, [openHostId]);
 
   const discover = async () => {
     setDiscovering(true);

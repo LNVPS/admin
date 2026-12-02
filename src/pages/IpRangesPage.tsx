@@ -7,7 +7,7 @@ import {
   TrashIcon,
   WifiIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
@@ -392,13 +392,7 @@ function CreateIpRangeModal({
     forward_zone_id: "",
   });
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchData();
-    }
-  }, [isOpen]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoadingData(true);
     try {
       const [regionsResult, accessPoliciesResult, dnsServersResult] = await Promise.all([
@@ -414,7 +408,13 @@ function CreateIpRangeModal({
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [adminApi]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchData();
+    }
+  }, [isOpen, fetchData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -698,13 +698,7 @@ function EditIpRangeModal({
     forward_zone_id: ipRange.forward_zone_id || "",
   });
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchData();
-    }
-  }, [isOpen]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoadingData(true);
     try {
       const [regionsResult, accessPoliciesResult, dnsServersResult] = await Promise.all([
@@ -720,7 +714,13 @@ function EditIpRangeModal({
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [adminApi]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchData();
+    }
+  }, [isOpen, fetchData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -972,18 +972,13 @@ function FreeIpsModal({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [freeIps, setFreeIps] = useState<string[]>([]);
+  const ipRangeId = ipRange.id;
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchFreeIps();
-    }
-  }, [isOpen, ipRange.id]);
-
-  const fetchFreeIps = async () => {
+  const fetchFreeIps = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const ips = await adminApi.getFreeIps(ipRange.id);
+      const ips = await adminApi.getFreeIps(ipRangeId);
       setFreeIps(ips);
     } catch (err) {
       console.error("Failed to fetch free IPs:", err);
@@ -991,7 +986,13 @@ function FreeIpsModal({
     } finally {
       setLoading(false);
     }
-  };
+  }, [adminApi, ipRangeId]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchFreeIps();
+    }
+  }, [isOpen, fetchFreeIps]);
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={`Free IPs in ${ipRange.cidr}`} size="lg">

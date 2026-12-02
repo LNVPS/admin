@@ -732,7 +732,7 @@ function CreateLineItemModal({
     setError(null);
 
     try {
-      let configuration: Record<string, any> | undefined;
+      let configuration: Record<string, unknown> | undefined;
       if (formData.configuration.trim()) {
         try {
           configuration = JSON.parse(formData.configuration);
@@ -905,7 +905,7 @@ function EditLineItemModal({
     setError(null);
 
     try {
-      let configuration: Record<string, any> | undefined;
+      let configuration: Record<string, unknown> | undefined;
       if (formData.configuration.trim()) {
         try {
           configuration = JSON.parse(formData.configuration);

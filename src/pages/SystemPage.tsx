@@ -30,7 +30,7 @@ export function SystemPage() {
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingKey, setEditingKey] = useState<keyof SystemSettings | null>(null);
-  const [editValue, setEditValue] = useState<any>(null);
+  const [editValue, setEditValue] = useState<SystemSettings[keyof SystemSettings] | null>(null);
 
   const handleEdit = (key: keyof SystemSettings) => {
     setEditingKey(key);
@@ -83,7 +83,7 @@ export function SystemPage() {
     },
   ];
 
-  const renderValue = (_key: keyof SystemSettings, value: any) => {
+  const renderValue = (_key: keyof SystemSettings, value: SystemSettings[keyof SystemSettings]) => {
     if (typeof value === "boolean") {
       return value ? <span className="text-green-500">Enabled</span> : <span className="text-red-500">Disabled</span>;
     }
@@ -140,7 +140,7 @@ export function SystemPage() {
                 <input
                   id={`${uid}-1`}
                   type="checkbox"
-                  checked={editValue}
+                  checked={editValue === true}
                   onChange={(e) => setEditValue(e.target.checked)}
                   className="h-4 w-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
                 />
@@ -150,7 +150,7 @@ export function SystemPage() {
               </div>
             ) : Array.isArray(settings[editingKey]) ? (
               <textarea
-                value={editValue.join("\n")}
+                value={Array.isArray(editValue) ? editValue.join("\n") : ""}
                 onChange={(e) => setEditValue(e.target.value.split("\n"))}
                 rows={4}
                 className="w-full rounded-md border-gray-600 bg-gray-700 text-white"
@@ -158,7 +158,7 @@ export function SystemPage() {
             ) : (
               <input
                 type={typeof settings[editingKey] === "number" ? "number" : "text"}
-                value={editValue}
+                value={Array.isArray(editValue) || typeof editValue === "boolean" ? "" : (editValue ?? "")}
                 onChange={(e) =>
                   setEditValue(typeof settings[editingKey] === "number" ? parseInt(e.target.value, 10) : e.target.value)
                 }

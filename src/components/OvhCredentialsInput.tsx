@@ -15,6 +15,18 @@ interface CredentialsParts {
   consumerKey: string;
 }
 
+const parseOvhCredentials = (credentials: string): CredentialsParts | null => {
+  const parts = credentials.split(":");
+  if (parts.length === 3) {
+    return {
+      applicationKey: parts[0],
+      applicationSecret: parts[1],
+      consumerKey: parts[2],
+    };
+  }
+  return null;
+};
+
 export function OvhCredentialsInput({
   value,
   onChange,
@@ -38,19 +50,6 @@ export function OvhCredentialsInput({
       }
     }
   }, [value]);
-
-  const parseOvhCredentials = (credentials: string): CredentialsParts | null => {
-    // Format: APPLICATION_KEY:APPLICATION_SECRET:CONSUMER_KEY
-    const parts = credentials.split(":");
-    if (parts.length === 3) {
-      return {
-        applicationKey: parts[0],
-        applicationSecret: parts[1],
-        consumerKey: parts[2],
-      };
-    }
-    return null;
-  };
 
   const buildCredentials = (parts: CredentialsParts): string => {
     if (parts.applicationKey && parts.applicationSecret && parts.consumerKey) {

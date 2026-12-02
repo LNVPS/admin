@@ -12,6 +12,7 @@ import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedCompanies } from "../hooks/useCachedCompanies";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type { AdminSubscriptionInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 import { formatCurrency } from "../utils/currency";
@@ -37,7 +38,7 @@ export function SubscriptionsPage() {
   });
 
   // Mirror a filter into the URL so a filtered list is shareable / deep-linkable.
-  const syncParam = (key: string, value: string) => {
+  const syncParam = useStableCallback((key: string, value: string) => {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
@@ -47,7 +48,7 @@ export function SubscriptionsPage() {
       },
       { replace: true },
     );
-  };
+  });
 
   const handleFilterChange = (key: keyof typeof filters, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -61,8 +62,7 @@ export function SubscriptionsPage() {
       syncParam("search", searchInput);
     }, 300);
     return () => clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInput]);
+  }, [searchInput, syncParam]);
 
   const clearFilters = () => {
     setFilters({ user_id: "", search: "", show_inactive: "", auto_renewal: "" });

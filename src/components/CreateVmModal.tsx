@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import type {
   AdminCreateCustomVmRequest,
@@ -100,27 +100,7 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
 
   const [formData, setFormData] = useState<FormData>(() => emptyForm(preselectedUser));
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchData();
-      setFormData(emptyForm(preselectedUser));
-      setMode("template");
-      setShowAdvanced(false);
-      setError(null);
-    }
-  }, [isOpen, preselectedUser]);
-
-  useEffect(() => {
-    // Load SSH keys when user changes
-    if (formData.user_id) {
-      loadSshKeys(parseInt(formData.user_id, 10));
-    } else {
-      setSshKeys([]);
-      setFormData((prev) => ({ ...prev, ssh_key_id: "" }));
-    }
-  }, [formData.user_id]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoadingData(true);
       setError(null);
@@ -142,19 +122,42 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [adminApi]);
 
-  const loadSshKeys = async (userId: number) => {
-    try {
-      const keys = await adminApi.getUserSshKeys(userId);
-      setSshKeys(keys);
-    } catch (err) {
-      // The admin router does not expose an SSH-key listing endpoint yet, so a
-      // failure here is expected — the form falls back to a manual id input.
-      console.error("Failed to load SSH keys:", err);
-      setSshKeys([]);
+  const loadSshKeys = useCallback(
+    async (userId: number) => {
+      try {
+        const keys = await adminApi.getUserSshKeys(userId);
+        setSshKeys(keys);
+      } catch (err) {
+        // The admin router does not expose an SSH-key listing endpoint yet, so a
+        // failure here is expected — the form falls back to a manual id input.
+        console.error("Failed to load SSH keys:", err);
+        setSshKeys([]);
+      }
+    },
+    [adminApi],
+  );
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchData();
+      setFormData(emptyForm(preselectedUser));
+      setMode("template");
+      setShowAdvanced(false);
+      setError(null);
     }
-  };
+  }, [isOpen, preselectedUser, fetchData]);
+
+  useEffect(() => {
+    // Load SSH keys when user changes
+    if (formData.user_id) {
+      loadSshKeys(parseInt(formData.user_id, 10));
+    } else {
+      setSshKeys([]);
+      setFormData((prev) => ({ ...prev, ssh_key_id: "" }));
+    }
+  }, [formData.user_id, loadSshKeys]);
 
   const setField = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setFormData((prev) => ({ ...prev, [key]: value }));

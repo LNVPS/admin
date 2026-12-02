@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { useEffect, useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
-import { type AdminUserInfo, getAllCountries } from "../lib/api";
+import { type AdminApi, type AdminUserInfo, getAllCountries } from "../lib/api";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 
@@ -83,7 +83,7 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
     setLoading(true);
 
     try {
-      const updates: any = {
+      const updates: Parameters<AdminApi["updateUser"]>[1] = {
         email: formData.email || undefined,
         contact_nip17: formData.contact_nip17,
         contact_email: formData.contact_email,

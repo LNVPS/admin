@@ -12,6 +12,7 @@ import { useUserRoles } from "../hooks/useUserRoles";
 import type { AdminDiscountInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 import { toastService } from "../services/toastService";
+import { rowClickHandler } from "../utils/rowClick";
 
 /** `<input type="datetime-local">` value for an ISO date, in the browser's local zone. */
 function toLocalDateTimeValue(date: Date): string {
@@ -126,7 +127,11 @@ export function DiscountsPage() {
     const notStarted = new Date(d.valid_from).getTime() > now;
     const expired = d.valid_to != null && new Date(d.valid_to).getTime() <= now;
     return (
-      <tr key={d.id || index} className="cursor-pointer" onClick={() => navigate(`/discounts/${d.id}`)}>
+      <tr
+        key={d.id || index}
+        className="cursor-pointer"
+        onClick={rowClickHandler(() => navigate(`/discounts/${d.id}`))}
+      >
         <td className="whitespace-nowrap align-top text-slate-400">{d.id}</td>
         <td className="align-top">
           <div className="min-w-0 max-w-[14rem]">
@@ -195,7 +200,7 @@ export function DiscountsPage() {
             {d.active ? (expired ? "ACTIVE (expired)" : exhausted ? "ACTIVE (exhausted)" : "ACTIVE") : "INACTIVE"}
           </span>
         </td>
-        <td className="text-right align-top" role="presentation" onClick={(e) => e.stopPropagation()}>
+        <td className="text-right align-top">
           <div className="flex justify-end space-x-2">
             <Button
               size="sm"

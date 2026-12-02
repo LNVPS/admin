@@ -9,7 +9,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { ErrorState } from "../components/ErrorState";
@@ -18,7 +18,7 @@ import { PaginatedTable } from "../components/PaginatedTable";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useToast } from "../hooks/useToast";
-import type { AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
+import type { AdminApi, AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 
 export function IpAddressDetailsPage() {
@@ -63,13 +63,7 @@ export function IpAddressDetailsPage() {
     }
   };
 
-  useEffect(() => {
-    if (decodedIp) {
-      loadIpDetails();
-    }
-  }, [decodedIp]);
-
-  const loadIpDetails = async () => {
+  const loadIpDetails = useCallback(async () => {
     if (!decodedIp) return;
 
     setLoading(true);
@@ -103,7 +97,13 @@ export function IpAddressDetailsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [adminApi, decodedIp]);
+
+  useEffect(() => {
+    if (decodedIp) {
+      loadIpDetails();
+    }
+  }, [decodedIp, loadIpDetails]);
 
   const renderAssignmentHeader = () => (
     <>
@@ -421,7 +421,7 @@ function EditIpAssignmentModal({
     setError(null);
 
     try {
-      const updates: any = {};
+      const updates: Parameters<AdminApi["updateVmIpAssignment"]>[1] = {};
 
       if (formData.ip !== assignment.ip) {
         updates.ip = formData.ip;

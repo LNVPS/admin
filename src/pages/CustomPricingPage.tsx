@@ -278,7 +278,7 @@ export function CustomPricingPage() {
     );
   };
 
-  const apiCall = async (params: any) => {
+  const apiCall = async (params: { limit: number; offset: number }) => {
     const result = await adminApi.getCustomPricing(params);
     result.data.sort((a, b) => b.id - a.id);
     return result;

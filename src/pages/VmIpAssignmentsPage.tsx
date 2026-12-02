@@ -1,5 +1,5 @@
 import { GlobeAltIcon, PencilIcon, ServerIcon, TrashIcon } from "@heroicons/react/24/outline";
-import React, { useId, useState } from "react";
+import React, { useCallback, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
 import { countActiveFilters, FilterBar, FilterButton, type FilterField } from "../components/FilterBar";
@@ -8,7 +8,7 @@ import { PaginatedTable } from "../components/PaginatedTable";
 import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
-import type { AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
+import type { AdminApi, AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 
 export function VmIpAssignmentsPage() {
@@ -31,7 +31,7 @@ export function VmIpAssignmentsPage() {
     setRefreshTrigger((prev) => prev + 1);
   };
 
-  const loadIpRanges = async () => {
+  const loadIpRanges = useCallback(async () => {
     try {
       const [ipRangesResult, regionsResult] = await Promise.all([
         adminApi.getIpRanges({ limit: 1000 }),
@@ -42,14 +42,14 @@ export function VmIpAssignmentsPage() {
     } catch (error) {
       console.error("Failed to load data:", error);
     }
-  };
+  }, [adminApi]);
 
   React.useEffect(() => {
     loadIpRanges();
-  }, []);
+  }, [loadIpRanges]);
 
   const getApiFilters = () => {
-    const apiFilters: any = {};
+    const apiFilters: NonNullable<Parameters<AdminApi["getVmIpAssignments"]>[0]> & { region_id?: number } = {};
     if (filters.vm_id) apiFilters.vm_id = parseInt(filters.vm_id, 10);
     if (filters.ip_range_id) apiFilters.ip_range_id = parseInt(filters.ip_range_id, 10);
     if (filters.region_id) apiFilters.region_id = parseInt(filters.region_id, 10);

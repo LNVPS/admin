@@ -8,7 +8,7 @@ import {
   TrashIcon,
 } from "@heroicons/react/24/outline";
 import * as React from "react";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AccountTypeBadge } from "../components/AccountTypeBadge";
 import { Button } from "../components/Button";
@@ -738,7 +738,7 @@ function AddRoleModal({
   const [loadingData, setLoadingData] = useState(true);
 
   // Load available roles and current user roles
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       setLoadingData(true);
       const [allRolesResponse, currentUserRoles] = await Promise.all([
@@ -753,7 +753,7 @@ function AddRoleModal({
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [adminApi, user.id]);
 
   // Load data when modal opens
   React.useEffect(() => {
@@ -761,7 +761,7 @@ function AddRoleModal({
       loadData();
       setSelectedRoleId(null);
     }
-  }, [isOpen]);
+  }, [isOpen, loadData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

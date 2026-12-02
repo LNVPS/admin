@@ -17,12 +17,15 @@ import { Modal } from "../components/Modal";
 import { StatusBadge } from "../components/StatusBadge";
 import { useJobHistory } from "../hooks/useJobHistory";
 import { confirmDialog } from "../services/confirmService";
+import type { JobStatus } from "../services/jobFeedbackService";
 import type { JobHistoryEntry } from "../services/jobHistoryService";
+
+type JobFilter = "all" | "completed" | "failed" | "cancelled" | "running";
 
 export function JobHistoryPage() {
   const { jobs, clearHistory, getStatistics } = useJobHistory();
   const [selectedJob, setSelectedJob] = useState<JobHistoryEntry | null>(null);
-  const [filter, setFilter] = useState<"all" | "completed" | "failed" | "cancelled" | "running">("all");
+  const [filter, setFilter] = useState<JobFilter>("all");
   const [showDebugPanel, setShowDebugPanel] = useState(false);
 
   const statistics = getStatistics();
@@ -32,14 +35,14 @@ export function JobHistoryPage() {
     return latestEntry?.status;
   };
 
-  const getJobStatusColor = (status: any): "running" | "stopped" | "unknown" => {
+  const getJobStatusColor = (status: JobStatus): "running" | "stopped" | "unknown" => {
     if ("Completed" in status) return "running";
     if ("Failed" in status) return "stopped";
     if ("Cancelled" in status) return "unknown";
     return "running"; // Started/Progress
   };
 
-  const getJobStatusText = (status: any): string => {
+  const getJobStatusText = (status: JobStatus): string => {
     if ("Started" in status) return "Running";
     if ("Progress" in status) return `Progress (${status.Progress.percent}%)`;
     if ("Completed" in status) return "Completed";
@@ -48,7 +51,7 @@ export function JobHistoryPage() {
     return "Unknown";
   };
 
-  const getJobStatusIcon = (status: any) => {
+  const getJobStatusIcon = (status: JobStatus) => {
     if ("Completed" in status) return CheckCircleIcon;
     if ("Failed" in status) return XCircleIcon;
     if ("Cancelled" in status) return ExclamationCircleIcon;
@@ -158,17 +161,19 @@ export function JobHistoryPage() {
 
       {/* Filters */}
       <div className="flex space-x-2">
-        {[
-          { key: "all", label: "All" },
-          { key: "running", label: "Running" },
-          { key: "completed", label: "Completed" },
-          { key: "failed", label: "Failed" },
-          { key: "cancelled", label: "Cancelled" },
-        ].map((filterOption) => (
+        {(
+          [
+            { key: "all", label: "All" },
+            { key: "running", label: "Running" },
+            { key: "completed", label: "Completed" },
+            { key: "failed", label: "Failed" },
+            { key: "cancelled", label: "Cancelled" },
+          ] as { key: JobFilter; label: string }[]
+        ).map((filterOption) => (
           <button
             type="button"
             key={filterOption.key}
-            onClick={() => setFilter(filterOption.key as any)}
+            onClick={() => setFilter(filterOption.key)}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               filter === filterOption.key
                 ? "bg-blue-500/10 text-blue-400 ring-1 ring-inset ring-blue-500/30"

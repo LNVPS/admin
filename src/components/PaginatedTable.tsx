@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useApiCall } from "../hooks/useApiCall";
+import { useDepsVersion } from "../hooks/useDepsVersion";
 import type { PaginatedApiResponse } from "../lib/api";
 import { Card } from "./Card";
 import { ErrorState } from "./ErrorState";
@@ -20,7 +21,7 @@ interface PaginatedTableProps<T> {
   loadingMessage?: string;
 
   // Additional dependencies for useApiCall
-  dependencies?: any[];
+  dependencies?: unknown[];
 
   // Optional stats calculation
   calculateStats?: (items: T[], totalItems: number, error?: Error | null) => React.ReactNode;
@@ -54,9 +55,10 @@ export function PaginatedTable<T>({
   const [currentPage, setCurrentPage] = useState(1);
 
   // Reset page to 1 when dependencies change (e.g., filters)
+  const depsVersion = useDepsVersion(dependencies);
   useEffect(() => {
-    setCurrentPage(1);
-  }, dependencies);
+    if (depsVersion >= 0) setCurrentPage(1);
+  }, [depsVersion]);
 
   const {
     data: response,

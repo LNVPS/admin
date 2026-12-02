@@ -20,7 +20,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { EditCustomTemplateModal } from "../components/EditCustomTemplateModal";
@@ -88,35 +88,38 @@ export function VMDetailPage() {
 
   const vmId = id ? parseInt(id, 10) : null;
 
-  const loadVM = async (isRefresh = false) => {
-    if (!vmId) {
-      setError("Invalid VM ID");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      if (!isRefresh) {
-        setLoading(true);
-      }
-      const vmData = await adminApi.getVM(vmId);
-      setVm(vmData);
-      setError(null);
-      setLastRefresh(new Date());
-    } catch (err) {
-      console.error("Failed to load VM:", err);
-      setError(err instanceof Error ? err.message : "Failed to load VM");
-    } finally {
-      if (!isRefresh) {
+  const loadVM = useCallback(
+    async (isRefresh = false) => {
+      if (!vmId) {
+        setError("Invalid VM ID");
         setLoading(false);
+        return;
       }
-    }
-  };
+
+      try {
+        if (!isRefresh) {
+          setLoading(true);
+        }
+        const vmData = await adminApi.getVM(vmId);
+        setVm(vmData);
+        setError(null);
+        setLastRefresh(new Date());
+      } catch (err) {
+        console.error("Failed to load VM:", err);
+        setError(err instanceof Error ? err.message : "Failed to load VM");
+      } finally {
+        if (!isRefresh) {
+          setLoading(false);
+        }
+      }
+    },
+    [vmId, adminApi],
+  );
 
   // Initial load
   useEffect(() => {
     loadVM();
-  }, [vmId, adminApi]);
+  }, [loadVM]);
 
   // Auto-refresh every 30 seconds
   useEffect(() => {
@@ -127,7 +130,7 @@ export function VMDetailPage() {
     }, 30000); // 30 seconds
 
     return () => clearInterval(interval);
-  }, [vm, vmId, adminApi, actionLoading]);
+  }, [vm, actionLoading, loadVM]);
 
   const handleStartVM = async () => {
     if (!vm) return;

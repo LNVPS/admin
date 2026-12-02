@@ -466,15 +466,12 @@ export function DashboardLayout() {
 
       {/* Mobile backdrop */}
       {sidebarOpen && (
-        <div
-          role="presentation"
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+        <button
+          type="button"
+          aria-label="Close"
+          tabIndex={-1}
+          className="fixed inset-0 cursor-default bg-black bg-opacity-50 z-40 md:hidden"
           onClick={() => setSidebarOpen(false)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              setSidebarOpen(false);
-            }
-          }}
         />
       )}
     </div>

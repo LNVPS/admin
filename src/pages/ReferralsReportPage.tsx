@@ -12,6 +12,7 @@ import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type {
   AdminCompanyInfo,
   ReferralPeriodSummary,
@@ -27,6 +28,8 @@ const INTERVALS = [
   { value: "quarterly", label: "Quarterly" },
   { value: "yearly", label: "Yearly" },
 ] as const;
+
+type Interval = (typeof INTERVALS)[number]["value"];
 
 export function ReferralsReportPage() {
   const uid = useId();
@@ -45,14 +48,14 @@ export function ReferralsReportPage() {
   const [endDate, setEndDate] = useState(() => {
     return new Date().toISOString().split("T")[0];
   });
-  const [interval, setInterval] = useState<"daily" | "weekly" | "monthly" | "quarterly" | "yearly">("monthly");
+  const [interval, setInterval] = useState<Interval>("monthly");
   const [refCode, setRefCode] = useState<string>("");
   const [companyId, setCompanyId] = useState<number | null>(null);
   const [refSplitPercent, setRefSplitPercent] = useState<number>(33);
 
   const api = useAdminApi();
 
-  const loadCompanies = async () => {
+  const loadCompanies = useStableCallback(async () => {
     try {
       setCompaniesLoading(true);
       const result = await api.getCompanies({ limit: 100 });
@@ -67,9 +70,9 @@ export function ReferralsReportPage() {
     } finally {
       setCompaniesLoading(false);
     }
-  };
+  });
 
-  const loadReferralData = async () => {
+  const loadReferralData = useStableCallback(async () => {
     if (!companyId) {
       setError("Please select a company");
       return;
@@ -93,19 +96,18 @@ export function ReferralsReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
-  // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, []);
+  }, [loadCompanies]);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadReferralData();
     }
-  }, [companyId]);
+  }, [companyId, companiesLoading, loadReferralData]);
 
   const generatePeriodSummaries = () => {
     if (!reportData) return [];
@@ -186,7 +188,7 @@ export function ReferralsReportPage() {
   const prepareChartData = () => {
     if (!reportData) return [];
 
-    const periodTotals = new Map();
+    const periodTotals = new Map<string, Record<string, number> & { period: string }>();
     const refCodes = new Set<string>();
 
     // Collect all unique ref codes and build period data
@@ -220,12 +222,11 @@ export function ReferralsReportPage() {
           break;
       }
 
-      if (!periodTotals.has(period)) {
-        const periodData: any = { period };
-        periodTotals.set(period, periodData);
+      let total = periodTotals.get(period);
+      if (!total) {
+        total = { period } as Record<string, number> & { period: string };
+        periodTotals.set(period, total);
       }
-
-      const total = periodTotals.get(period);
 
       // Convert to base currency using the provided rate
       const baseCurrencyAmount =
@@ -412,7 +413,7 @@ export function ReferralsReportPage() {
             <select
               id={`${uid}-3`}
               value={interval}
-              onChange={(e) => setInterval(e.target.value as any)}
+              onChange={(e) => setInterval(e.target.value as Interval)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
             >
               {INTERVALS.map((interval) => (

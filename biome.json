@@ -21,17 +21,11 @@
 		"enabled": true,
 		"rules": {
 			"recommended": true,
-			"a11y": {
-				"noStaticElementInteractions": "off"
-			},
 			"complexity": {
 				"noUselessFragments": "off"
 			},
 			"correctness": {
-				"useExhaustiveDependencies": "off"
-			},
-			"suspicious": {
-				"noExplicitAny": "off"
+				"useExhaustiveDependencies": "error"
 			}
 		}
 	},

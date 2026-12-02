@@ -14,6 +14,7 @@ import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type { AdminCompanyInfo, TimeSeriesPayment, TimeSeriesReportData } from "../lib/api";
 import { isRefundPayment, paymentSign } from "../lib/api";
 import { formatCurrency, signedAmountClass } from "../utils/currency";
@@ -25,6 +26,19 @@ const INTERVALS = [
   { value: "quarterly", label: "Quarterly" },
   { value: "yearly", label: "Yearly" },
 ] as const;
+
+type Interval = (typeof INTERVALS)[number]["value"];
+
+interface PeriodTotal {
+  period: string;
+  payment_count: number;
+  currency: string;
+  net_total_base: number;
+  tax_total_base: number;
+  gross_total_base: number;
+}
+
+type PeriodTotalRow = PeriodTotal & { id: string };
 
 const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "CHF", "AUD", "JPY", "BTC"];
 
@@ -49,7 +63,7 @@ export function SalesReportPage() {
   const [endDate, setEndDate] = useState(() => {
     return new Date().toISOString().split("T")[0];
   });
-  const [interval, setInterval] = useState<"daily" | "weekly" | "monthly" | "quarterly" | "yearly">("monthly");
+  const [interval, setInterval] = useState<Interval>("monthly");
   const [companyId, setCompanyId] = useState<number | null>(null);
   const [currency, setCurrency] = useState<string>("");
   const [regionId, setRegionId] = useState<number | null>(null);
@@ -57,7 +71,7 @@ export function SalesReportPage() {
 
   const api = useAdminApi();
 
-  const loadCompanies = async () => {
+  const loadCompanies = useStableCallback(async () => {
     try {
       setCompaniesLoading(true);
       const result = await api.getCompanies({ limit: 100 });
@@ -72,9 +86,9 @@ export function SalesReportPage() {
     } finally {
       setCompaniesLoading(false);
     }
-  };
+  });
 
-  const loadTimeSeriesData = async () => {
+  const loadTimeSeriesData = useStableCallback(async () => {
     if (!companyId) {
       setError("Please select a company");
       return;
@@ -98,7 +112,7 @@ export function SalesReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
   // Extract unique regions from payment data
   const availableRegions = reportData
@@ -137,24 +151,23 @@ export function SalesReportPage() {
     }
   }, [regionId, availableHosts, hostId]);
 
-  // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, []);
+  }, [loadCompanies]);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadTimeSeriesData();
     }
-  }, [companyId]);
+  }, [companyId, companiesLoading, loadTimeSeriesData]);
 
   const baseCurrency = reportData?.payments[0]?.company_base_currency || "USD";
 
   const calculateTotalsByPeriod = () => {
     if (!reportData || filteredPayments.length === 0) return [];
 
-    const periodTotals = new Map();
+    const periodTotals = new Map<string, PeriodTotal>();
 
     filteredPayments.forEach((payment) => {
       // Generate period key based on interval and created date
@@ -184,18 +197,18 @@ export function SalesReportPage() {
           break;
       }
 
-      if (!periodTotals.has(period)) {
-        periodTotals.set(period, {
+      let total = periodTotals.get(period);
+      if (!total) {
+        total = {
           period,
           payment_count: 0,
           currency: baseCurrency,
           net_total_base: 0,
           tax_total_base: 0,
           gross_total_base: 0,
-        });
+        };
+        periodTotals.set(period, total);
       }
-
-      const total = periodTotals.get(period);
       total.payment_count += 1;
 
       // Convert payment amounts to base currency smallest units (cents for fiat, millisats for BTC).
@@ -381,7 +394,7 @@ export function SalesReportPage() {
     {
       header: "Payments",
       key: "payment_count",
-      render: (item: any) => <span className="text-blue-400">{item.payment_count.toLocaleString()}</span>,
+      render: (item: PeriodTotalRow) => <span className="text-blue-400">{item.payment_count.toLocaleString()}</span>,
     },
     { header: "Currency", key: "currency" },
     {
@@ -389,7 +402,7 @@ export function SalesReportPage() {
       key: "net_total_base",
       // Totals are signed: a period whose refunds outweigh its sales sums to a
       // negative, which must not render in the colour that means money in.
-      render: (item: any) => {
+      render: (item: PeriodTotalRow) => {
         return (
           <span className={signedAmountClass(item.net_total_base, "text-green-400")}>
             {formatCurrency(item.net_total_base, baseCurrency)}
@@ -400,7 +413,7 @@ export function SalesReportPage() {
     {
       header: `Tax (${baseCurrency})`,
       key: "tax_total_base",
-      render: (item: any) => {
+      render: (item: PeriodTotalRow) => {
         return (
           <span className={signedAmountClass(item.tax_total_base, "text-yellow-400")}>
             {formatCurrency(item.tax_total_base, baseCurrency)}
@@ -411,7 +424,7 @@ export function SalesReportPage() {
     {
       header: `Total (${baseCurrency})`,
       key: "gross_total_base",
-      render: (item: any) => {
+      render: (item: PeriodTotalRow) => {
         return (
           <span className={signedAmountClass(item.gross_total_base, "text-blue-400 font-semibold")}>
             {formatCurrency(item.gross_total_base, baseCurrency)}
@@ -490,7 +503,7 @@ export function SalesReportPage() {
             <select
               id={`${uid}-3`}
               value={interval}
-              onChange={(e) => setInterval(e.target.value as any)}
+              onChange={(e) => setInterval(e.target.value as Interval)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
             >
               {INTERVALS.map((interval) => (
@@ -735,7 +748,7 @@ export function SalesReportPage() {
                 {
                   header: "Created",
                   key: "created",
-                  render: (item: any) => new Date(item.created).toLocaleDateString(),
+                  render: (item: PaymentRow) => new Date(item.created).toLocaleDateString(),
                 },
                 {
                   header: "Type",
@@ -774,7 +787,7 @@ export function SalesReportPage() {
                 {
                   header: "Rate",
                   key: "rate",
-                  render: (item: any) => {
+                  render: (item: PaymentRow) => {
                     if (item.rate === 1) return "";
                     // Rate is already in human-readable form (e.g., 58000 EUR/BTC)
                     // Display as currency using the base currency

@@ -86,6 +86,7 @@ export function ServerSelector() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
         className="flex w-full min-w-0 items-center rounded-lg px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-700 hover:text-white transition-colors cursor-pointer"
         title={`Switch API Server (${getCurrentServerName()})`}

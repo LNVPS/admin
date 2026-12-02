@@ -80,6 +80,7 @@ export function TasksWidget() {
   return (
     <div className="mb-4">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center gap-2 min-h-[44px] rounded-lg px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-700 hover:text-white transition-colors cursor-pointer bg-slate-800"
       >
@@ -226,6 +227,7 @@ export function TasksWidget() {
           )}
 
           <button
+            type="button"
             onClick={() => (window.location.href = "/job-history")}
             className="w-full text-xs text-blue-400 hover:text-blue-300 transition-colors cursor-pointer py-1"
           >

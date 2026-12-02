@@ -52,7 +52,7 @@ export function SimpleModal({ isOpen, onClose, title, children, footer }: Simple
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-slate-700">
             <h3 className="text-lg font-medium text-white">{title}</h3>
-            <button onClick={onClose} className="text-slate-400 hover:text-white transition-colors">
+            <button type="button" onClick={onClose} className="text-slate-400 hover:text-white transition-colors">
               <XMarkIcon className="h-6 w-6" />
             </button>
           </div>

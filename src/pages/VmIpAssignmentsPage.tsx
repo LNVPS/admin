@@ -189,6 +189,7 @@ export function VmIpAssignmentsPage() {
           <div className="mt-0.5 truncate text-xs" title={assignment.ip_range_cidr || undefined}>
             {assignment.ip_range_cidr ? (
               <button
+                type="button"
                 onClick={() => {
                   setFilters({
                     ...filters,

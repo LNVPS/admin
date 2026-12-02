@@ -113,6 +113,7 @@ export function IpSpacesPage() {
       </td>
       <td className="align-top">
         <button
+          type="button"
           onClick={() => handleViewPricing(ipSpace)}
           className="inline-flex items-center text-sm text-blue-400 hover:text-blue-300"
         >

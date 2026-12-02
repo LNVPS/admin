@@ -39,6 +39,7 @@ export function Profile({ pubkey, withName = true, className = "", avatarSize = 
     <span className="inline-flex items-center gap-1">
       <span title={npub}>{npub.slice(0, 12)}...</span>
       <button
+        type="button"
         onClick={handleCopyPubkey}
         className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer"
         title={copied ? "Copied!" : "Copy pubkey"}

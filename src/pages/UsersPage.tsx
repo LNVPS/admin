@@ -355,6 +355,7 @@ export function UsersPage() {
               />
               {searchTerm && (
                 <button
+                  type="button"
                   onClick={clearSearch}
                   className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white cursor-pointer"
                 >

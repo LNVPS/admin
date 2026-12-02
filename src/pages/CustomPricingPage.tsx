@@ -221,6 +221,7 @@ export function CustomPricingPage() {
         <td className="align-top">
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => handleEdit(pricing)}
               className="p-1 text-green-400 hover:text-green-300 rounded"
               title="Edit pricing model"
@@ -228,6 +229,7 @@ export function CustomPricingPage() {
               <PencilIcon className="h-4 w-4" />
             </button>
             <button
+              type="button"
               onClick={() => handleCopy(pricing.id, pricing.name)}
               className="p-1 text-blue-400 hover:text-blue-300 rounded"
               title="Copy pricing model"
@@ -235,6 +237,7 @@ export function CustomPricingPage() {
               <DocumentDuplicateIcon className="h-4 w-4" />
             </button>
             <button
+              type="button"
               onClick={() => handleDelete(pricing.id)}
               className="p-1 text-red-400 hover:text-red-300 rounded"
               title="Delete pricing model"

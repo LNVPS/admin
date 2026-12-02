@@ -120,10 +120,10 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
   return (
     <div className="mt-2 flex flex-wrap items-center justify-between gap-y-2 gap-x-4 px-2">
       <div className="flex items-center gap-1">
-        <button className={ctrl} onClick={() => go(1)} disabled={currentPage === 1} title="First page">
+        <button type="button" className={ctrl} onClick={() => go(1)} disabled={currentPage === 1} title="First page">
           «
         </button>
-        <button className={ctrl} onClick={() => go(currentPage - 1)} disabled={currentPage === 1} title="Previous page">
+        <button type="button" className={ctrl} onClick={() => go(currentPage - 1)} disabled={currentPage === 1} title="Previous page">
           ‹
         </button>
         {getPageItems(currentPage, totalPages).map((item, i) =>
@@ -133,6 +133,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
             </span>
           ) : (
             <button
+              type="button"
               key={item}
               onClick={() => go(item)}
               aria-current={item === currentPage ? "page" : undefined}
@@ -145,6 +146,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
           ),
         )}
         <button
+          type="button"
           className={ctrl}
           onClick={() => go(currentPage + 1)}
           disabled={currentPage === totalPages}
@@ -152,7 +154,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         >
           ›
         </button>
-        <button className={ctrl} onClick={() => go(totalPages)} disabled={currentPage === totalPages} title="Last page">
+        <button type="button" className={ctrl} onClick={() => go(totalPages)} disabled={currentPage === totalPages} title="Last page">
           »
         </button>
       </div>

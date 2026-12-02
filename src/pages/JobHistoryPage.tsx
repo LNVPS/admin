@@ -166,6 +166,7 @@ export function JobHistoryPage() {
           { key: "cancelled", label: "Cancelled" },
         ].map((filterOption) => (
           <button
+            type="button"
             key={filterOption.key}
             onClick={() => setFilter(filterOption.key as any)}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${

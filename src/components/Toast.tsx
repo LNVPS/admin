@@ -121,6 +121,7 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
             <div className="mt-3 flex space-x-2">
               {toast.actions.map((action, index) => (
                 <button
+                  type="button"
                   key={index}
                   onClick={action.action}
                   className={`
@@ -139,7 +140,7 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
           )}
         </div>
 
-        <button onClick={handleDismiss} className="flex-shrink-0 text-gray-400 hover:text-white transition-colors">
+        <button type="button" onClick={handleDismiss} className="flex-shrink-0 text-gray-400 hover:text-white transition-colors">
           <XMarkIcon className="h-4 w-4" />
         </button>
       </div>

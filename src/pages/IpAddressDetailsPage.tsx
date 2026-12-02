@@ -18,7 +18,7 @@ import { PaginatedTable } from "../components/PaginatedTable";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useToast } from "../hooks/useToast";
-import type { AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
+import type { AdminApi, AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 
 export function IpAddressDetailsPage() {
@@ -420,7 +420,7 @@ function EditIpAssignmentModal({
     setError(null);
 
     try {
-      const updates: any = {};
+      const updates: Parameters<AdminApi["updateVmIpAssignment"]>[1] = {};
 
       if (formData.ip !== assignment.ip) {
         updates.ip = formData.ip;

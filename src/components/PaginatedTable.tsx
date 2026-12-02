@@ -20,7 +20,7 @@ interface PaginatedTableProps<T> {
   loadingMessage?: string;
 
   // Additional dependencies for useApiCall
-  dependencies?: any[];
+  dependencies?: unknown[];
 
   // Optional stats calculation
   calculateStats?: (items: T[], totalItems: number, error?: Error | null) => React.ReactNode;

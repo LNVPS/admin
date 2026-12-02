@@ -7,7 +7,7 @@ interface UseApiCallResult<T> {
   retry: () => void;
 }
 
-export function useApiCall<T>(apiCall: () => Promise<T>, dependencies: any[] = []): UseApiCallResult<T> {
+export function useApiCall<T>(apiCall: () => Promise<T>, dependencies: unknown[] = []): UseApiCallResult<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);

@@ -17,7 +17,7 @@ import { PaginatedTable } from "../components/PaginatedTable";
 import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
-import { type AdminRouterDetail, RouterKind } from "../lib/api";
+import { type AdminApi, type AdminRouterDetail, RouterKind } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 import { toastService } from "../services/toastService";
 
@@ -464,7 +464,7 @@ function EditRouterModal({
     setLoading(true);
 
     try {
-      const updates: any = {
+      const updates: Parameters<AdminApi["updateRouter"]>[1] = {
         name: formData.name,
         enabled: formData.enabled,
         kind: formData.kind,

@@ -2,7 +2,7 @@ import { PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedRegions } from "../hooks/useCachedRegions";
-import type { AdminCustomPricingInfo, CustomPricingIntervalType } from "../lib/api";
+import type { AdminApi, AdminCustomPricingInfo, CustomPricingIntervalType } from "../lib/api";
 import { CpuArch, CpuFeature, CpuMfg } from "../lib/api";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
@@ -213,7 +213,7 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
 
     setIsSubmitting(true);
     try {
-      const submitData: any = {
+      const submitData: Parameters<AdminApi["createCustomPricing"]>[0] = {
         name: formData.name,
         enabled: formData.enabled,
         region_id: parseInt(formData.region_id, 10),

@@ -423,6 +423,44 @@ export type AbuseCaseKind = "abuse" | "illegal_content" | "copyright_ca";
 
 export type AbuseActionKind = "forwarded" | "restricted" | "suspended" | "terminated" | "reinstated" | "no_action";
 
+export interface AdminAuditEntry {
+  id: number;
+  created: number;
+  actor_type: string;
+  actor_id: number | null;
+  auth_method: string | null;
+  credential_id: string | null;
+  ip: string | null;
+  user_agent: string | null;
+  action: string;
+  target_type: string | null;
+  target_id: string | null;
+  before_summary: string | null;
+  after_summary: string | null;
+  request_id: string | null;
+  prev_hash: string;
+  hash: string;
+}
+
+export interface AdminAuditVerifyResult {
+  ok: boolean;
+  entries: number;
+  head_hash: string | null;
+  error: string | null;
+}
+
+export interface AdminAuditLogParams {
+  limit?: number;
+  offset?: number;
+  actor_type?: string;
+  actor_id?: number;
+  action?: string;
+  target_type?: string;
+  target_id?: string;
+  since?: number;
+  until?: number;
+}
+
 export type AbuseChallengeOutcome = "upheld" | "reversed";
 
 export interface AdminAbuseCase {
@@ -3381,6 +3419,19 @@ export class AdminApi {
   async screenUser(id: number) {
     const result = await this.handleResponse<ApiResponse<AdminScreenUserResult>>(
       await this.req(`/api/admin/v1/sanctions/users/${id}/screen`, "POST"),
+    );
+    return result.data;
+  }
+
+  async getAuditLog(params?: AdminAuditLogParams) {
+    return await this.handleResponse<PaginatedApiResponse<AdminAuditEntry>>(
+      await this.req("/api/admin/v1/audit-log", "GET", undefined, params as Record<string, string | number>),
+    );
+  }
+
+  async verifyAuditLog() {
+    const result = await this.handleResponse<ApiResponse<AdminAuditVerifyResult>>(
+      await this.req("/api/admin/v1/audit-log/verify", "GET"),
     );
     return result.data;
   }

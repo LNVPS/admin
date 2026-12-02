@@ -1,5 +1,5 @@
 import { PlayIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import type { AdminDiscountPreviewResult, DiscountPreviewOrder } from "../lib/api";
 import { formatCurrency } from "../utils/currency";
@@ -68,6 +68,7 @@ function buildPreviewOrder(input: RulePreviewInput): DiscountPreviewOrder | unde
  * previewing with everything empty is a valid smoke test for a rule.
  */
 export function RulePreviewPanel({ rule }: { rule: string }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [input, setInput] = useState<RulePreviewInput>(DEFAULT_RULE_PREVIEW);
   const [loading, setLoading] = useState(false);
@@ -92,10 +93,11 @@ export function RulePreviewPanel({ rule }: { rule: string }) {
       <h4 className="mb-3 text-sm font-semibold text-slate-200">Preview against a sample order</h4>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1">
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-slate-400 mb-1">
             Order amount ({input.currency === "BTC" ? "millisats" : `${input.currency} minor units`})
           </label>
           <input
+            id={`${uid}-1`}
             type="number"
             min="0"
             value={input.amount}
@@ -109,13 +111,22 @@ export function RulePreviewPanel({ rule }: { rule: string }) {
           )}
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1">Currency</label>
-          <CurrencySelect value={input.currency} onChange={(currency) => setInput({ ...input, currency })} />
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-slate-400 mb-1">
+            Currency
+          </label>
+          <CurrencySelect
+            id={`${uid}-2`}
+            value={input.currency}
+            onChange={(currency) => setInput({ ...input, currency })}
+          />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1">Billing interval</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-slate-400 mb-1">
+            Billing interval
+          </label>
           <div className="grid grid-cols-[1fr_7rem] gap-2">
             <input
+              id={`${uid}-3`}
               type="number"
               min="1"
               value={input.intervals}
@@ -132,8 +143,11 @@ export function RulePreviewPanel({ rule }: { rule: string }) {
           </div>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1">Customer country (ISO alpha-3)</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-slate-400 mb-1">
+            Customer country (ISO alpha-3)
+          </label>
           <input
+            id={`${uid}-4`}
             type="text"
             value={input.country}
             onChange={(e) => setInput({ ...input, country: e.target.value.toUpperCase() })}
@@ -142,8 +156,11 @@ export function RulePreviewPanel({ rule }: { rule: string }) {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-400 mb-1">Prior settled orders</label>
+          <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-slate-400 mb-1">
+            Prior settled orders
+          </label>
           <input
+            id={`${uid}-5`}
             type="number"
             min="0"
             value={input.orderCount}

@@ -13,7 +13,7 @@ import { type StatItem, StatsHeader } from "../components/StatsHeader";
 import { VmListRow, vmListHeaderCells } from "../components/VmListRow";
 import { getVmStatus } from "../components/VmStatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
-import { type AdminHostInfo, type AdminRegionInfo, type AdminVmInfo, VmRunningStates } from "../lib/api";
+import { type AdminApi, type AdminHostInfo, type AdminRegionInfo, type AdminVmInfo, VmRunningStates } from "../lib/api";
 
 export function VMsPage() {
   const adminApi = useAdminApi();
@@ -145,7 +145,7 @@ export function VMsPage() {
   };
 
   const getApiFilters = () => {
-    const apiFilters: any = {};
+    const apiFilters: NonNullable<Parameters<AdminApi["getVMs"]>[0]> = {};
 
     if (filters.user_id && !Number.isNaN(Number(filters.user_id))) {
       apiFilters.user_id = Number(filters.user_id);

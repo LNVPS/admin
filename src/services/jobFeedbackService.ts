@@ -19,7 +19,7 @@ export type JobStatus =
 
 // Helper function to normalize job status format
 // The API sometimes sends status as a string ("Started") instead of an object ({"Started": {}})
-export function normalizeJobStatus(status: any): JobStatus {
+export function normalizeJobStatus(status: unknown): JobStatus {
   if (typeof status === "string") {
     switch (status) {
       case "Started":

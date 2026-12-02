@@ -28,6 +28,8 @@ const INTERVALS = [
   { value: "yearly", label: "Yearly" },
 ] as const;
 
+type Interval = (typeof INTERVALS)[number]["value"];
+
 export function ReferralsReportPage() {
   const [reportData, setReportData] = useState<ReferralUsageTimeSeriesReportData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -44,7 +46,7 @@ export function ReferralsReportPage() {
   const [endDate, setEndDate] = useState(() => {
     return new Date().toISOString().split("T")[0];
   });
-  const [interval, setInterval] = useState<"daily" | "weekly" | "monthly" | "quarterly" | "yearly">("monthly");
+  const [interval, setInterval] = useState<Interval>("monthly");
   const [refCode, setRefCode] = useState<string>("");
   const [companyId, setCompanyId] = useState<number | null>(null);
   const [refSplitPercent, setRefSplitPercent] = useState<number>(33);
@@ -185,7 +187,7 @@ export function ReferralsReportPage() {
   const prepareChartData = () => {
     if (!reportData) return [];
 
-    const periodTotals = new Map();
+    const periodTotals = new Map<string, Record<string, number> & { period: string }>();
     const refCodes = new Set<string>();
 
     // Collect all unique ref codes and build period data
@@ -219,12 +221,11 @@ export function ReferralsReportPage() {
           break;
       }
 
-      if (!periodTotals.has(period)) {
-        const periodData: any = { period };
-        periodTotals.set(period, periodData);
+      let total = periodTotals.get(period);
+      if (!total) {
+        total = { period } as Record<string, number> & { period: string };
+        periodTotals.set(period, total);
       }
-
-      const total = periodTotals.get(period);
 
       // Convert to base currency using the provided rate
       const baseCurrencyAmount =
@@ -402,7 +403,7 @@ export function ReferralsReportPage() {
             <label className="block text-sm font-medium text-gray-300 mb-1">Interval</label>
             <select
               value={interval}
-              onChange={(e) => setInterval(e.target.value as any)}
+              onChange={(e) => setInterval(e.target.value as Interval)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
             >
               {INTERVALS.map((interval) => (

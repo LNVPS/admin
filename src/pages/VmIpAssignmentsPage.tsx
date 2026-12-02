@@ -8,7 +8,7 @@ import { PaginatedTable } from "../components/PaginatedTable";
 import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
-import type { AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
+import type { AdminApi, AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 
 export function VmIpAssignmentsPage() {
@@ -49,7 +49,7 @@ export function VmIpAssignmentsPage() {
   }, []);
 
   const getApiFilters = () => {
-    const apiFilters: any = {};
+    const apiFilters: NonNullable<Parameters<AdminApi["getVmIpAssignments"]>[0]> & { region_id?: number } = {};
     if (filters.vm_id) apiFilters.vm_id = parseInt(filters.vm_id, 10);
     if (filters.ip_range_id) apiFilters.ip_range_id = parseInt(filters.ip_range_id, 10);
     if (filters.region_id) apiFilters.region_id = parseInt(filters.region_id, 10);

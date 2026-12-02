@@ -4,7 +4,7 @@ import {
   ExclamationTriangleIcon,
   GlobeEuropeAfricaIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { Table } from "../components/Table";
@@ -14,6 +14,7 @@ import type { OssReportData, OssReportPeriod, OssReportRow } from "../lib/api";
 import { formatCurrency, signedAmountClass } from "../utils/currency";
 
 export function OssReportPage() {
+  const uid = useId();
   const api = useAdminApi();
   const { data: companies } = useCachedCompanies();
 
@@ -177,8 +178,11 @@ export function OssReportPage() {
       <Card>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Year</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Year
+            </label>
             <input
+              id={`${uid}-1`}
               type="number"
               min={2020}
               max={now.getFullYear()}
@@ -187,8 +191,11 @@ export function OssReportPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Filing Period</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Filing Period
+            </label>
             <select
+              id={`${uid}-2`}
               value={period}
               onChange={(e) => {
                 const p = e.target.value as OssReportPeriod;
@@ -202,10 +209,10 @@ export function OssReportPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
               {period === "quarter" ? "Quarter" : "Bi-monthly Period"}
             </label>
-            <select value={bucket} onChange={(e) => setBucket(Number.parseInt(e.target.value, 10))}>
+            <select id={`${uid}-3`} value={bucket} onChange={(e) => setBucket(Number.parseInt(e.target.value, 10))}>
               {period === "quarter" ? (
                 <>
                   <option value={1}>Q1 (Jan-Mar)</option>
@@ -226,8 +233,11 @@ export function OssReportPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Company</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Company
+            </label>
             <select
+              id={`${uid}-4`}
               value={companyId ?? ""}
               onChange={(e) => setCompanyId(e.target.value ? Number.parseInt(e.target.value, 10) : null)}
             >

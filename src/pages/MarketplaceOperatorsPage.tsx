@@ -1,5 +1,5 @@
 import { ArrowPathIcon, PencilIcon, UsersIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { PaginatedTable } from "../components/PaginatedTable";
@@ -156,6 +156,7 @@ function EditOperatorModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -203,8 +204,11 @@ function EditOperatorModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Revenue share (%)</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Revenue share (%)
+            </label>
             <input
+              id={`${uid}-1`}
               type="number"
               value={rate}
               onChange={(e) => setRate(e.target.value)}
@@ -220,8 +224,11 @@ function EditOperatorModal({
             </p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Payout threshold (sats)</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Payout threshold (sats)
+            </label>
             <input
+              id={`${uid}-2`}
               type="number"
               value={threshold}
               onChange={(e) => setThreshold(e.target.value)}
@@ -236,8 +243,11 @@ function EditOperatorModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Payout target</label>
+          <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+            Payout target
+          </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
@@ -248,8 +258,11 @@ function EditOperatorModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Payout rail</label>
+          <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+            Payout rail
+          </label>
           <select
+            id={`${uid}-4`}
             value={mode}
             onChange={(e) => setMode(e.target.value as MarketplaceOperatorMode)}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"

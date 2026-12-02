@@ -457,11 +457,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
             </select>
           </div>
           <div>
-            <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-1">
+            <span id={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-1">
               CPU Features
-            </label>
+            </span>
             <MultiSelect
-              id={`${uid}-8`}
+              labelId={`${uid}-8`}
               options={Object.values(CpuFeature)}
               selected={formData.cpu_features}
               onChange={(features) => setFormData({ ...formData, cpu_features: features })}

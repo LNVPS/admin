@@ -6,6 +6,7 @@ interface OvhCredentialsInputProps {
   required?: boolean;
   disabled?: boolean;
   className?: string;
+  labelId?: string;
 }
 
 interface CredentialsParts {
@@ -20,6 +21,7 @@ export function OvhCredentialsInput({
   required = false,
   disabled = false,
   className = "",
+  labelId,
 }: OvhCredentialsInputProps) {
   const [credentialsParts, setCredentialsParts] = useState<CredentialsParts>({
     applicationKey: "",
@@ -66,7 +68,7 @@ export function OvhCredentialsInput({
   };
 
   return (
-    <div className="space-y-3">
+    <fieldset aria-labelledby={labelId} className="space-y-3 min-w-0">
       <div className="text-xs text-gray-400">
         OVH Credentials Format: APPLICATION_KEY:APPLICATION_SECRET:CONSUMER_KEY
       </div>
@@ -118,6 +120,6 @@ export function OvhCredentialsInput({
           />
         </div>
       </div>
-    </div>
+    </fieldset>
   );
 }

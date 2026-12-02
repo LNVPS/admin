@@ -637,18 +637,19 @@ function CreateHostModal({
         </div>
 
         <div>
-          <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+          <span id={`${uid}-5-label`} className="block text-xs font-medium text-white mb-2">
             API Token*
-          </label>
+          </span>
           {formData.kind === "proxmox" ? (
             <ProxmoxTokenInput
+              labelId={`${uid}-5-label`}
               value={formData.api_token}
               onChange={(token) => setFormData({ ...formData, api_token: token })}
               required
             />
           ) : (
             <input
-              id={`${uid}-5`}
+              aria-labelledby={`${uid}-5-label`}
               type="text"
               value={formData.api_token}
               onChange={(e) => setFormData({ ...formData, api_token: e.target.value })}
@@ -746,11 +747,11 @@ function CreateHostModal({
             </select>
           </div>
           <div>
-            <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+            <span id={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
               CPU Features
-            </label>
+            </span>
             <MultiSelect
-              id={`${uid}-11`}
+              labelId={`${uid}-11`}
               options={Object.values(CpuFeature)}
               selected={formData.cpu_features}
               onChange={(features) => setFormData({ ...formData, cpu_features: features })}
@@ -1068,17 +1069,18 @@ function EditHostModal({
         </div>
 
         <div className={isNode ? "hidden" : undefined}>
-          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+          <span id={`${uid}-4-label`} className="block text-xs font-medium text-white mb-2">
             API Token
-          </label>
+          </span>
           {formData.kind === "proxmox" ? (
             <ProxmoxTokenInput
+              labelId={`${uid}-4-label`}
               value={formData.api_token}
               onChange={(token) => setFormData({ ...formData, api_token: token })}
             />
           ) : (
             <input
-              id={`${uid}-4`}
+              aria-labelledby={`${uid}-4-label`}
               type="text"
               value={formData.api_token}
               onChange={(e) => setFormData({ ...formData, api_token: e.target.value })}
@@ -1170,11 +1172,11 @@ function EditHostModal({
               </select>
             </div>
             <div>
-              <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+              <span id={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
                 CPU Features
-              </label>
+              </span>
               <MultiSelect
-                id={`${uid}-9`}
+                labelId={`${uid}-9`}
                 options={Object.values(CpuFeature)}
                 selected={formData.cpu_features}
                 onChange={(features) => setFormData({ ...formData, cpu_features: features })}

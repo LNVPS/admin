@@ -6,6 +6,7 @@ interface ProxmoxTokenInputProps {
   required?: boolean;
   disabled?: boolean;
   className?: string;
+  labelId?: string;
 }
 
 interface TokenParts {
@@ -21,6 +22,7 @@ export function ProxmoxTokenInput({
   required = false,
   disabled = false,
   className = "",
+  labelId,
 }: ProxmoxTokenInputProps) {
   const [tokenParts, setTokenParts] = useState<TokenParts>({
     user: "",
@@ -69,7 +71,7 @@ export function ProxmoxTokenInput({
   };
 
   return (
-    <div className="space-y-3">
+    <fieldset aria-labelledby={labelId} className="space-y-3 min-w-0">
       <div className="text-xs text-gray-400">Proxmox Token Format: USER@REALM!TOKENID=UUID</div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -134,6 +136,6 @@ export function ProxmoxTokenInput({
           />
         </div>
       </div>
-    </div>
+    </fieldset>
   );
 }

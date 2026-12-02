@@ -377,9 +377,9 @@ function CreateRouterModal({
         </div>
 
         <div>
-          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+          <span id={`${uid}-4-label`} className="block text-xs font-medium text-white mb-2">
             {tokenLabel(formData.kind)} *
-          </label>
+          </span>
           {formData.kind === RouterKind.LVD && (
             <p className="mb-2 text-xs text-gray-400">
               The secret the route server presents back, as{" "}
@@ -389,13 +389,14 @@ function CreateRouterModal({
           )}
           {formData.kind === RouterKind.OVH_ADDITIONAL_IP ? (
             <OvhCredentialsInput
+              labelId={`${uid}-4-label`}
               value={formData.token}
               onChange={(token) => setFormData({ ...formData, token })}
               required
             />
           ) : formData.kind === RouterKind.LINUX_SSH ? (
             <textarea
-              id={`${uid}-4`}
+              aria-labelledby={`${uid}-4-label`}
               value={formData.token}
               onChange={(e) => setFormData({ ...formData, token: e.target.value })}
               className="font-mono text-xs"
@@ -406,6 +407,7 @@ function CreateRouterModal({
           ) : (
             <div className="relative">
               <input
+                aria-labelledby={`${uid}-4-label`}
                 type={showToken ? "text" : "password"}
                 value={formData.token}
                 onChange={(e) => setFormData({ ...formData, token: e.target.value })}
@@ -559,18 +561,22 @@ function EditRouterModal({
         </div>
 
         <div>
-          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+          <span id={`${uid}-4-label`} className="block text-xs font-medium text-white mb-2">
             {tokenLabel(formData.kind)}
-          </label>
+          </span>
           {formData.kind === RouterKind.OVH_ADDITIONAL_IP ? (
             <>
-              <OvhCredentialsInput value={formData.token} onChange={(token) => setFormData({ ...formData, token })} />
+              <OvhCredentialsInput
+                labelId={`${uid}-4-label`}
+                value={formData.token}
+                onChange={(token) => setFormData({ ...formData, token })}
+              />
               <p className="mt-1 text-xs text-gray-400">Leave empty to keep the current OVH credentials</p>
             </>
           ) : formData.kind === RouterKind.LINUX_SSH ? (
             <>
               <textarea
-                id={`${uid}-4`}
+                aria-labelledby={`${uid}-4-label`}
                 value={formData.token}
                 onChange={(e) => setFormData({ ...formData, token: e.target.value })}
                 className="font-mono text-xs"
@@ -583,6 +589,7 @@ function EditRouterModal({
             <>
               <div className="relative">
                 <input
+                  aria-labelledby={`${uid}-4-label`}
                   type={showToken ? "text" : "password"}
                   value={formData.token}
                   onChange={(e) => setFormData({ ...formData, token: e.target.value })}

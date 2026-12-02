@@ -624,11 +624,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 </select>
               </div>
               <div>
-                <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-2">
+                <span id={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-2">
                   CPU Features
-                </label>
+                </span>
                 <MultiSelect
-                  id={`${uid}-6`}
+                  labelId={`${uid}-6`}
                   options={Object.values(CpuFeature)}
                   selected={formData.cpu_features}
                   onChange={(features) => setFormData({ ...formData, cpu_features: features })}

@@ -9,6 +9,7 @@ interface MultiSelectProps {
   placeholder?: string;
   className?: string;
   id?: string;
+  labelId?: string;
 }
 
 export function MultiSelect({
@@ -18,6 +19,7 @@ export function MultiSelect({
   placeholder = "Select...",
   className,
   id,
+  labelId,
 }: MultiSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,6 +52,7 @@ export function MultiSelect({
       <div
         role="combobox"
         id={id}
+        aria-labelledby={labelId}
         tabIndex={0}
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}

@@ -9,7 +9,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { ErrorState } from "../components/ErrorState";
@@ -392,6 +392,7 @@ function EditIpAssignmentModal({
   assignment: AdminVmIpAssignmentInfo;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -479,8 +480,11 @@ function EditIpAssignmentModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">IP Address *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            IP Address *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.ip}
             onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
@@ -493,8 +497,11 @@ function EditIpAssignmentModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Forward DNS (Optional)</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Forward DNS (Optional)
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={formData.dns_forward}
               onChange={(e) => setFormData({ ...formData, dns_forward: e.target.value })}
@@ -503,8 +510,11 @@ function EditIpAssignmentModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Reverse DNS (Optional)</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Reverse DNS (Optional)
+            </label>
             <input
+              id={`${uid}-3`}
               type="text"
               value={formData.dns_reverse}
               onChange={(e) => setFormData({ ...formData, dns_reverse: e.target.value })}
@@ -515,8 +525,11 @@ function EditIpAssignmentModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">ARP Reference (Optional)</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            ARP Reference (Optional)
+          </label>
           <input
+            id={`${uid}-4`}
             type="text"
             value={formData.arp_ref}
             onChange={(e) => setFormData({ ...formData, arp_ref: e.target.value })}

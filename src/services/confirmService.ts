@@ -40,7 +40,9 @@ class ConfirmService {
   private idCounter = 0;
 
   private notify(): void {
-    this.listeners.forEach((listener) => listener(this.current));
+    this.listeners.forEach((listener) => {
+      listener(this.current);
+    });
   }
 
   subscribe(listener: DialogListener): () => void {

@@ -74,9 +74,10 @@ export function ProxmoxTokenInput({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">User *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-user">User *</label>
           <input
             type="text"
+            id="proxmox-token-user"
             value={tokenParts.user}
             onChange={(e) => handlePartChange("user", e.target.value)}
             className={`text-sm ${className}`}
@@ -86,9 +87,10 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">Realm *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-realm">Realm *</label>
           <input
             type="text"
+            id="proxmox-token-realm"
             value={tokenParts.realm}
             onChange={(e) => handlePartChange("realm", e.target.value)}
             className={`text-sm ${className}`}
@@ -98,9 +100,10 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">Token ID *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-id">Token ID *</label>
           <input
             type="text"
+            id="proxmox-token-id"
             value={tokenParts.tokenId}
             onChange={(e) => handlePartChange("tokenId", e.target.value)}
             className={`text-sm ${className}`}
@@ -110,9 +113,10 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">UUID *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-uuid">UUID *</label>
           <input
             type="text"
+            id="proxmox-token-uuid"
             value={tokenParts.uuid}
             onChange={(e) => handlePartChange("uuid", e.target.value)}
             className={`text-sm font-mono ${className}`}

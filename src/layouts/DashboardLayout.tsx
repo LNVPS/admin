@@ -345,7 +345,7 @@ export function DashboardLayout() {
         <div className="flex h-16 items-center justify-between px-4">
           <span className="text-xl font-bold text-blue-500">LNVPS Admin</span>
           <button className="md:hidden" onClick={() => setSidebarOpen(false)}>
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -445,7 +445,7 @@ export function DashboardLayout() {
         <div className="md:hidden flex items-center justify-between bg-slate-800 p-4">
           <span className="text-xl font-bold text-white">LNVPS Admin</span>
           <button onClick={() => setSidebarOpen(true)} className="text-white">
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -464,7 +464,16 @@ export function DashboardLayout() {
 
       {/* Mobile backdrop */}
       {sidebarOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" onClick={() => setSidebarOpen(false)} />
+        <div
+          role="presentation"
+          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              setSidebarOpen(false);
+            }
+          }}
+        />
       )}
     </div>
   );

@@ -165,7 +165,7 @@ function ReferrersTab() {
         </Link>
       </td>
       <td className="align-top">
-        <div onClick={(e) => e.stopPropagation()} className="max-w-[16rem]">
+        <div onClick={(e) => e.stopPropagation()} role="presentation" className="max-w-[16rem]">
           <Profile pubkey={referral.user_pubkey} avatarSize="sm" />
           <Link to={`/users/${referral.user_id}`} className="text-xs text-blue-400 hover:text-blue-300">
             User #{referral.user_id}

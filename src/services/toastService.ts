@@ -13,7 +13,9 @@ class ToastService {
 
   private notifyListeners(): void {
     console.log("Toast service notifying listeners with", this.toasts.length, "toasts");
-    this.listeners.forEach((listener) => listener([...this.toasts]));
+    this.listeners.forEach((listener) => {
+      listener([...this.toasts]);
+    });
   }
 
   subscribe(listener: ToastListener): () => void {

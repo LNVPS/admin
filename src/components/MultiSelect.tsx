@@ -40,7 +40,15 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
   return (
     <div ref={containerRef} className={clsx("relative", className)}>
       <div
+        role="listbox"
+        tabIndex={0}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            setIsOpen(!isOpen);
+          }
+        }}
         className="w-full min-h-[38px] px-3 py-1.5 bg-slate-700 border border-slate-600 rounded-lg text-white cursor-pointer flex flex-wrap gap-1 items-center"
       >
         {selected.length === 0 ? (
@@ -61,11 +69,24 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
       </div>
 
       {isOpen && (
-        <div className="absolute z-50 mt-1 w-full max-h-60 overflow-auto bg-slate-700 border border-slate-600 rounded-lg shadow-lg">
+        <div
+          className={clsx(
+            "absolute z-50 mt-1 w-full max-h-60 overflow-auto bg-slate-700 border border-slate-600 rounded-lg shadow-lg",
+          )}
+          role="listbox"
+        >
           {options.map((option) => (
             <div
               key={option}
+              role="option"
+              aria-selected={selected.includes(option)}
+              tabIndex={0}
               onClick={() => toggleOption(option)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  toggleOption(option);
+                }
+              }}}
               className={clsx(
                 "px-3 py-2 cursor-pointer hover:bg-slate-600 text-sm",
                 selected.includes(option) ? "bg-slate-600 text-blue-400" : "text-white",

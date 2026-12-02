@@ -195,7 +195,7 @@ export function DiscountsPage() {
             {d.active ? (expired ? "ACTIVE (expired)" : exhausted ? "ACTIVE (exhausted)" : "ACTIVE") : "INACTIVE"}
           </span>
         </td>
-        <td className="text-right align-top" onClick={(e) => e.stopPropagation()}>
+        <td className="text-right align-top" role="presentation" onClick={(e) => e.stopPropagation()}>
           <div className="flex justify-end space-x-2">
             <Button
               size="sm"

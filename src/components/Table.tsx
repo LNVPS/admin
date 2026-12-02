@@ -197,7 +197,7 @@ export function SearchBar({ value, onChange, placeholder = "Search..." }: Search
         className="w-full rounded-lg border-0 bg-slate-700 px-4 py-2 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-        <svg className="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -62,7 +62,7 @@ export function OssReportPage() {
   useEffect(() => {
     loadReport();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadReport]);
 
   const exportCSV = () => {
     if (!reportData) return;

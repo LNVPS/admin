@@ -46,13 +46,13 @@ export function VmIpAssignmentsPage() {
 
   React.useEffect(() => {
     loadIpRanges();
-  }, []);
+  }, [loadIpRanges]);
 
   const getApiFilters = () => {
     const apiFilters: any = {};
-    if (filters.vm_id) apiFilters.vm_id = parseInt(filters.vm_id);
-    if (filters.ip_range_id) apiFilters.ip_range_id = parseInt(filters.ip_range_id);
-    if (filters.region_id) apiFilters.region_id = parseInt(filters.region_id);
+    if (filters.vm_id) apiFilters.vm_id = parseInt(filters.vm_id, 10);
+    if (filters.ip_range_id) apiFilters.ip_range_id = parseInt(filters.ip_range_id, 10);
+    if (filters.region_id) apiFilters.region_id = parseInt(filters.region_id, 10);
     if (filters.ip.trim()) apiFilters.ip = filters.ip.trim();
     if (filters.include_deleted) apiFilters.include_deleted = true;
     return apiFilters;

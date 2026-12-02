@@ -129,7 +129,7 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
                 onChange={(e) =>
                   setEditFormData({
                     ...editFormData,
-                    size: (parseInt(e.target.value) || 0) * 1024 * 1024 * 1024,
+                    size: (parseInt(e.target.value, 10) || 0) * 1024 * 1024 * 1024,
                   })
                 }
                 required
@@ -252,7 +252,7 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
             onChange={(e) =>
               setCreateFormData({
                 ...createFormData,
-                size: (parseInt(e.target.value) || 0) * 1024 * 1024 * 1024,
+                size: (parseInt(e.target.value, 10) || 0) * 1024 * 1024 * 1024,
               })
             }
             placeholder="e.g., 500"

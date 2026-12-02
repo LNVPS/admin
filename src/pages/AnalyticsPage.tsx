@@ -20,14 +20,14 @@ interface RegionData {
 }
 
 export function AnalyticsPage() {
-  const [stats, setStats] = React.useState<StatData>({
+  const [stats, _setStats] = React.useState<StatData>({
     totalUsers: 156,
     activeVMs: 432,
     revenue: 25678,
     growthRate: 12.3,
   });
 
-  const [regionData, setRegionData] = React.useState<RegionData[]>([
+  const [regionData, _setRegionData] = React.useState<RegionData[]>([
     {
       id: 1,
       name: "US East",

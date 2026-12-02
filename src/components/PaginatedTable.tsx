@@ -91,7 +91,7 @@ export function PaginatedTable<T>({
   return (
     <div className="space-y-6">
       {/* Stats Section */}
-      {calculateStats && calculateStats(items, totalItems, error)}
+      {calculateStats?.(items, totalItems, error)}
 
       {/* Toolbar (filters, etc.) — sits under the header, above the table */}
       {toolbar}

@@ -50,7 +50,7 @@ export function IpSpacesPage() {
     try {
       await adminApi.deleteIpSpace(ipSpace.id);
       refreshData();
-    } catch (error) {
+    } catch (_error) {
       // Error handled by API layer
     }
   };
@@ -63,7 +63,7 @@ export function IpSpacesPage() {
     try {
       const response = await adminApi.getIpSpacePricing(ipSpace.id);
       setPricingData(response.data);
-    } catch (error) {
+    } catch (_error) {
       setPricingData([]);
     } finally {
       setLoadingPricing(false);
@@ -345,7 +345,7 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  min_prefix_size: parseInt(e.target.value),
+                  min_prefix_size: parseInt(e.target.value, 10),
                 })
               }
               min="1"
@@ -364,7 +364,7 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  max_prefix_size: parseInt(e.target.value),
+                  max_prefix_size: parseInt(e.target.value, 10),
                 })
               }
               min="1"
@@ -380,7 +380,7 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
           <label className="block text-sm font-medium text-gray-300 mb-1">Registry</label>
           <select
             value={formData.registry}
-            onChange={(e) => setFormData({ ...formData, registry: parseInt(e.target.value) })}
+            onChange={(e) => setFormData({ ...formData, registry: parseInt(e.target.value, 10) })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
             required
           >
@@ -536,7 +536,7 @@ function EditIpSpaceModal({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  min_prefix_size: parseInt(e.target.value),
+                  min_prefix_size: parseInt(e.target.value, 10),
                 })
               }
               min="1"
@@ -554,7 +554,7 @@ function EditIpSpaceModal({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  max_prefix_size: parseInt(e.target.value),
+                  max_prefix_size: parseInt(e.target.value, 10),
                 })
               }
               min="1"
@@ -569,7 +569,7 @@ function EditIpSpaceModal({
           <label className="block text-sm font-medium text-gray-300 mb-1">Registry</label>
           <select
             value={formData.registry}
-            onChange={(e) => setFormData({ ...formData, registry: parseInt(e.target.value) })}
+            onChange={(e) => setFormData({ ...formData, registry: parseInt(e.target.value, 10) })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
             required
           >
@@ -664,7 +664,7 @@ function PricingModal({
     try {
       await adminApi.deleteIpSpacePricing(ipSpace.id, pricing.id);
       onRefresh();
-    } catch (error) {
+    } catch (_error) {
       // Error handled by API layer
     }
   };
@@ -788,7 +788,7 @@ function AddPricingForm({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  prefix_size: parseInt(e.target.value),
+                  prefix_size: parseInt(e.target.value, 10),
                 })
               }
               min={ipSpace.max_prefix_size}
@@ -908,7 +908,7 @@ function EditPricingForm({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  prefix_size: parseInt(e.target.value),
+                  prefix_size: parseInt(e.target.value, 10),
                 })
               }
               min={ipSpace.max_prefix_size}

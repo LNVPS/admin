@@ -92,10 +92,6 @@ class JobFeedbackService extends EventEmitter<JobFeedbackEvents> {
    */
   private permissionDenied = false;
 
-  constructor() {
-    super();
-  }
-
   private getServerUrl(): string {
     try {
       const saved = localStorage.getItem("lnvps_admin_server_config");

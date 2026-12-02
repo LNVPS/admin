@@ -82,14 +82,14 @@ export function ProfitLossReportPage() {
       setCompanyId(companies[0].id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companies]);
+  }, [companies, companyId]);
 
   useEffect(() => {
     if (companyId) {
       loadReport();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId]);
+  }, [companyId, loadReport]);
 
   const totals = reportData?.periods.reduce(
     (acc, p) => ({

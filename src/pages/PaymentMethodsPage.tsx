@@ -811,7 +811,7 @@ function ProviderConfigForm({
                 onChange={(e) =>
                   onChange({
                     ...onchainConfig,
-                    min_confirmations: e.target.value === "" ? null : parseInt(e.target.value),
+                    min_confirmations: e.target.value === "" ? null : parseInt(e.target.value, 10),
                   })
                 }
                 className=""
@@ -980,7 +980,7 @@ function CreatePaymentMethodModal({
             <label className="block text-xs font-medium text-white mb-2">Company *</label>
             <select
               value={formData.company_id}
-              onChange={(e) => setFormData({ ...formData, company_id: parseInt(e.target.value) })}
+              onChange={(e) => setFormData({ ...formData, company_id: parseInt(e.target.value, 10) })}
               className=""
               required
               disabled={loadingCompanies}
@@ -1427,7 +1427,7 @@ function EditPaymentMethodModal({
             <label className="block text-xs font-medium text-white mb-2">Company *</label>
             <select
               value={formData.company_id}
-              onChange={(e) => setFormData({ ...formData, company_id: parseInt(e.target.value) })}
+              onChange={(e) => setFormData({ ...formData, company_id: parseInt(e.target.value, 10) })}
               className=""
               required
               disabled={loadingCompanies}

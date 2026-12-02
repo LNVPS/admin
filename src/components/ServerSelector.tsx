@@ -62,7 +62,7 @@ export function ServerSelector() {
 
     let url = customUrl.trim();
     if (!url.startsWith("http://") && !url.startsWith("https://")) {
-      url = "https://" + url;
+      url = `https://${url}`;
     }
 
     const name = new URL(url).hostname;

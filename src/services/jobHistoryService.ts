@@ -70,10 +70,6 @@ class JobHistoryService extends EventEmitter<JobHistoryEvents> {
   private isStarted = false;
   private maxHistorySize = 1000; // Keep last 1000 jobs in memory
 
-  constructor() {
-    super();
-  }
-
   start(): void {
     if (this.isStarted) {
       return; // Already started

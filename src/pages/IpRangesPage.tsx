@@ -313,7 +313,7 @@ function ZoneSelect({
     setLoading(true);
     setError(null);
     adminApi
-      .getDnsServerZones(parseInt(dnsServerId))
+      .getDnsServerZones(parseInt(dnsServerId, 10))
       .then((data) => {
         if (!cancelled) setZones(data);
       })
@@ -386,7 +386,7 @@ function CreateIpRangeModal({
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen]);
+  }, [isOpen, fetchData]);
 
   const fetchData = async () => {
     setLoadingData(true);
@@ -416,13 +416,13 @@ function CreateIpRangeModal({
         cidr: formData.cidr,
         gateway: formData.gateway,
         enabled: formData.enabled,
-        region_id: parseInt(formData.region_id),
+        region_id: parseInt(formData.region_id, 10),
         reverse_zone_id: formData.reverse_zone_id || null,
-        access_policy_id: formData.access_policy_id ? parseInt(formData.access_policy_id) : null,
+        access_policy_id: formData.access_policy_id ? parseInt(formData.access_policy_id, 10) : null,
         allocation_mode: formData.allocation_mode,
         use_full_range: formData.use_full_range,
-        forward_dns_server_id: formData.forward_dns_server_id ? parseInt(formData.forward_dns_server_id) : null,
-        reverse_dns_server_id: formData.reverse_dns_server_id ? parseInt(formData.reverse_dns_server_id) : null,
+        forward_dns_server_id: formData.forward_dns_server_id ? parseInt(formData.forward_dns_server_id, 10) : null,
+        reverse_dns_server_id: formData.reverse_dns_server_id ? parseInt(formData.reverse_dns_server_id, 10) : null,
         forward_zone_id: formData.forward_zone_id || null,
       };
 
@@ -670,7 +670,7 @@ function EditIpRangeModal({
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen]);
+  }, [isOpen, fetchData]);
 
   const fetchData = async () => {
     setLoadingData(true);
@@ -700,13 +700,13 @@ function EditIpRangeModal({
         cidr: formData.cidr,
         gateway: formData.gateway,
         enabled: formData.enabled,
-        region_id: parseInt(formData.region_id),
+        region_id: parseInt(formData.region_id, 10),
         reverse_zone_id: formData.reverse_zone_id || null,
-        access_policy_id: formData.access_policy_id ? parseInt(formData.access_policy_id) : null,
+        access_policy_id: formData.access_policy_id ? parseInt(formData.access_policy_id, 10) : null,
         allocation_mode: formData.allocation_mode,
         use_full_range: formData.use_full_range,
-        forward_dns_server_id: formData.forward_dns_server_id ? parseInt(formData.forward_dns_server_id) : null,
-        reverse_dns_server_id: formData.reverse_dns_server_id ? parseInt(formData.reverse_dns_server_id) : null,
+        forward_dns_server_id: formData.forward_dns_server_id ? parseInt(formData.forward_dns_server_id, 10) : null,
+        reverse_dns_server_id: formData.reverse_dns_server_id ? parseInt(formData.reverse_dns_server_id, 10) : null,
         forward_zone_id: formData.forward_zone_id || null,
       };
 
@@ -924,7 +924,7 @@ function FreeIpsModal({
     if (isOpen) {
       fetchFreeIps();
     }
-  }, [isOpen, ipRange.id]);
+  }, [isOpen, fetchFreeIps]);
 
   const fetchFreeIps = async () => {
     setLoading(true);

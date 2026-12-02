@@ -6,7 +6,7 @@ import {
   ShieldCheckIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Card } from "../components/Card";
 import { Pagination, SearchBar, Table } from "../components/Table";
 
@@ -25,8 +25,8 @@ export function AuditLogPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalEntries, setTotalEntries] = useState(0);
-  const [isLoading, setIsLoading] = useState(false);
-  const [logEntries, setLogEntries] = useState<AuditLogEntry[]>([
+  const [isLoading, _setIsLoading] = useState(false);
+  const [logEntries, _setLogEntries] = useState<AuditLogEntry[]>([
     {
       id: 1,
       timestamp: new Date().toISOString(),

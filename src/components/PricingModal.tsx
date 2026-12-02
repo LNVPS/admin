@@ -162,7 +162,7 @@ const getFormDataFromPricing = (pricing: AdminCustomPricingInfo): FormData => ({
 });
 
 const rangeBound = (value: string, planDefault: number | null): number =>
-  value !== "" ? parseInt(value) || 0 : (planDefault ?? 0);
+  value !== "" ? parseInt(value, 10) || 0 : (planDefault ?? 0);
 
 export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingModalProps) {
   const adminApi = useAdminApi();
@@ -216,29 +216,29 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
       const submitData: any = {
         name: formData.name,
         enabled: formData.enabled,
-        region_id: parseInt(formData.region_id),
+        region_id: parseInt(formData.region_id, 10),
         currency: formData.currency,
-        interval_amount: Math.max(1, parseInt(formData.interval_amount) || 1),
+        interval_amount: Math.max(1, parseInt(formData.interval_amount, 10) || 1),
         interval_type: formData.interval_type,
         rate_scale: formData.rate_scale,
         cpu_cost: formData.cpu_cost,
         memory_cost: formData.memory_cost,
         ip4_cost: formData.ip4_cost,
         ip6_cost: formData.ip6_cost,
-        min_cpu: parseInt(formData.min_cpu) || 0,
-        max_cpu: parseInt(formData.max_cpu) || 0,
-        min_memory: (parseInt(formData.min_memory) || 0) * 1024 * 1024 * 1024,
-        max_memory: (parseInt(formData.max_memory) || 0) * 1024 * 1024 * 1024,
-        min_ip4: parseInt(formData.min_ip4) || 0,
-        max_ip4: parseInt(formData.max_ip4) || 0,
-        min_ip6: parseInt(formData.min_ip6) || 0,
-        max_ip6: parseInt(formData.max_ip6) || 0,
+        min_cpu: parseInt(formData.min_cpu, 10) || 0,
+        max_cpu: parseInt(formData.max_cpu, 10) || 0,
+        min_memory: (parseInt(formData.min_memory, 10) || 0) * 1024 * 1024 * 1024,
+        max_memory: (parseInt(formData.max_memory, 10) || 0) * 1024 * 1024 * 1024,
+        min_ip4: parseInt(formData.min_ip4, 10) || 0,
+        max_ip4: parseInt(formData.max_ip4, 10) || 0,
+        min_ip6: parseInt(formData.min_ip6, 10) || 0,
+        max_ip6: parseInt(formData.max_ip6, 10) || 0,
         disk_pricing: formData.disk_pricing.map((disk) => ({
           kind: disk.kind,
           interface: disk.interface,
           cost: disk.cost,
-          min_disk_size: (parseInt(disk.min_disk_size) || 0) * 1024 * 1024 * 1024,
-          max_disk_size: (parseInt(disk.max_disk_size) || 0) * 1024 * 1024 * 1024,
+          min_disk_size: (parseInt(disk.min_disk_size, 10) || 0) * 1024 * 1024 * 1024,
+          max_disk_size: (parseInt(disk.max_disk_size, 10) || 0) * 1024 * 1024 * 1024,
         })),
       };
 
@@ -253,16 +253,16 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
       }
 
       submitData.cpu_limit = formData.cpu_limit !== "" ? parseFloat(formData.cpu_limit) : null;
-      submitData.network_mbps = formData.network_mbps !== "" ? parseInt(formData.network_mbps) : null;
+      submitData.network_mbps = formData.network_mbps !== "" ? parseInt(formData.network_mbps, 10) : null;
       submitData.min_network_mbps = rangeBound(formData.min_network_mbps, submitData.network_mbps);
       submitData.max_network_mbps = rangeBound(formData.max_network_mbps, submitData.network_mbps);
       submitData.network_cost_per_gbps = formData.network_cost_per_gbps;
-      submitData.transfer_gb = formData.transfer_gb !== "" ? parseInt(formData.transfer_gb) : null;
+      submitData.transfer_gb = formData.transfer_gb !== "" ? parseInt(formData.transfer_gb, 10) : null;
       submitData.min_transfer_gb = rangeBound(formData.min_transfer_gb, submitData.transfer_gb);
       submitData.max_transfer_gb = rangeBound(formData.max_transfer_gb, submitData.transfer_gb);
       submitData.transfer_cost_per_tb = formData.transfer_cost_per_tb;
-      submitData.disk_iops_read = formData.disk_iops_read !== "" ? parseInt(formData.disk_iops_read) : null;
-      submitData.disk_iops_write = formData.disk_iops_write !== "" ? parseInt(formData.disk_iops_write) : null;
+      submitData.disk_iops_read = formData.disk_iops_read !== "" ? parseInt(formData.disk_iops_read, 10) : null;
+      submitData.disk_iops_write = formData.disk_iops_write !== "" ? parseInt(formData.disk_iops_write, 10) : null;
       submitData.disk_mbps_read = formData.disk_mbps_read !== "" ? parseFloat(formData.disk_mbps_read) : null;
       submitData.disk_mbps_write = formData.disk_mbps_write !== "" ? parseFloat(formData.disk_mbps_write) : null;
 

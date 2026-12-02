@@ -1,5 +1,5 @@
 import { Cog6ToothIcon, GlobeAltIcon, KeyIcon, ServerIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Button } from "../components/Button";
 import { Card, DetailList, DetailRow } from "../components/Card";
 import { Modal } from "../components/Modal";
@@ -82,7 +82,7 @@ export function SystemPage() {
     },
   ];
 
-  const renderValue = (key: keyof SystemSettings, value: any) => {
+  const renderValue = (_key: keyof SystemSettings, value: any) => {
     if (typeof value === "boolean") {
       return value ? <span className="text-green-500">Enabled</span> : <span className="text-red-500">Disabled</span>;
     }
@@ -156,7 +156,7 @@ export function SystemPage() {
                 type={typeof settings[editingKey] === "number" ? "number" : "text"}
                 value={editValue}
                 onChange={(e) =>
-                  setEditValue(typeof settings[editingKey] === "number" ? parseInt(e.target.value) : e.target.value)
+                  setEditValue(typeof settings[editingKey] === "number" ? parseInt(e.target.value, 10) : e.target.value)
                 }
                 className="w-full rounded-md border-gray-600 bg-gray-700 text-white"
               />

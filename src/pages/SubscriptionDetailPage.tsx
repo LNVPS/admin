@@ -35,7 +35,6 @@ import { useToast } from "../hooks/useToast";
 import { useUserRoles } from "../hooks/useUserRoles";
 import {
   AdminPaymentMethod,
-  type AdminSubscriptionInfo,
   type AdminSubscriptionLineItemInfo,
   type AdminSubscriptionLineItemResource,
   type AdminSubscriptionPaymentInfo,
@@ -73,7 +72,7 @@ export function SubscriptionDetailPage() {
     try {
       await adminApi.deleteSubscriptionLineItem(lineItem.id);
       refreshData();
-    } catch (error) {
+    } catch (_error) {
       // Error handled by API layer
     }
   };
@@ -118,7 +117,7 @@ export function SubscriptionDetailPage() {
         updated.expires ? `Now expires ${new Date(updated.expires).toLocaleString()}.` : `Granted ${days} day(s).`,
       );
       refreshData();
-    } catch (error) {
+    } catch (_error) {
       // Error handled by API layer
     } finally {
       setExtending(false);
@@ -138,7 +137,7 @@ export function SubscriptionDetailPage() {
     try {
       await adminApi.deleteSubscription(subscription.id);
       navigate("/subscriptions");
-    } catch (error) {
+    } catch (_error) {
       // Error handled by API layer
     }
   };

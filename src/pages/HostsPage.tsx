@@ -72,7 +72,7 @@ export function HostsPage() {
         setRegions(response.data);
       })
       .catch(console.error);
-  }, []);
+  }, [adminApi.getRegions]);
 
   const handleEdit = (host: AdminHostInfo) => {
     setSelectedHost(host);
@@ -497,7 +497,7 @@ function CreateHostModal({
         name: formData.name,
         ip: formData.ip,
         api_token: formData.api_token,
-        region_id: parseInt(formData.region_id),
+        region_id: parseInt(formData.region_id, 10),
         kind: formData.kind,
         cpu: formData.cpu,
         memory: formData.memory,
@@ -508,10 +508,10 @@ function CreateHostModal({
       };
 
       if (formData.vlan_id) {
-        hostData.vlan_id = parseInt(formData.vlan_id);
+        hostData.vlan_id = parseInt(formData.vlan_id, 10);
       }
       if (formData.mtu) {
-        hostData.mtu = parseInt(formData.mtu);
+        hostData.mtu = parseInt(formData.mtu, 10);
       }
       if (formData.sunset_date) {
         hostData.sunset_date = new Date(formData.sunset_date).toISOString();
@@ -650,7 +650,7 @@ function CreateHostModal({
               type="number"
               min="1"
               value={formData.cpu}
-              onChange={(e) => setFormData({ ...formData, cpu: parseInt(e.target.value) || 0 })}
+              onChange={(e) => setFormData({ ...formData, cpu: parseInt(e.target.value, 10) || 0 })}
               className=""
               required
             />
@@ -664,7 +664,7 @@ function CreateHostModal({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  memory: (parseInt(e.target.value) || 0) * 1024 * 1024 * 1024,
+                  memory: (parseInt(e.target.value, 10) || 0) * 1024 * 1024 * 1024,
                 })
               }
               className=""
@@ -902,7 +902,7 @@ function EditHostModal({
     try {
       const updates: any = {
         name: formData.name || undefined,
-        region_id: parseInt(formData.region_id) || undefined,
+        region_id: parseInt(formData.region_id, 10) || undefined,
         sunset_date: formData.sunset_date ? new Date(formData.sunset_date).toISOString() : null,
         enabled: formData.enabled,
         load_cpu: formData.load_cpu,
@@ -916,8 +916,8 @@ function EditHostModal({
       // saving turned it into a Proxmox host with a tunnel address for a URL.
       if (!isNode) {
         updates.ip = formData.ip || undefined;
-        updates.vlan_id = formData.vlan_id ? parseInt(formData.vlan_id) : null;
-        updates.mtu = formData.mtu ? parseInt(formData.mtu) : null;
+        updates.vlan_id = formData.vlan_id ? parseInt(formData.vlan_id, 10) : null;
+        updates.mtu = formData.mtu ? parseInt(formData.mtu, 10) : null;
         // Only include API token if it was entered
         if (formData.api_token) {
           updates.api_token = formData.api_token;
@@ -1254,7 +1254,7 @@ function ImportVmModal({
       .getUsers({ limit: 1000 })
       .then((res) => setUsers(res.data))
       .catch((err) => console.error("Failed to load users:", err));
-  }, [isOpen]);
+  }, [isOpen, adminApi.getUsers]);
 
   // Reset state when reopened for a different host
   useEffect(() => {
@@ -1265,7 +1265,7 @@ function ImportVmModal({
       setReason("");
       setDiscoverError(null);
     }
-  }, [isOpen, host.id]);
+  }, [isOpen]);
 
   const discover = async () => {
     setDiscovering(true);

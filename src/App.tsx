@@ -99,443 +99,441 @@ function AppContent() {
   }, []);
 
   return (
-    <>
-      <Router>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
+    <Router>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
 
-          <Route path="/" element={<ProtectedLayout />}>
-            <Route index element={<SmartRedirect />} />
-            <Route
-              path="activity"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <ActivityPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="sanctions"
-              element={
-                <PermissionGuard requiredPermissions={["sanctions::view"]}>
-                  <SanctionsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="sanctions/matches/:id"
-              element={
-                <PermissionGuard requiredPermissions={["sanctions::view"]}>
-                  <SanctionMatchDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="abuse"
-              element={
-                <PermissionGuard requiredPermissions={["abuse::view"]}>
-                  <AbuseCasesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="abuse/:id"
-              element={
-                <PermissionGuard requiredPermissions={["abuse::view"]}>
-                  <AbuseCaseDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="users"
-              element={
-                <PermissionGuard requiredPermissions={["users::view"]}>
-                  <UsersPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="users/:id"
-              element={
-                <PermissionGuard requiredPermissions={["users::view"]}>
-                  <UserDetailsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="vms"
-              element={
-                <PermissionGuard requiredPermissions={["virtual_machines::view"]}>
-                  <VMsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="vms/:id"
-              element={
-                <PermissionGuard requiredPermissions={["virtual_machines::view"]}>
-                  <VMDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="hosts"
-              element={
-                <PermissionGuard requiredPermissions={["hosts::view"]}>
-                  <HostsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="roles"
-              element={
-                <PermissionGuard requiredPermissions={["roles::view"]}>
-                  <RolesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="analytics"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <AnalyticsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="system"
-              element={
-                <PermissionGuard requiredPermissions={["system::view"]}>
-                  <SystemPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="audit"
-              element={
-                <PermissionGuard requiredPermissions={["audit::view"]}>
-                  <AuditLogPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="regions"
-              element={
-                <PermissionGuard requiredPermissions={["host_region::view"]}>
-                  <RegionsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="os-images"
-              element={
-                <PermissionGuard requiredPermissions={["vm_os_image::view"]}>
-                  <OsImagesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="vm-templates"
-              element={
-                <PermissionGuard requiredPermissions={["vm_template::view"]}>
-                  <VmTemplatesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="custom-pricing"
-              element={
-                <PermissionGuard requiredPermissions={["vm_custom_pricing::view"]}>
-                  <CustomPricingPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="companies"
-              element={
-                <PermissionGuard requiredPermissions={["company::view"]}>
-                  <CompaniesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="ip-ranges"
-              element={
-                <PermissionGuard requiredPermissions={["ip_range::view"]}>
-                  <IpRangesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="vm-ip-assignments"
-              element={
-                <PermissionGuard requiredPermissions={["ip_range::view"]}>
-                  <VmIpAssignmentsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="ip-address/:ip"
-              element={
-                <PermissionGuard requiredPermissions={["ip_range::view"]}>
-                  <IpAddressDetailsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="dns-servers"
-              element={
-                <PermissionGuard requiredPermissions={["dns_server::view"]}>
-                  <DnsServersPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="apps"
-              element={
-                <PermissionGuard requiredPermissions={["app::view"]}>
-                  <AppsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="app-clusters"
-              element={
-                <PermissionGuard requiredPermissions={["app::view"]}>
-                  <AppClustersPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="app-deployments"
-              element={
-                <PermissionGuard requiredPermissions={["app_deployment::view"]}>
-                  <AppDeploymentsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="access-policies"
-              element={
-                <PermissionGuard requiredPermissions={["access_policy::view"]}>
-                  <AccessPoliciesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="routers"
-              element={
-                <PermissionGuard requiredPermissions={["router::view"]}>
-                  <RoutersPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="routers/:id"
-              element={
-                <PermissionGuard requiredPermissions={["router::view"]}>
-                  <RouterDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="agent/conversations"
-              element={
-                <PermissionGuard requiredPermissions={["support_agent::view"]}>
-                  <AgentConversationsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="agent/conversations/:id"
-              element={
-                <PermissionGuard requiredPermissions={["support_agent::view"]}>
-                  <AgentConversationDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="marketplace/nodes"
-              element={
-                <PermissionGuard requiredPermissions={["marketplace_node::view"]}>
-                  <MarketplaceNodesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="marketplace/operators"
-              element={
-                <PermissionGuard requiredPermissions={["marketplace_operator::view"]}>
-                  <MarketplaceOperatorsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="tunnel-pools"
-              element={
-                <PermissionGuard requiredPermissions={["router::view"]}>
-                  <TunnelPoolsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="vpn-services"
-              element={
-                <PermissionGuard requiredPermissions={["vpn_service::view"]}>
-                  <VpnServicesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="vpn-subscriptions"
-              element={
-                <PermissionGuard requiredPermissions={["vpn_subscription::view"]}>
-                  <VpnSubscriptionsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="sales-report"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <SalesReportPage />
-                </PermissionGuard>
-              }
-            />
-            {/* Old Referred VMs page merged into the Referral Program tabs */}
-            <Route path="referrals" element={<Navigate to="/referral-program?tab=vms" replace />} />
-            <Route
-              path="referral-program"
-              element={
-                <PermissionGuard requiredPermissions={["referral::view", "virtual_machines::view"]}>
-                  <ReferralProgramPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="referral-program/:id"
-              element={
-                <PermissionGuard requiredPermissions={["referral::view"]}>
-                  <ReferralProgramDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="referrals-report"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <ReferralsReportPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="traffic-report"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <TrafficReportPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="bulk-message"
-              element={
-                <PermissionGuard requiredPermissions={["users::update"]}>
-                  <BulkMessagePage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="job-history"
-              element={
-                <PermissionGuard requiredPermissions={["virtual_machines::view"]}>
-                  <JobHistoryPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="ip-spaces"
-              element={
-                <PermissionGuard requiredPermissions={["ip_space::view"]}>
-                  <IpSpacesPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="subscriptions"
-              element={
-                <PermissionGuard requiredPermissions={["subscriptions::view"]}>
-                  <SubscriptionsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="subscriptions/:id"
-              element={
-                <PermissionGuard requiredPermissions={["subscriptions::view"]}>
-                  <SubscriptionDetailPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="resource-costs"
-              element={
-                <PermissionGuard requiredPermissions={["resource_cost::view"]}>
-                  <ResourceCostsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="profit-loss"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <ProfitLossReportPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="renewals-report"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <RenewalsReportPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="oss-report"
-              element={
-                <PermissionGuard requiredPermissions={["analytics::view"]}>
-                  <OssReportPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="payment-methods"
-              element={
-                <PermissionGuard requiredPermissions={["payment_method_config::view"]}>
-                  <PaymentMethodsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="discounts"
-              element={
-                <PermissionGuard requiredPermissions={["discount::view"]}>
-                  <DiscountsPage />
-                </PermissionGuard>
-              }
-            />
-            <Route
-              path="discounts/:id"
-              element={
-                <PermissionGuard requiredPermissions={["discount::view"]}>
-                  <DiscountDetailPage />
-                </PermissionGuard>
-              }
-            />
-          </Route>
-        </Routes>
-      </Router>
-    </>
+        <Route path="/" element={<ProtectedLayout />}>
+          <Route index element={<SmartRedirect />} />
+          <Route
+            path="activity"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <ActivityPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="sanctions"
+            element={
+              <PermissionGuard requiredPermissions={["sanctions::view"]}>
+                <SanctionsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="sanctions/matches/:id"
+            element={
+              <PermissionGuard requiredPermissions={["sanctions::view"]}>
+                <SanctionMatchDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="abuse"
+            element={
+              <PermissionGuard requiredPermissions={["abuse::view"]}>
+                <AbuseCasesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="abuse/:id"
+            element={
+              <PermissionGuard requiredPermissions={["abuse::view"]}>
+                <AbuseCaseDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="users"
+            element={
+              <PermissionGuard requiredPermissions={["users::view"]}>
+                <UsersPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="users/:id"
+            element={
+              <PermissionGuard requiredPermissions={["users::view"]}>
+                <UserDetailsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="vms"
+            element={
+              <PermissionGuard requiredPermissions={["virtual_machines::view"]}>
+                <VMsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="vms/:id"
+            element={
+              <PermissionGuard requiredPermissions={["virtual_machines::view"]}>
+                <VMDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="hosts"
+            element={
+              <PermissionGuard requiredPermissions={["hosts::view"]}>
+                <HostsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="roles"
+            element={
+              <PermissionGuard requiredPermissions={["roles::view"]}>
+                <RolesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="analytics"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <AnalyticsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="system"
+            element={
+              <PermissionGuard requiredPermissions={["system::view"]}>
+                <SystemPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="audit"
+            element={
+              <PermissionGuard requiredPermissions={["audit::view"]}>
+                <AuditLogPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="regions"
+            element={
+              <PermissionGuard requiredPermissions={["host_region::view"]}>
+                <RegionsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="os-images"
+            element={
+              <PermissionGuard requiredPermissions={["vm_os_image::view"]}>
+                <OsImagesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="vm-templates"
+            element={
+              <PermissionGuard requiredPermissions={["vm_template::view"]}>
+                <VmTemplatesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="custom-pricing"
+            element={
+              <PermissionGuard requiredPermissions={["vm_custom_pricing::view"]}>
+                <CustomPricingPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="companies"
+            element={
+              <PermissionGuard requiredPermissions={["company::view"]}>
+                <CompaniesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="ip-ranges"
+            element={
+              <PermissionGuard requiredPermissions={["ip_range::view"]}>
+                <IpRangesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="vm-ip-assignments"
+            element={
+              <PermissionGuard requiredPermissions={["ip_range::view"]}>
+                <VmIpAssignmentsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="ip-address/:ip"
+            element={
+              <PermissionGuard requiredPermissions={["ip_range::view"]}>
+                <IpAddressDetailsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="dns-servers"
+            element={
+              <PermissionGuard requiredPermissions={["dns_server::view"]}>
+                <DnsServersPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="apps"
+            element={
+              <PermissionGuard requiredPermissions={["app::view"]}>
+                <AppsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="app-clusters"
+            element={
+              <PermissionGuard requiredPermissions={["app::view"]}>
+                <AppClustersPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="app-deployments"
+            element={
+              <PermissionGuard requiredPermissions={["app_deployment::view"]}>
+                <AppDeploymentsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="access-policies"
+            element={
+              <PermissionGuard requiredPermissions={["access_policy::view"]}>
+                <AccessPoliciesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="routers"
+            element={
+              <PermissionGuard requiredPermissions={["router::view"]}>
+                <RoutersPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="routers/:id"
+            element={
+              <PermissionGuard requiredPermissions={["router::view"]}>
+                <RouterDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="agent/conversations"
+            element={
+              <PermissionGuard requiredPermissions={["support_agent::view"]}>
+                <AgentConversationsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="agent/conversations/:id"
+            element={
+              <PermissionGuard requiredPermissions={["support_agent::view"]}>
+                <AgentConversationDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="marketplace/nodes"
+            element={
+              <PermissionGuard requiredPermissions={["marketplace_node::view"]}>
+                <MarketplaceNodesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="marketplace/operators"
+            element={
+              <PermissionGuard requiredPermissions={["marketplace_operator::view"]}>
+                <MarketplaceOperatorsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="tunnel-pools"
+            element={
+              <PermissionGuard requiredPermissions={["router::view"]}>
+                <TunnelPoolsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="vpn-services"
+            element={
+              <PermissionGuard requiredPermissions={["vpn_service::view"]}>
+                <VpnServicesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="vpn-subscriptions"
+            element={
+              <PermissionGuard requiredPermissions={["vpn_subscription::view"]}>
+                <VpnSubscriptionsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="sales-report"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <SalesReportPage />
+              </PermissionGuard>
+            }
+          />
+          {/* Old Referred VMs page merged into the Referral Program tabs */}
+          <Route path="referrals" element={<Navigate to="/referral-program?tab=vms" replace />} />
+          <Route
+            path="referral-program"
+            element={
+              <PermissionGuard requiredPermissions={["referral::view", "virtual_machines::view"]}>
+                <ReferralProgramPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="referral-program/:id"
+            element={
+              <PermissionGuard requiredPermissions={["referral::view"]}>
+                <ReferralProgramDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="referrals-report"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <ReferralsReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="traffic-report"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <TrafficReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="bulk-message"
+            element={
+              <PermissionGuard requiredPermissions={["users::update"]}>
+                <BulkMessagePage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="job-history"
+            element={
+              <PermissionGuard requiredPermissions={["virtual_machines::view"]}>
+                <JobHistoryPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="ip-spaces"
+            element={
+              <PermissionGuard requiredPermissions={["ip_space::view"]}>
+                <IpSpacesPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="subscriptions"
+            element={
+              <PermissionGuard requiredPermissions={["subscriptions::view"]}>
+                <SubscriptionsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="subscriptions/:id"
+            element={
+              <PermissionGuard requiredPermissions={["subscriptions::view"]}>
+                <SubscriptionDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="resource-costs"
+            element={
+              <PermissionGuard requiredPermissions={["resource_cost::view"]}>
+                <ResourceCostsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="profit-loss"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <ProfitLossReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="renewals-report"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <RenewalsReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="oss-report"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <OssReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="payment-methods"
+            element={
+              <PermissionGuard requiredPermissions={["payment_method_config::view"]}>
+                <PaymentMethodsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="discounts"
+            element={
+              <PermissionGuard requiredPermissions={["discount::view"]}>
+                <DiscountsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="discounts/:id"
+            element={
+              <PermissionGuard requiredPermissions={["discount::view"]}>
+                <DiscountDetailPage />
+              </PermissionGuard>
+            }
+          />
+        </Route>
+      </Routes>
+    </Router>
   );
 }
 

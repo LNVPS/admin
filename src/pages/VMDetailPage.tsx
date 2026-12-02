@@ -54,7 +54,7 @@ import {
 } from "../lib/api";
 import { confirmDialog, promptDialog } from "../services/confirmService";
 import { toastService } from "../services/toastService";
-import { CURRENCIES, formatCurrency } from "../utils/currency";
+import { formatCurrency } from "../utils/currency";
 import { formatBytes } from "../utils/formatBytes";
 import { migrationPhase } from "../utils/migratePlan";
 import { diffStates, formatDiffValue, metadataEntries } from "../utils/stateDiff";
@@ -116,7 +116,7 @@ export function VMDetailPage() {
   // Initial load
   useEffect(() => {
     loadVM();
-  }, [vmId, adminApi]);
+  }, [loadVM]);
 
   // Auto-refresh every 30 seconds
   useEffect(() => {
@@ -127,7 +127,7 @@ export function VMDetailPage() {
     }, 30000); // 30 seconds
 
     return () => clearInterval(interval);
-  }, [vm, vmId, adminApi, actionLoading]);
+  }, [vm, actionLoading, loadVM]);
 
   const handleStartVM = async () => {
     if (!vm) return;
@@ -221,7 +221,7 @@ export function VMDetailPage() {
     if (daysInput === null) return;
 
     const days = parseInt(daysInput, 10);
-    if (isNaN(days) || days < 1 || days > 365) {
+    if (Number.isNaN(days) || days < 1 || days > 365) {
       toastService.error("Invalid input", "Please enter a valid number of days between 1 and 365.");
       return;
     }

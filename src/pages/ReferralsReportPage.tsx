@@ -97,14 +97,14 @@ export function ReferralsReportPage() {
   // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, []);
+  }, [loadCompanies]);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadReferralData();
     }
-  }, [companyId]);
+  }, [companyId, companiesLoading, loadReferralData]);
 
   const generatePeriodSummaries = () => {
     if (!reportData) return [];
@@ -417,7 +417,7 @@ export function ReferralsReportPage() {
             <label className="block text-sm font-medium text-gray-300 mb-1">Company</label>
             <select
               value={companyId || ""}
-              onChange={(e) => setCompanyId(e.target.value ? parseInt(e.target.value) : null)}
+              onChange={(e) => setCompanyId(e.target.value ? parseInt(e.target.value, 10) : null)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
               disabled={companiesLoading}
             >

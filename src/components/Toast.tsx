@@ -90,7 +90,7 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
       clearTimeout(showTimer);
       if (dismissTimer) clearTimeout(dismissTimer);
     };
-  }, [toast.duration]);
+  }, [toast.duration, handleDismiss]);
 
   const handleDismiss = () => {
     setIsExiting(true);

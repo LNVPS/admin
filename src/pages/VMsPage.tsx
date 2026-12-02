@@ -147,16 +147,16 @@ export function VMsPage() {
   const getApiFilters = () => {
     const apiFilters: any = {};
 
-    if (filters.user_id && !isNaN(Number(filters.user_id))) {
+    if (filters.user_id && !Number.isNaN(Number(filters.user_id))) {
       apiFilters.user_id = Number(filters.user_id);
     }
-    if (filters.host_id && !isNaN(Number(filters.host_id))) {
+    if (filters.host_id && !Number.isNaN(Number(filters.host_id))) {
       apiFilters.host_id = Number(filters.host_id);
     }
     if (filters.pubkey.trim()) {
       apiFilters.pubkey = parsePubkey(filters.pubkey);
     }
-    if (filters.region_id && !isNaN(Number(filters.region_id))) {
+    if (filters.region_id && !Number.isNaN(Number(filters.region_id))) {
       apiFilters.region_id = Number(filters.region_id);
     }
     if (filters.include_deleted) {
@@ -251,7 +251,7 @@ export function VMsPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 const id = vmIdInput.trim();
-                if (id && !isNaN(Number(id))) {
+                if (id && !Number.isNaN(Number(id))) {
                   navigate(`/vms/${id}`);
                   setVmIdInput("");
                 }

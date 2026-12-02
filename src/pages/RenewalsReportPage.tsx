@@ -66,14 +66,14 @@ export function RenewalsReportPage() {
       setCompanyId(companies[0].id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companies]);
+  }, [companies, companyId]);
 
   useEffect(() => {
     if (companyId) {
       loadReport();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId]);
+  }, [companyId, loadReport]);
 
   const periods = reportData?.periods ?? [];
   const cohorts = reportData?.cohorts ?? [];
@@ -81,7 +81,7 @@ export function RenewalsReportPage() {
   const maxOffset = cohorts.reduce((m, c) => Math.max(m, c.retained_pct.length - 1), 0);
   // `complete` comes from the server, which owns the notion of "this month".
   const upcoming = periods.filter((p) => !p.complete);
-  const complete = periods.filter((p) => p.complete);
+  const _complete = periods.filter((p) => p.complete);
 
   const totals = {
     due: upcoming.reduce((a, p) => a + p.due, 0),

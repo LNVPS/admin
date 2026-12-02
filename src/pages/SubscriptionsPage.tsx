@@ -62,7 +62,7 @@ export function SubscriptionsPage() {
     }, 300);
     return () => clearTimeout(handle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInput]);
+  }, [searchInput, syncParam]);
 
   const clearFilters = () => {
     setFilters({ user_id: "", search: "", show_inactive: "", auto_renewal: "" });
@@ -157,7 +157,7 @@ export function SubscriptionsPage() {
     try {
       await adminApi.deleteSubscription(sub.id);
       refreshData();
-    } catch (error) {
+    } catch (_error) {
       // Error handled by API layer
     }
   };
@@ -423,8 +423,8 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
     setError(null);
 
     try {
-      const userId = parseInt(formData.user_id);
-      if (isNaN(userId) || userId <= 0) {
+      const userId = parseInt(formData.user_id, 10);
+      if (Number.isNaN(userId) || userId <= 0) {
         setError("Please enter a valid user ID");
         setSubmitting(false);
         return;

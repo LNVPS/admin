@@ -67,7 +67,7 @@ export function IpAddressDetailsPage() {
     if (decodedIp) {
       loadIpDetails();
     }
-  }, [decodedIp]);
+  }, [decodedIp, loadIpDetails]);
 
   const loadIpDetails = async () => {
     if (!decodedIp) return;

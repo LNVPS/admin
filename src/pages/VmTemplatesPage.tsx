@@ -440,12 +440,12 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
     try {
       const resourceLimits = {
         cpu_limit: formData.cpu_limit !== "" ? parseFloat(formData.cpu_limit) : null,
-        network_mbps: formData.network_mbps !== "" ? parseInt(formData.network_mbps) : null,
-        transfer_gb: formData.transfer_gb !== "" ? parseInt(formData.transfer_gb) : null,
-        disk_iops_read: formData.disk_iops_read !== "" ? parseInt(formData.disk_iops_read) : null,
-        disk_iops_write: formData.disk_iops_write !== "" ? parseInt(formData.disk_iops_write) : null,
-        disk_mbps_read: formData.disk_mbps_read !== "" ? parseInt(formData.disk_mbps_read) : null,
-        disk_mbps_write: formData.disk_mbps_write !== "" ? parseInt(formData.disk_mbps_write) : null,
+        network_mbps: formData.network_mbps !== "" ? parseInt(formData.network_mbps, 10) : null,
+        transfer_gb: formData.transfer_gb !== "" ? parseInt(formData.transfer_gb, 10) : null,
+        disk_iops_read: formData.disk_iops_read !== "" ? parseInt(formData.disk_iops_read, 10) : null,
+        disk_iops_write: formData.disk_iops_write !== "" ? parseInt(formData.disk_iops_write, 10) : null,
+        disk_mbps_read: formData.disk_mbps_read !== "" ? parseInt(formData.disk_mbps_read, 10) : null,
+        disk_mbps_write: formData.disk_mbps_write !== "" ? parseInt(formData.disk_mbps_write, 10) : null,
       };
 
       if (isEdit) {
@@ -453,7 +453,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
           name: formData.name,
           enabled: formData.enabled,
           expires: formData.expires || null,
-          cpu: parseInt(formData.cpu) || 1,
+          cpu: parseInt(formData.cpu, 10) || 1,
           cpu_mfg: formData.cpu_mfg || null,
           cpu_arch: formData.cpu_arch || null,
           cpu_features: formData.cpu_features,
@@ -462,8 +462,8 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
           disk_type: formData.disk_type,
           disk_interface: formData.disk_interface,
           region_id: formData.region_id,
-          ip4_count: parseInt(formData.ip4_count) || 0,
-          ip6_count: parseInt(formData.ip6_count) || 0,
+          ip4_count: parseInt(formData.ip4_count, 10) || 0,
+          ip6_count: parseInt(formData.ip6_count, 10) || 0,
           cost_plan_name: formData.cost_plan_name,
           cost_plan_amount: formData.cost_plan_amount,
           cost_plan_currency: formData.cost_plan_currency,
@@ -471,20 +471,20 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
           cost_plan_interval_type: formData.cost_plan_interval_type,
           ...resourceLimits,
         };
-        await adminApi.updateVmTemplate(template!.id, updates);
+        await adminApi.updateVmTemplate(template?.id, updates);
       } else {
         const data: any = {
           name: formData.name,
           enabled: formData.enabled,
           expires: formData.expires || null,
-          cpu: parseInt(formData.cpu) || 1,
+          cpu: parseInt(formData.cpu, 10) || 1,
           memory: (parseFloat(formData.memory) || 1) * 1024 * 1024 * 1024,
           disk_size: (parseFloat(formData.disk_size) || 20) * 1024 * 1024 * 1024,
           disk_type: formData.disk_type,
           disk_interface: formData.disk_interface,
           region_id: formData.region_id,
-          ip4_count: parseInt(formData.ip4_count) || 0,
-          ip6_count: parseInt(formData.ip6_count) || 0,
+          ip4_count: parseInt(formData.ip4_count, 10) || 0,
+          ip6_count: parseInt(formData.ip6_count, 10) || 0,
         };
         if (formData.cpu_mfg) data.cpu_mfg = formData.cpu_mfg;
         if (formData.cpu_arch) data.cpu_arch = formData.cpu_arch;
@@ -524,7 +524,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isEdit ? `Edit Template: ${template!.name}` : "Create VM Template"}
+      title={isEdit ? `Edit Template: ${template?.name}` : "Create VM Template"}
       size="3xl"
       footer={
         <>
@@ -686,7 +686,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
               <select
                 required
                 value={formData.region_id}
-                onChange={(e) => setFormData({ ...formData, region_id: parseInt(e.target.value) })}
+                onChange={(e) => setFormData({ ...formData, region_id: parseInt(e.target.value, 10) })}
                 className={inputCls}
               >
                 {regions.map((region) => (
@@ -720,7 +720,7 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                   <select
                     required
                     value={formData.cost_plan_id}
-                    onChange={(e) => setFormData({ ...formData, cost_plan_id: parseInt(e.target.value) })}
+                    onChange={(e) => setFormData({ ...formData, cost_plan_id: parseInt(e.target.value, 10) })}
                     className={inputCls}
                   >
                     {costPlans.map((plan) => (

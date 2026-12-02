@@ -182,7 +182,7 @@ export function UserDetailsPage() {
           className={
             new Date(vm.expires) < new Date()
               ? "text-red-400"
-              : new Date(vm.expires).getTime() - new Date().getTime() < 24 * 60 * 60 * 1000
+              : new Date(vm.expires).getTime() - Date.now() < 24 * 60 * 60 * 1000
                 ? "text-yellow-400"
                 : "text-gray-400"
           }
@@ -760,7 +760,7 @@ function AddRoleModal({
       loadData();
       setSelectedRoleId(null);
     }
-  }, [isOpen]);
+  }, [isOpen, loadData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

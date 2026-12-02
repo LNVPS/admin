@@ -160,11 +160,11 @@ export function TasksWidget() {
                 {runningJobs.slice(0, 5).map((job) => {
                   const latestStatus = job.status_history[job.status_history.length - 1]?.status;
                   let progress = 0;
-                  let progressMessage = "";
+                  let _progressMessage = "";
 
                   if (latestStatus && "Progress" in latestStatus) {
                     progress = latestStatus.Progress.percent;
-                    progressMessage = latestStatus.Progress.message || "";
+                    _progressMessage = latestStatus.Progress.message || "";
                   }
 
                   return (

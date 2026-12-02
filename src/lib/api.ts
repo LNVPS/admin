@@ -3099,7 +3099,7 @@ export class AdminApi {
           error = new Error(obj.error || `HTTP ${rsp.status}: ${rsp.statusText}`);
           (error as any).errorCode = rsp.status;
         }
-      } catch (jsonError) {
+      } catch (_jsonError) {
         // If JSON parsing fails, check if it's HTML
         const isHtml =
           text.trim().toLowerCase().startsWith("<!doctype html") || text.trim().toLowerCase().startsWith("<html");

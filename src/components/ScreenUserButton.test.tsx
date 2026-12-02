@@ -50,11 +50,9 @@ afterEach(() => {
 
 function renderButton() {
   return render(
-    <>
-      <PermissionGuard requiredPermissions={["sanctions::update"]} fallback={<></>}>
-        <ScreenUserButton userId={42} />
-      </PermissionGuard>
-    </>,
+    <PermissionGuard requiredPermissions={["sanctions::update"]} fallback={<></>}>
+      <ScreenUserButton userId={42} />
+    </PermissionGuard>,
   );
 }
 

@@ -212,7 +212,7 @@ function CreateAccessPolicyModal({
     if (isOpen) {
       fetchRouters();
     }
-  }, [isOpen]);
+  }, [isOpen, fetchRouters]);
 
   const fetchRouters = async () => {
     setLoadingRouters(true);
@@ -234,7 +234,7 @@ function CreateAccessPolicyModal({
       const data = {
         name: formData.name,
         kind: formData.kind,
-        router_id: formData.router_id ? parseInt(formData.router_id) : null,
+        router_id: formData.router_id ? parseInt(formData.router_id, 10) : null,
         interface: formData.interface || null,
       };
 
@@ -348,7 +348,7 @@ function EditAccessPolicyModal({
     if (isOpen) {
       fetchRouters();
     }
-  }, [isOpen]);
+  }, [isOpen, fetchRouters]);
 
   const fetchRouters = async () => {
     setLoadingRouters(true);
@@ -370,7 +370,7 @@ function EditAccessPolicyModal({
       const updates = {
         name: formData.name,
         kind: formData.kind,
-        router_id: formData.router_id ? parseInt(formData.router_id) : null,
+        router_id: formData.router_id ? parseInt(formData.router_id, 10) : null,
         interface: formData.interface || null,
       };
 

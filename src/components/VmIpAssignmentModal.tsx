@@ -31,7 +31,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen, vm]);
+  }, [isOpen, fetchData]);
 
   useEffect(() => {
     // Update form data when VM changes
@@ -41,7 +41,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
   useEffect(() => {
     // Clear IP range selection when VM changes (since available ranges change)
     setFormData((prev) => ({ ...prev, ip_range_id: "" }));
-  }, [formData.vm_id]);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) {
@@ -81,7 +81,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const targetVmId = vm ? vm.id : parseInt(formData.vm_id);
+    const targetVmId = vm ? vm.id : parseInt(formData.vm_id, 10);
     if (!targetVmId) {
       setError("Please select a VM");
       return;
@@ -93,7 +93,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
     try {
       const data = {
         vm_id: targetVmId,
-        ip_range_id: parseInt(formData.ip_range_id),
+        ip_range_id: parseInt(formData.ip_range_id, 10),
         ip: formData.ip || null,
         arp_ref: formData.arp_ref || null,
         dns_forward: formData.dns_forward || null,

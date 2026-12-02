@@ -309,7 +309,7 @@ function CreateRegionModal({
       await adminApi.createRegion({
         name: formData.name,
         enabled: formData.enabled,
-        company_id: formData.company_id ? parseInt(formData.company_id) : null,
+        company_id: formData.company_id ? parseInt(formData.company_id, 10) : null,
         country_code: formData.country_code || undefined,
       });
       onSuccess();
@@ -424,7 +424,7 @@ function EditRegionModal({
       await adminApi.updateRegion(region.id, {
         name: formData.name,
         enabled: formData.enabled,
-        company_id: formData.company_id ? parseInt(formData.company_id) : null,
+        company_id: formData.company_id ? parseInt(formData.company_id, 10) : null,
         // Always sent: an empty string is how the API clears the country.
         country_code: formData.country_code,
       });

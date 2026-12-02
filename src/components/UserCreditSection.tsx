@@ -1,5 +1,5 @@
 import { BanknotesIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useApiCall } from "../hooks/useApiCall";
 import { useToast } from "../hooks/useToast";
@@ -177,6 +177,7 @@ function AdjustCreditModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: showError } = useToast();
   const [loading, setLoading] = useState(false);
@@ -218,8 +219,10 @@ function AdjustCreditModal({
           Current balance: <span className="font-medium text-white">{formatCurrency(current, currency)}</span>
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Currency</label>
-          <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Currency
+          </label>
+          <select id={`${uid}-1`} value={currency} onChange={(e) => setCurrency(e.target.value)}>
             {balances.map((b) => (
               <option key={b.currency} value={b.currency}>
                 {b.currency}
@@ -228,15 +231,24 @@ function AdjustCreditModal({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Action</label>
-          <select value={direction} onChange={(e) => setDirection(e.target.value as "grant" | "clawback")}>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Action
+          </label>
+          <select
+            id={`${uid}-2`}
+            value={direction}
+            onChange={(e) => setDirection(e.target.value as "grant" | "clawback")}
+          >
             <option value="grant">Grant credit</option>
             <option value="clawback">Claw back credit</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Amount ({creditUnitLabel(currency)})</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            Amount ({creditUnitLabel(currency)})
+          </label>
           <input
+            id={`${uid}-3`}
             type="number"
             min="0"
             step="any"
@@ -252,8 +264,11 @@ function AdjustCreditModal({
           )}
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Note</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Note
+          </label>
           <input
+            id={`${uid}-4`}
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}

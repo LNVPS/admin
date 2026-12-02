@@ -46,16 +46,25 @@ This is a React 19 + TypeScript admin dashboard for the LNVPS (Lightning VPS) se
 - Start dev server: `yarn dev` (Vite dev server with HMR)
 - Build for production: `yarn build` (TypeScript compilation + Vite build)
 - Preview production build: `yarn preview`
-- Lint code: `yarn lint` (ESLint for TS/TSX files, max warnings: 0)
+- Lint code: `yarn lint` (Biome: formatting, import order and lint rules)
 
 ### Testing
-- **No test framework configured yet** - tests would need to be added with Vitest or Jest
+- Run tests: `yarn test` (Vitest, 71 tests in 10 files)
 
 ### Running Individual Commands
 - TypeScript check: `yarn tsc --noEmit`
 - Format check: `yarn biome check`
 - Format & fix: `yarn biome check --write`
-- Lint specific file: `yarn eslint src/path/to/file.tsx`
+- Lint specific file: `yarn biome check src/path/to/file.tsx`
+
+### Before Reporting Work
+Run all three checks and include their results in the report. All must pass:
+
+```bash
+yarn lint          # Biome check (formatting, import order, lint rules)
+yarn tsc --noEmit  # TypeScript strict check
+yarn test          # Vitest suite
+```
 
 ## Project Structure
 

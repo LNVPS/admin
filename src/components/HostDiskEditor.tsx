@@ -1,5 +1,5 @@
 import { PencilIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { type AdminHostDisk, type AdminHostInfo, DiskInterface, DiskType } from "../lib/api";
 import { formatBytes } from "../utils/formatBytes";
@@ -14,6 +14,7 @@ interface HostDiskEditorProps {
 }
 
 export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEditorProps) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [editingDisk, setEditingDisk] = useState<AdminHostDisk | null>(null);
@@ -112,8 +113,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
         <div key={disk.id} className="bg-slate-700 p-4 rounded border border-slate-500">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Disk Name*</label>
+              <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+                Disk Name*
+              </label>
               <input
+                id={`${uid}-1`}
                 type="text"
                 value={editFormData.name}
                 onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
@@ -121,8 +125,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Size (GB)*</label>
+              <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+                Size (GB)*
+              </label>
               <input
+                id={`${uid}-2`}
                 type="number"
                 min="1"
                 value={Math.round(editFormData.size / (1024 * 1024 * 1024))}
@@ -139,8 +146,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Disk Type*</label>
+              <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+                Disk Type*
+              </label>
               <select
+                id={`${uid}-3`}
                 value={editFormData.kind}
                 onChange={(e) => setEditFormData({ ...editFormData, kind: e.target.value })}
                 required
@@ -150,8 +160,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Interface*</label>
+              <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+                Interface*
+              </label>
               <select
+                id={`${uid}-4`}
                 value={editFormData.interface}
                 onChange={(e) =>
                   setEditFormData({
@@ -234,8 +247,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Disk Name*</label>
+          <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+            Disk Name*
+          </label>
           <input
+            id={`${uid}-5`}
             type="text"
             value={createFormData.name}
             onChange={(e) => setCreateFormData({ ...createFormData, name: e.target.value })}
@@ -244,8 +260,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Size (GB)*</label>
+          <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+            Size (GB)*
+          </label>
           <input
+            id={`${uid}-6`}
             type="number"
             min="1"
             value={createFormData.size > 0 ? Math.round(createFormData.size / (1024 * 1024 * 1024)) : ""}
@@ -263,8 +282,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Disk Type*</label>
+          <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+            Disk Type*
+          </label>
           <select
+            id={`${uid}-7`}
             value={createFormData.kind}
             onChange={(e) =>
               setCreateFormData({
@@ -279,8 +301,11 @@ export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEdi
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Interface*</label>
+          <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+            Interface*
+          </label>
           <select
+            id={`${uid}-8`}
             value={createFormData.interface}
             onChange={(e) =>
               setCreateFormData({

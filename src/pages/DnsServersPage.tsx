@@ -1,6 +1,6 @@
 import { PencilIcon, PlusIcon, ServerStackIcon, TrashIcon } from "@heroicons/react/24/outline";
 import type React from "react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { PaginatedTable } from "../components/PaginatedTable";
@@ -203,6 +203,7 @@ function CreateDnsServerModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
@@ -251,8 +252,11 @@ function CreateDnsServerModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Name *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Name *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -262,8 +266,11 @@ function CreateDnsServerModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Kind *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Kind *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.kind}
               onChange={(e) => setFormData({ ...formData, kind: e.target.value as DnsServerKind })}
               className=""
@@ -278,10 +285,11 @@ function CreateDnsServerModal({
         <p className="text-xs text-gray-400">{getKindHint(formData.kind)}</p>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
             API URL {formData.kind === DnsServerKind.OVH ? "*" : "(Optional)"}
           </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={formData.url}
             onChange={(e) => setFormData({ ...formData, url: e.target.value })}
@@ -292,8 +300,11 @@ function CreateDnsServerModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Token *</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Token *
+          </label>
           <input
+            id={`${uid}-4`}
             type="password"
             value={formData.token}
             onChange={(e) => setFormData({ ...formData, token: e.target.value })}
@@ -344,6 +355,7 @@ function EditDnsServerModal({
   dnsServer: AdminDnsServerDetail;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
@@ -399,8 +411,11 @@ function EditDnsServerModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Name *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Name *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -409,8 +424,11 @@ function EditDnsServerModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Kind *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Kind *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.kind}
               onChange={(e) => setFormData({ ...formData, kind: e.target.value as DnsServerKind })}
               className=""
@@ -425,10 +443,11 @@ function EditDnsServerModal({
         <p className="text-xs text-gray-400">{getKindHint(formData.kind)}</p>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
             API URL {formData.kind === DnsServerKind.OVH ? "*" : "(Optional)"}
           </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={formData.url}
             onChange={(e) => setFormData({ ...formData, url: e.target.value })}
@@ -439,8 +458,11 @@ function EditDnsServerModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Token</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Token
+          </label>
           <input
+            id={`${uid}-4`}
             type="password"
             value={formData.token}
             onChange={(e) => setFormData({ ...formData, token: e.target.value })}

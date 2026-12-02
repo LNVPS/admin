@@ -7,7 +7,7 @@ import {
   TrashIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
@@ -245,6 +245,7 @@ export function VpnServicesPage() {
 }
 
 function CreateVpnServiceModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { data: companies } = useCachedCompanies();
   const [submitting, setSubmitting] = useState(false);
@@ -296,8 +297,11 @@ function CreateVpnServiceModal({ onClose, onSuccess }: { onClose: () => void; on
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Company *</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Company *
+            </label>
             <select
+              id={`${uid}-1`}
               value={formData.company_id || ""}
               onChange={(e) => setFormData({ ...formData, company_id: Number(e.target.value) })}
               className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -313,8 +317,11 @@ function CreateVpnServiceModal({ onClose, onSuccess }: { onClose: () => void; on
             <p className="text-xs text-gray-400 mt-1">Who bills for it. Cannot be changed later.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Name *</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Name *
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -336,8 +343,11 @@ function CreateVpnServiceModal({ onClose, onSuccess }: { onClose: () => void; on
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Device limit</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Device limit
+            </label>
             <input
+              id={`${uid}-3`}
               type="number"
               min={1}
               value={formData.default_device_limit}
@@ -347,8 +357,11 @@ function CreateVpnServiceModal({ onClose, onSuccess }: { onClose: () => void; on
             <p className="text-xs text-gray-400 mt-1">Devices a plan may register. Defaults to 5.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">DNS servers</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              DNS servers
+            </label>
             <input
+              id={`${uid}-4`}
               type="text"
               value={formData.dns}
               onChange={(e) => setFormData({ ...formData, dns: e.target.value })}
@@ -397,6 +410,7 @@ function EditVpnServiceModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -442,8 +456,11 @@ function EditVpnServiceModal({
     <Modal isOpen={true} onClose={onClose} title={`Edit VPN service: ${service.name}`} size="2xl">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -466,8 +483,11 @@ function EditVpnServiceModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Device limit</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Device limit
+            </label>
             <input
+              id={`${uid}-2`}
               type="number"
               min={1}
               value={formData.default_device_limit}
@@ -479,8 +499,11 @@ function EditVpnServiceModal({
             </p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">DNS servers</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              DNS servers
+            </label>
             <input
+              id={`${uid}-3`}
               type="text"
               value={formData.dns}
               onChange={(e) => setFormData({ ...formData, dns: e.target.value })}
@@ -539,11 +562,15 @@ interface PriceFieldsProps {
 
 /** The price block, identical in create and edit. */
 function PriceFields({ currency, amount, intervalAmount, intervalType, setupAmount, onChange }: PriceFieldsProps) {
+  const uid = useId();
   return (
     <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1">Currency *</label>
+        <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+          Currency *
+        </label>
         <select
+          id={`${uid}-1`}
           value={currency}
           onChange={(e) => onChange({ currency: e.target.value })}
           className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -557,8 +584,11 @@ function PriceFields({ currency, amount, intervalAmount, intervalType, setupAmou
         </select>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1">Price *</label>
+        <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+          Price *
+        </label>
         <input
+          id={`${uid}-2`}
           type="number"
           step="any"
           min={0}
@@ -570,8 +600,11 @@ function PriceFields({ currency, amount, intervalAmount, intervalType, setupAmou
         <p className="text-xs text-gray-400 mt-1">{currency === "BTC" ? "sats" : "major units"}</p>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1">Every</label>
+        <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+          Every
+        </label>
         <input
+          id={`${uid}-3`}
           type="number"
           min={1}
           value={intervalAmount}
@@ -580,8 +613,11 @@ function PriceFields({ currency, amount, intervalAmount, intervalType, setupAmou
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1">Interval</label>
+        <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+          Interval
+        </label>
         <select
+          id={`${uid}-4`}
           value={intervalType}
           onChange={(e) => onChange({ interval_type: e.target.value as IntervalType })}
           className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -594,8 +630,11 @@ function PriceFields({ currency, amount, intervalAmount, intervalType, setupAmou
         </select>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1">Setup fee</label>
+        <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+          Setup fee
+        </label>
         <input
+          id={`${uid}-5`}
           type="number"
           step="any"
           min={0}

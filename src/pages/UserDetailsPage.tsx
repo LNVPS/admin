@@ -8,7 +8,7 @@ import {
   TrashIcon,
 } from "@heroicons/react/24/outline";
 import * as React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AccountTypeBadge } from "../components/AccountTypeBadge";
 import { Button } from "../components/Button";
@@ -729,6 +729,7 @@ function AddRoleModal({
   callerPermissions: string[];
   callerIsSuperAdmin: boolean;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [availableRoles, setAvailableRoles] = useState<AdminRoleInfo[]>([]);
@@ -791,13 +792,16 @@ function AddRoleModal({
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Select Role to Add</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Select Role to Add
+            </label>
             {assignableRoles.length === 0 ? (
               <div className="text-gray-400 text-sm p-3 bg-slate-800 rounded border border-slate-600">
                 No additional roles available to assign. User has all available roles.
               </div>
             ) : (
               <select
+                id={`${uid}-1`}
                 value={selectedRoleId || ""}
                 onChange={(e) => setSelectedRoleId(e.target.value ? parseInt(e.target.value, 10) : null)}
                 className=""
@@ -894,6 +898,7 @@ function DeleteUserModal({
   onDeleted: () => void;
   onError: (message: string | undefined) => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [confirmText, setConfirmText] = useState("");
@@ -939,10 +944,11 @@ function DeleteUserModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
             Type the user ID <span className="font-mono text-red-300">{confirmationValue}</span> to confirm
           </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={confirmText}
             onChange={(e) => setConfirmText(e.target.value)}

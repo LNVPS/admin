@@ -8,9 +8,17 @@ interface MultiSelectProps {
   onChange: (selected: string[]) => void;
   placeholder?: string;
   className?: string;
+  id?: string;
 }
 
-export function MultiSelect({ options, selected, onChange, placeholder = "Select...", className }: MultiSelectProps) {
+export function MultiSelect({
+  options,
+  selected,
+  onChange,
+  placeholder = "Select...",
+  className,
+  id,
+}: MultiSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -41,6 +49,7 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
     <div ref={containerRef} className={clsx("relative", className)}>
       <div
         role="combobox"
+        id={id}
         tabIndex={0}
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}

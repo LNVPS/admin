@@ -1,5 +1,5 @@
 import { PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedRegions } from "../hooks/useCachedRegions";
 import type { AdminCustomPricingInfo, CustomPricingIntervalType } from "../lib/api";
@@ -165,6 +165,7 @@ const rangeBound = (value: string, planDefault: number | null): number =>
   value !== "" ? parseInt(value, 10) || 0 : (planDefault ?? 0);
 
 export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingModalProps) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { data: regions = [] } = useCachedRegions();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -321,8 +322,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
         {/* Name & Region */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Name</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Name
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -330,8 +334,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Region</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Region
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.region_id}
               onChange={(e) => setFormData({ ...formData, region_id: e.target.value })}
               required
@@ -363,16 +370,22 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
         <div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+              <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+                Currency
+              </label>
               <CurrencySelect
+                id={`${uid}-3`}
                 value={formData.currency}
                 onChange={(currency) => setFormData({ ...formData, currency })}
                 currencies={["USD", "EUR", "BTC"]}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Bill every</label>
+              <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+                Bill every
+              </label>
               <input
+                id={`${uid}-4`}
                 type="number"
                 min={1}
                 step={1}
@@ -382,8 +395,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Interval</label>
+              <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+                Interval
+              </label>
               <select
+                id={`${uid}-5`}
                 value={formData.interval_type}
                 onChange={(e) => changeInterval(e.target.value as CustomPricingIntervalType)}
                 disabled={intervalLocked}
@@ -407,8 +423,14 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
         {/* CPU constraints */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">CPU Manufacturer</label>
-            <select value={formData.cpu_mfg} onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}>
+            <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+              CPU Manufacturer
+            </label>
+            <select
+              id={`${uid}-6`}
+              value={formData.cpu_mfg}
+              onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}
+            >
               <option value="">Any</option>
               {Object.values(CpuMfg).map((mfg) => (
                 <option key={mfg} value={mfg}>
@@ -418,8 +440,14 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">CPU Architecture</label>
-            <select value={formData.cpu_arch} onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}>
+            <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
+              CPU Architecture
+            </label>
+            <select
+              id={`${uid}-7`}
+              value={formData.cpu_arch}
+              onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}
+            >
               <option value="">Any</option>
               {Object.values(CpuArch).map((arch) => (
                 <option key={arch} value={arch}>
@@ -429,8 +457,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">CPU Features</label>
+            <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-1">
+              CPU Features
+            </label>
             <MultiSelect
+              id={`${uid}-8`}
               options={Object.values(CpuFeature)}
               selected={formData.cpu_features}
               onChange={(features) => setFormData({ ...formData, cpu_features: features })}
@@ -446,10 +477,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor={`${uid}-9`} className="block text-sm font-medium text-gray-300 mb-1">
                 CPU ({formData.currency === "BTC" ? "sats" : formData.currency}/core)
               </label>
               <MoneyAmountInput
+                id={`${uid}-9`}
                 value={formData.cpu_cost}
                 currency={formData.currency}
                 scale={formData.rate_scale}
@@ -457,10 +489,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor={`${uid}-10`} className="block text-sm font-medium text-gray-300 mb-1">
                 Memory ({formData.currency === "BTC" ? "sats" : formData.currency}/GB)
               </label>
               <MoneyAmountInput
+                id={`${uid}-10`}
                 value={formData.memory_cost}
                 currency={formData.currency}
                 scale={formData.rate_scale}
@@ -468,10 +501,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor={`${uid}-11`} className="block text-sm font-medium text-gray-300 mb-1">
                 IPv4 ({formData.currency === "BTC" ? "sats" : formData.currency}/IP)
               </label>
               <MoneyAmountInput
+                id={`${uid}-11`}
                 value={formData.ip4_cost}
                 currency={formData.currency}
                 scale={formData.rate_scale}
@@ -479,10 +513,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor={`${uid}-12`} className="block text-sm font-medium text-gray-300 mb-1">
                 IPv6 ({formData.currency === "BTC" ? "sats" : formData.currency}/IP)
               </label>
               <MoneyAmountInput
+                id={`${uid}-12`}
                 value={formData.ip6_cost}
                 currency={formData.currency}
                 scale={formData.rate_scale}
@@ -497,8 +532,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           <h4 className="text-lg font-medium text-white mb-3">Resource Limits</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Min CPU Cores</label>
+              <label htmlFor={`${uid}-13`} className="block text-sm font-medium text-gray-300 mb-1">
+                Min CPU Cores
+              </label>
               <input
+                id={`${uid}-13`}
                 type="number"
                 max="999"
                 value={formData.min_cpu}
@@ -506,8 +544,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Max CPU Cores</label>
+              <label htmlFor={`${uid}-14`} className="block text-sm font-medium text-gray-300 mb-1">
+                Max CPU Cores
+              </label>
               <input
+                id={`${uid}-14`}
                 type="number"
                 max="999"
                 value={formData.max_cpu}
@@ -515,8 +556,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Min Memory (GB)</label>
+              <label htmlFor={`${uid}-15`} className="block text-sm font-medium text-gray-300 mb-1">
+                Min Memory (GB)
+              </label>
               <input
+                id={`${uid}-15`}
                 type="number"
                 max="9999"
                 value={formData.min_memory}
@@ -524,8 +568,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Max Memory (GB)</label>
+              <label htmlFor={`${uid}-16`} className="block text-sm font-medium text-gray-300 mb-1">
+                Max Memory (GB)
+              </label>
               <input
+                id={`${uid}-16`}
                 type="number"
                 max="9999"
                 value={formData.max_memory}
@@ -538,8 +585,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Min IPv4</label>
+              <label htmlFor={`${uid}-17`} className="block text-sm font-medium text-gray-300 mb-1">
+                Min IPv4
+              </label>
               <input
+                id={`${uid}-17`}
                 type="number"
                 min="0"
                 max="32"
@@ -548,8 +598,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Max IPv4</label>
+              <label htmlFor={`${uid}-18`} className="block text-sm font-medium text-gray-300 mb-1">
+                Max IPv4
+              </label>
               <input
+                id={`${uid}-18`}
                 type="number"
                 min="0"
                 max="32"
@@ -558,8 +611,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Min IPv6</label>
+              <label htmlFor={`${uid}-19`} className="block text-sm font-medium text-gray-300 mb-1">
+                Min IPv6
+              </label>
               <input
+                id={`${uid}-19`}
                 type="number"
                 min="0"
                 max="32"
@@ -568,8 +624,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Max IPv6</label>
+              <label htmlFor={`${uid}-20`} className="block text-sm font-medium text-gray-300 mb-1">
+                Max IPv6
+              </label>
               <input
+                id={`${uid}-20`}
                 type="number"
                 min="0"
                 max="32"
@@ -589,8 +648,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Monthly Transfer (GB out)</label>
+              <label htmlFor={`${uid}-21`} className="block text-sm font-medium text-gray-300 mb-1">
+                Monthly Transfer (GB out)
+              </label>
               <input
+                id={`${uid}-21`}
                 type="number"
                 min="0"
                 step="1"
@@ -600,8 +662,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Min Transfer (GB)</label>
+              <label htmlFor={`${uid}-22`} className="block text-sm font-medium text-gray-300 mb-1">
+                Min Transfer (GB)
+              </label>
               <input
+                id={`${uid}-22`}
                 type="number"
                 min="0"
                 step="1"
@@ -611,8 +676,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Max Transfer (GB)</label>
+              <label htmlFor={`${uid}-23`} className="block text-sm font-medium text-gray-300 mb-1">
+                Max Transfer (GB)
+              </label>
               <input
+                id={`${uid}-23`}
                 type="number"
                 min="0"
                 step="1"
@@ -622,10 +690,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor={`${uid}-24`} className="block text-sm font-medium text-gray-300 mb-1">
                 Transfer ({formData.currency === "BTC" ? "sats" : formData.currency}/TB)
               </label>
               <MoneyAmountInput
+                id={`${uid}-24`}
                 value={formData.transfer_cost_per_tb}
                 currency={formData.currency}
                 scale={formData.rate_scale}
@@ -635,8 +704,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Network Speed (Mbit/s)</label>
+              <label htmlFor={`${uid}-25`} className="block text-sm font-medium text-gray-300 mb-1">
+                Network Speed (Mbit/s)
+              </label>
               <input
+                id={`${uid}-25`}
                 type="number"
                 min="0"
                 value={formData.network_mbps}
@@ -645,8 +717,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Min Speed (Mbit/s)</label>
+              <label htmlFor={`${uid}-26`} className="block text-sm font-medium text-gray-300 mb-1">
+                Min Speed (Mbit/s)
+              </label>
               <input
+                id={`${uid}-26`}
                 type="number"
                 min="0"
                 value={formData.min_network_mbps}
@@ -655,8 +730,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Max Speed (Mbit/s)</label>
+              <label htmlFor={`${uid}-27`} className="block text-sm font-medium text-gray-300 mb-1">
+                Max Speed (Mbit/s)
+              </label>
               <input
+                id={`${uid}-27`}
                 type="number"
                 min="0"
                 value={formData.max_network_mbps}
@@ -665,10 +743,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor={`${uid}-28`} className="block text-sm font-medium text-gray-300 mb-1">
                 Speed ({formData.currency === "BTC" ? "sats" : formData.currency}/Gbit/s)
               </label>
               <MoneyAmountInput
+                id={`${uid}-28`}
                 value={formData.network_cost_per_gbps}
                 currency={formData.currency}
                 scale={formData.rate_scale}
@@ -684,8 +763,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           <p className="text-xs text-gray-400 mb-3">Leave blank for uncapped</p>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">CPU Limit (e.g. 0.5 = 50%)</label>
+              <label htmlFor={`${uid}-29`} className="block text-sm font-medium text-gray-300 mb-1">
+                CPU Limit (e.g. 0.5 = 50%)
+              </label>
               <input
+                id={`${uid}-29`}
                 type="number"
                 min="0"
                 max="1"
@@ -698,8 +780,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Disk Read IOPS</label>
+              <label htmlFor={`${uid}-30`} className="block text-sm font-medium text-gray-300 mb-1">
+                Disk Read IOPS
+              </label>
               <input
+                id={`${uid}-30`}
                 type="number"
                 min="0"
                 value={formData.disk_iops_read}
@@ -708,8 +793,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Disk Write IOPS</label>
+              <label htmlFor={`${uid}-31`} className="block text-sm font-medium text-gray-300 mb-1">
+                Disk Write IOPS
+              </label>
               <input
+                id={`${uid}-31`}
                 type="number"
                 min="0"
                 value={formData.disk_iops_write}
@@ -718,8 +806,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Disk Read MB/s</label>
+              <label htmlFor={`${uid}-32`} className="block text-sm font-medium text-gray-300 mb-1">
+                Disk Read MB/s
+              </label>
               <input
+                id={`${uid}-32`}
                 type="number"
                 min="0"
                 value={formData.disk_mbps_read}
@@ -728,8 +819,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">Disk Write MB/s</label>
+              <label htmlFor={`${uid}-33`} className="block text-sm font-medium text-gray-300 mb-1">
+                Disk Write MB/s
+              </label>
               <input
+                id={`${uid}-33`}
                 type="number"
                 min="0"
                 value={formData.disk_mbps_write}
@@ -761,8 +855,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
                 className="grid grid-cols-2 md:grid-cols-6 gap-3 p-3 bg-slate-700 rounded-md"
               >
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">Type</label>
+                  <label htmlFor={`${uid}-34`} className="block text-sm font-medium text-gray-300 mb-1">
+                    Type
+                  </label>
                   <select
+                    id={`${uid}-34`}
                     value={disk.kind}
                     onChange={(e) => updateDiskPricing(index, "kind", e.target.value)}
                     className="w-full px-2 py-1 bg-slate-600 border border-slate-500 rounded text-white text-sm"
@@ -772,8 +869,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">Interface</label>
+                  <label htmlFor={`${uid}-35`} className="block text-sm font-medium text-gray-300 mb-1">
+                    Interface
+                  </label>
                   <select
+                    id={`${uid}-35`}
                     value={disk.interface}
                     onChange={(e) => updateDiskPricing(index, "interface", e.target.value)}
                     className="w-full px-2 py-1 bg-slate-600 border border-slate-500 rounded text-white text-sm"
@@ -784,10 +884,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label htmlFor={`${uid}-36`} className="block text-sm font-medium text-gray-300 mb-1">
                     {formData.currency === "BTC" ? "sats" : formData.currency}/GB
                   </label>
                   <MoneyAmountInput
+                    id={`${uid}-36`}
                     value={disk.cost}
                     currency={formData.currency}
                     scale={formData.rate_scale}
@@ -796,8 +897,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">Min (GB)</label>
+                  <label htmlFor={`${uid}-37`} className="block text-sm font-medium text-gray-300 mb-1">
+                    Min (GB)
+                  </label>
                   <input
+                    id={`${uid}-37`}
                     type="number"
                     value={disk.min_disk_size}
                     onChange={(e) => updateDiskPricing(index, "min_disk_size", e.target.value)}
@@ -805,8 +909,11 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">Max (GB)</label>
+                  <label htmlFor={`${uid}-38`} className="block text-sm font-medium text-gray-300 mb-1">
+                    Max (GB)
+                  </label>
                   <input
+                    id={`${uid}-38`}
                     type="number"
                     value={disk.max_disk_size}
                     onChange={(e) => updateDiskPricing(index, "max_disk_size", e.target.value)}

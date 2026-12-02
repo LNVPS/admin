@@ -2019,7 +2019,7 @@ export interface AdminAvailableIpSpaceInfo {
   external_id: string | null;
   is_available: boolean;
   is_reserved: boolean;
-  metadata: Record<string, any> | null;
+  metadata: Record<string, unknown> | null;
   pricing_count: number;
 }
 
@@ -2041,7 +2041,7 @@ export interface AdminIpRangeSubscriptionInfo {
   is_active: boolean;
   started_at: string;
   ended_at: string | null;
-  metadata: Record<string, any> | null;
+  metadata: Record<string, unknown> | null;
   subscription_id: number | null;
   user_id: number | null;
   parent_cidr: string | null;
@@ -2064,7 +2064,7 @@ export interface AdminSubscriptionLineItemInfo {
   amount: number;
   setup_amount: number;
   // Raw JSON for upgrade bookkeeping only (e.g. { new_cpu, new_memory, new_disk }); NOT a resource link.
-  configuration: Record<string, any> | null;
+  configuration: Record<string, unknown> | null;
   resource: AdminSubscriptionLineItemResource | null;
 }
 
@@ -3127,15 +3127,15 @@ export class AdminApi {
         if (obj.error && typeof obj.error === "object") {
           const errorInfo = obj.error;
           const message = errorInfo.description || errorInfo.reason || `HTTP ${errorInfo.code || rsp.status}`;
-          error = new Error(message);
-
-          // Preserve the original error structure for better error detection
-          (error as any).errorCode = errorInfo.code || rsp.status;
-          (error as any).errorReason = errorInfo.reason;
+          error = Object.assign(new Error(message), {
+            errorCode: errorInfo.code || rsp.status,
+            errorReason: errorInfo.reason,
+          });
         } else {
           // Fallback for simple error responses
-          error = new Error(obj.error || `HTTP ${rsp.status}: ${rsp.statusText}`);
-          (error as any).errorCode = rsp.status;
+          error = Object.assign(new Error(obj.error || `HTTP ${rsp.status}: ${rsp.statusText}`), {
+            errorCode: rsp.status,
+          });
         }
       } catch (_jsonError) {
         // If JSON parsing fails, check if it's HTML
@@ -3155,16 +3155,15 @@ export class AdminApi {
           };
 
           const message = statusMessages[rsp.status] || `Server error (${rsp.status}) - please try again later`;
-          error = new Error(message);
-          (error as any).errorCode = rsp.status;
-          (error as any).isHtmlError = true;
+          error = Object.assign(new Error(message), { errorCode: rsp.status, isHtmlError: true });
         } else {
           // If it's not JSON and not HTML, treat as plain text error.
           // Keep the body (truncated) - it usually contains the actual failure reason.
           const trimmed = text.trim();
           const snippet = trimmed.length > 500 ? `${trimmed.slice(0, 500)}…` : trimmed;
-          error = new Error(`HTTP ${rsp.status}: ${snippet || rsp.statusText}`);
-          (error as any).errorCode = rsp.status;
+          error = Object.assign(new Error(`HTTP ${rsp.status}: ${snippet || rsp.statusText}`), {
+            errorCode: rsp.status,
+          });
         }
       }
 
@@ -3496,7 +3495,7 @@ export class AdminApi {
     include_deleted?: boolean;
   }) {
     return await this.handleResponse<PaginatedApiResponse<AdminVmInfo>>(
-      await this.req("/api/admin/v1/vms", "GET", undefined, params as any),
+      await this.req("/api/admin/v1/vms", "GET", undefined, params),
     );
   }
 
@@ -5394,7 +5393,7 @@ export class AdminApi {
     external_id?: string | null;
     is_available?: boolean;
     is_reserved?: boolean;
-    metadata?: Record<string, any> | null;
+    metadata?: Record<string, unknown> | null;
   }) {
     const result = await this.handleResponse<ApiResponse<AdminAvailableIpSpaceInfo>>(
       await this.req("/api/admin/v1/ip_space", "POST", data),
@@ -5412,7 +5411,7 @@ export class AdminApi {
       external_id: string | null;
       is_available: boolean;
       is_reserved: boolean;
-      metadata: Record<string, any> | null;
+      metadata: Record<string, unknown> | null;
     }>,
   ) {
     const result = await this.handleResponse<ApiResponse<AdminAvailableIpSpaceInfo>>(
@@ -5615,7 +5614,7 @@ export class AdminApi {
     description?: string;
     amount: number;
     setup_amount: number;
-    configuration?: Record<string, any>;
+    configuration?: Record<string, unknown>;
   }) {
     const result = await this.handleResponse<ApiResponse<AdminSubscriptionLineItemInfo>>(
       await this.req("/api/admin/v1/subscription_line_items", "POST", data),
@@ -5630,7 +5629,7 @@ export class AdminApi {
       description: string;
       amount: number;
       setup_amount: number;
-      configuration: Record<string, any>;
+      configuration: Record<string, unknown>;
     }>,
   ) {
     const result = await this.handleResponse<ApiResponse<AdminSubscriptionLineItemInfo>>(
@@ -6102,7 +6101,7 @@ export class AdminApi {
    */
   async getTrafficReport(params?: { start?: string; end?: string; limit?: number; offset?: number }) {
     return await this.handleResponse<PaginatedApiResponse<FleetTrafficRow>>(
-      await this.req("/api/admin/v1/reports/traffic", "GET", undefined, params as any),
+      await this.req("/api/admin/v1/reports/traffic", "GET", undefined, params),
     );
   }
 

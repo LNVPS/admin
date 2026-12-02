@@ -22,7 +22,6 @@
 		"rules": {
 			"recommended": true,
 			"a11y": {
-				"noLabelWithoutControl": "off",
 				"noStaticElementInteractions": "off"
 			},
 			"complexity": {

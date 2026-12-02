@@ -11,7 +11,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Card, DetailList, DetailRow } from "../components/Card";
@@ -635,6 +635,7 @@ function EditRateModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const api = useAdminApi();
   const { success } = useToast();
   const [code, setCode] = useState(referral.code);
@@ -697,8 +698,11 @@ function EditRateModal({
     <Modal isOpen={true} onClose={onClose} title="Edit Referral" icon={PencilIcon}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Referral Code</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Referral Code
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={code}
             onChange={(e) => setCode(e.target.value)}
@@ -715,8 +719,11 @@ function EditRateModal({
         </label>
         {!useDefault && (
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Commission Rate (%)</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Commission Rate (%)
+            </label>
             <input
+              id={`${uid}-2`}
               type="number"
               step="0.1"
               min="0"
@@ -736,8 +743,11 @@ function EditRateModal({
         </label>
         {!useSystemMinimum && (
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Payout Threshold (sats)</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Payout Threshold (sats)
+            </label>
             <input
+              id={`${uid}-3`}
               type="number"
               step="1"
               min="0"
@@ -808,6 +818,7 @@ function CreatePayoutModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const api = useAdminApi();
   const { success } = useToast();
   // Default to the largest outstanding balance: that is the one an admin is
@@ -889,10 +900,11 @@ function CreatePayoutModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
               Settled amount ({currency === "BTC" ? "sats" : currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-1`}
               value={amount}
               currency={currency}
               onChange={setAmount}
@@ -902,8 +914,11 @@ function CreatePayoutModal({
             <p className="mt-1 text-xs text-slate-500">Comes off the referrer's balance in this currency.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Currency
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={currency}
               onChange={(e) => setCurrency(e.target.value.toUpperCase())}
@@ -928,10 +943,11 @@ function CreatePayoutModal({
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">
+          <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
             Fee charged to the referrer ({currency === "BTC" ? "sats" : currency})
           </label>
           <MoneyAmountInput
+            id={`${uid}-3`}
             value={fee}
             currency={currency}
             onChange={setFee}
@@ -951,10 +967,11 @@ function CreatePayoutModal({
             <>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
                     Sent amount ({sentCurrency === "BTC" ? "sats" : sentCurrency})
                   </label>
                   <MoneyAmountInput
+                    id={`${uid}-4`}
                     value={sentAmount}
                     currency={sentCurrency}
                     onChange={setSentAmount}
@@ -963,8 +980,11 @@ function CreatePayoutModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">Sent currency</label>
+                  <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+                    Sent currency
+                  </label>
                   <input
+                    id={`${uid}-5`}
                     type="text"
                     value={sentCurrency}
                     onChange={(e) => setSentCurrency(e.target.value.toUpperCase())}
@@ -975,10 +995,11 @@ function CreatePayoutModal({
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
                     Network fee ({sentCurrency === "BTC" ? "sats" : sentCurrency})
                   </label>
                   <MoneyAmountInput
+                    id={`${uid}-6`}
                     value={sentFee}
                     currency={sentCurrency}
                     onChange={setSentFee}
@@ -986,10 +1007,11 @@ function CreatePayoutModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
                     Rate ({currency} per 1 {sentCurrency})
                   </label>
                   <input
+                    id={`${uid}-7`}
                     type="number"
                     step="any"
                     min="0"
@@ -1026,8 +1048,11 @@ function CreatePayoutModal({
           )}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Mode</label>
+          <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-1">
+            Mode
+          </label>
           <select
+            id={`${uid}-8`}
             value={mode}
             onChange={(e) => setMode(e.target.value as ReferralMode)}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -1038,8 +1063,11 @@ function CreatePayoutModal({
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Output (Optional)</label>
+          <label htmlFor={`${uid}-9`} className="block text-sm font-medium text-gray-300 mb-1">
+            Output (Optional)
+          </label>
           <input
+            id={`${uid}-9`}
             type="text"
             value={output}
             onChange={(e) => setOutput(e.target.value)}

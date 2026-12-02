@@ -1,6 +1,6 @@
 import { PencilIcon, PlusIcon, Squares2X2Icon, TrashIcon } from "@heroicons/react/24/outline";
 import type React from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { countActiveFilters, FilterBar, FilterButton, type FilterField } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
@@ -255,6 +255,7 @@ function AppClusterModal({
   regions: AdminRegionInfo[];
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: toastError } = useToast();
   const isEdit = !!cluster;
@@ -321,8 +322,11 @@ function AppClusterModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Name *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Name *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -332,8 +336,11 @@ function AppClusterModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Region *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Region *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.region_id}
               onChange={(e) => setFormData({ ...formData, region_id: e.target.value })}
               className=""
@@ -353,8 +360,11 @@ function AppClusterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Ingress Domain *</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            Ingress Domain *
+          </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={formData.ingress_domain}
             onChange={(e) => setFormData({ ...formData, ingress_domain: e.target.value })}
@@ -367,8 +377,11 @@ function AppClusterModal({
 
         <div className="grid grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU (cores) *</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              CPU (cores) *
+            </label>
             <input
+              id={`${uid}-4`}
               type="number"
               value={formData.capacity_cpus}
               onChange={(e) => setFormData({ ...formData, capacity_cpus: Number(e.target.value) })}
@@ -377,8 +390,11 @@ function AppClusterModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Memory (GiB) *</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              Memory (GiB) *
+            </label>
             <input
+              id={`${uid}-5`}
               type="number"
               value={formData.capacity_memory_gib}
               onChange={(e) => setFormData({ ...formData, capacity_memory_gib: Number(e.target.value) })}
@@ -387,8 +403,11 @@ function AppClusterModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Storage (GiB) *</label>
+            <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+              Storage (GiB) *
+            </label>
             <input
+              id={`${uid}-6`}
               type="number"
               value={formData.capacity_storage_gib}
               onChange={(e) => setFormData({ ...formData, capacity_storage_gib: Number(e.target.value) })}

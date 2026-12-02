@@ -19,9 +19,7 @@ export function SmartRedirect() {
 
   useEffect(() => {
     // Find the first route the user has access to
-    const accessibleRoute = routePermissions.find((route) =>
-      hasAnyPermission(route.permissions),
-    );
+    const accessibleRoute = routePermissions.find((route) => hasAnyPermission(route.permissions));
 
     if (accessibleRoute) {
       navigate(accessibleRoute.path, { replace: true });

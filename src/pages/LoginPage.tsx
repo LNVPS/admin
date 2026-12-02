@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Card } from "../components/Card";
-import { Button } from "../components/Button";
-import { ExtensionSigner, LoginState } from "../lib/login";
-import { adminApi } from "../lib/api";
 import { bech32ToHex } from "@snort/shared";
 import { Nip46Signer } from "@snort/system";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../components/Button";
+import { Card } from "../components/Card";
+import { adminApi } from "../lib/api";
+import { ExtensionSigner, LoginState } from "../lib/login";
 
 export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
@@ -88,9 +88,7 @@ export function LoginPage() {
         await fetchAndCacheRoles();
         navigate("/");
       } else {
-        throw new Error(
-          "Invalid key format. Please enter a valid nsec key or bunker URL.",
-        );
+        throw new Error("Invalid key format. Please enter a valid nsec key or bunker URL.");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to login");
@@ -103,29 +101,16 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gray-900 px-4 py-12 sm:px-6 lg:px-8">
       <div className="w-full max-w-md">
         <div className="text-center">
-          <h2 className="mt-6 text-3xl font-extrabold text-white">
-            LNVPS Admin Dashboard
-          </h2>
-          <p className="mt-2 text-sm text-gray-400">
-            Sign in with your Nostr key
-          </p>
+          <h2 className="mt-6 text-3xl font-extrabold text-white">LNVPS Admin Dashboard</h2>
+          <p className="mt-2 text-sm text-gray-400">Sign in with your Nostr key</p>
         </div>
 
         <Card className="mt-8">
-          {error && (
-            <div className="mb-4 rounded-md bg-red-900/50 p-4 text-sm text-red-400">
-              {error}
-            </div>
-          )}
+          {error && <div className="mb-4 rounded-md bg-red-900/50 p-4 text-sm text-red-400">{error}</div>}
 
           {/* Nostr Extension Login */}
           <div className="mb-6">
-            <Button
-              variant="primary"
-              onClick={handleNostrExtensionLogin}
-              isLoading={isLoading}
-              className="w-full"
-            >
+            <Button variant="primary" onClick={handleNostrExtensionLogin} isLoading={isLoading} className="w-full">
               Connect with Nostr Extension
             </Button>
             <p className="mt-2 text-xs text-center text-gray-400">
@@ -160,12 +145,7 @@ export function LoginPage() {
 
               {/* Guest Login */}
               <div className="mb-6">
-                <Button
-                  variant="secondary"
-                  onClick={handleGuestLogin}
-                  isLoading={isLoading}
-                  className="w-full"
-                >
+                <Button variant="secondary" onClick={handleGuestLogin} isLoading={isLoading} className="w-full">
                   Guest Login
                 </Button>
                 <p className="mt-2 text-xs text-center text-gray-400">
@@ -183,10 +163,7 @@ export function LoginPage() {
           {/* Manual Key Entry */}
           <div className="space-y-4">
             <div>
-              <label
-                htmlFor="key"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
+              <label htmlFor="key" className="block text-sm font-medium text-gray-300 mb-2">
                 Enter your Nostr key or bunker URL
               </label>
               <input
@@ -202,9 +179,7 @@ export function LoginPage() {
               variant="secondary"
               onClick={handleKeyLogin}
               isLoading={isLoading}
-              disabled={
-                !keyIn.startsWith("nsec") && !keyIn.startsWith("bunker://")
-              }
+              disabled={!keyIn.startsWith("nsec") && !keyIn.startsWith("bunker://")}
               className="w-full"
             >
               Login with Key

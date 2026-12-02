@@ -1060,47 +1060,47 @@ function EditHostModal({
             </p>
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Manufacturer</label>
-            <select
-              value={formData.cpu_mfg}
-              onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}
-              className=""
-            >
-              <option value="">Select...</option>
-              {Object.values(CpuMfg).map((mfg) => (
-                <option key={mfg} value={mfg}>
-                  {mfg.charAt(0).toUpperCase() + mfg.slice(1)}
-                </option>
-              ))}
-            </select>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-white mb-2">CPU Manufacturer</label>
+              <select
+                value={formData.cpu_mfg}
+                onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}
+                className=""
+              >
+                <option value="">Select...</option>
+                {Object.values(CpuMfg).map((mfg) => (
+                  <option key={mfg} value={mfg}>
+                    {mfg.charAt(0).toUpperCase() + mfg.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-white mb-2">CPU Architecture</label>
+              <select
+                value={formData.cpu_arch}
+                onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}
+                className=""
+              >
+                <option value="">Select...</option>
+                {Object.values(CpuArch).map((arch) => (
+                  <option key={arch} value={arch}>
+                    {arch}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-white mb-2">CPU Features</label>
+              <MultiSelect
+                options={Object.values(CpuFeature)}
+                selected={formData.cpu_features}
+                onChange={(features) => setFormData({ ...formData, cpu_features: features })}
+                placeholder="Any"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Architecture</label>
-            <select
-              value={formData.cpu_arch}
-              onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}
-              className=""
-            >
-              <option value="">Select...</option>
-              {Object.values(CpuArch).map((arch) => (
-                <option key={arch} value={arch}>
-                  {arch}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-white mb-2">CPU Features</label>
-            <MultiSelect
-              options={Object.values(CpuFeature)}
-              selected={formData.cpu_features}
-              onChange={(features) => setFormData({ ...formData, cpu_features: features })}
-              placeholder="Any"
-            />
-          </div>
-        </div>
         )}
 
         <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${isNode ? "hidden" : ""}`}>

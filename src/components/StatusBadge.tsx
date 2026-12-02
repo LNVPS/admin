@@ -1,25 +1,11 @@
 interface StatusBadgeProps {
-  status:
-    | "enabled"
-    | "disabled"
-    | "running"
-    | "stopped"
-    | "expired"
-    | "active"
-    | "inactive"
-    | "unknown"
-    | "warning";
+  status: "enabled" | "disabled" | "running" | "stopped" | "expired" | "active" | "inactive" | "unknown" | "warning";
   children?: React.ReactNode;
   className?: string;
   colorOverride?: string;
 }
 
-export function StatusBadge({
-  status,
-  children,
-  className = "",
-  colorOverride,
-}: StatusBadgeProps) {
+export function StatusBadge({ status, children, className = "", colorOverride }: StatusBadgeProps) {
   const getStatusStyles = (status: StatusBadgeProps["status"]) => {
     if (colorOverride) {
       return colorOverride;

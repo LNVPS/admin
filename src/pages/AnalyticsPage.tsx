@@ -1,11 +1,6 @@
+import { ChartBarIcon, CurrencyDollarIcon, ServerIcon, UsersIcon } from "@heroicons/react/24/outline";
 import React from "react";
 import { Card, StatCard } from "../components/Card";
-import {
-  ChartBarIcon,
-  ServerIcon,
-  UsersIcon,
-  CurrencyDollarIcon,
-} from "@heroicons/react/24/outline";
 import { Table } from "../components/Table";
 
 interface StatData {
@@ -92,9 +87,7 @@ export function AnalyticsPage() {
     {
       header: "Uptime",
       key: "uptime",
-      render: (item: RegionData) => (
-        <span className="text-green-500">{item.uptime}%</span>
-      ),
+      render: (item: RegionData) => <span className="text-green-500">{item.uptime}%</span>,
     },
     {
       header: "Usage",
@@ -102,10 +95,7 @@ export function AnalyticsPage() {
       render: (item: RegionData) => (
         <div className="flex items-center">
           <div className="h-2 w-24 rounded-full bg-gray-700">
-            <div
-              className="h-2 rounded-full bg-blue-500"
-              style={{ width: `${item.usage}%` }}
-            />
+            <div className="h-2 rounded-full bg-blue-500" style={{ width: `${item.usage}%` }} />
           </div>
           <span className="ml-2 text-sm text-gray-400">{item.usage}%</span>
         </div>

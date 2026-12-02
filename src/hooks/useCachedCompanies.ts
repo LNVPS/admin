@@ -1,7 +1,7 @@
 import { useCallback } from "react";
-import { useCached } from "./useCached";
-import { useAdminApi } from "./useAdminApi";
 import type { AdminCompanyInfo } from "../lib/api";
+import { useAdminApi } from "./useAdminApi";
+import { useCached } from "./useCached";
 
 export function useCachedCompanies(expires: number = 10) {
   const adminApi = useAdminApi();

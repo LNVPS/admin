@@ -1,5 +1,5 @@
-import type React from "react";
 import clsx from "clsx";
+import type React from "react";
 
 interface CardProps {
   title?: string;
@@ -39,13 +39,7 @@ interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({
-  title,
-  value,
-  icon,
-  trend,
-  className,
-}: StatCardProps) {
+export function StatCard({ title, value, icon, trend, className }: StatCardProps) {
   return (
     <div
       className={clsx(
@@ -60,20 +54,12 @@ export function StatCard({
       <p className="mt-2 text-3xl font-semibold text-white">{value}</p>
       {trend && (
         <div className="mt-2 flex items-center">
-          <span
-            className={clsx(
-              "text-sm font-medium",
-              trend.isPositive ? "text-green-500" : "text-red-500",
-            )}
-          >
+          <span className={clsx("text-sm font-medium", trend.isPositive ? "text-green-500" : "text-red-500")}>
             {trend.isPositive ? "+" : "-"}
             {Math.abs(trend.value)}%
           </span>
           <svg
-            className={clsx(
-              "ml-1 h-4 w-4",
-              trend.isPositive ? "text-green-500" : "text-red-500",
-            )}
+            className={clsx("ml-1 h-4 w-4", trend.isPositive ? "text-green-500" : "text-red-500")}
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -81,13 +67,7 @@ export function StatCard({
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path
-              d={
-                trend.isPositive
-                  ? "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                  : "M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"
-              }
-            />
+            <path d={trend.isPositive ? "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" : "M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"} />
           </svg>
         </div>
       )}

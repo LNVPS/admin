@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
 import type * as React from "react";
-import { Modal } from "./Modal";
-import { Button } from "./Button";
+import { useEffect, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { type AdminUserInfo, getAllCountries } from "../lib/api";
+import { Button } from "./Button";
+import { Modal } from "./Modal";
 
 interface EditUserModalProps {
   isOpen: boolean;
@@ -28,12 +28,7 @@ interface EditUserForm {
   geo_ip: string;
 }
 
-export function EditUserModal({
-  isOpen,
-  onClose,
-  user,
-  onSuccess,
-}: EditUserModalProps) {
+export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModalProps) {
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState<EditUserForm>({
@@ -73,9 +68,7 @@ export function EditUserModal({
     }
   }, [isOpen, user]);
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
     const checked = (e.target as HTMLInputElement).checked;
     setFormData((prev) => ({
@@ -121,9 +114,7 @@ export function EditUserModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              Email
-            </label>
+            <label className="block text-xs font-medium text-white mb-2">Email</label>
             <input
               type="email"
               name="email"
@@ -134,15 +125,8 @@ export function EditUserModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              Country
-            </label>
-            <select
-              name="country_code"
-              value={formData.country_code}
-              onChange={handleInputChange}
-              className=""
-            >
+            <label className="block text-xs font-medium text-white mb-2">Country</label>
+            <select name="country_code" value={formData.country_code} onChange={handleInputChange} className="">
               <option value="">Select a country...</option>
               {getAllCountries().map((country) => (
                 <option key={country.code} value={country.code}>
@@ -183,14 +167,10 @@ export function EditUserModal({
         </div>
 
         <div>
-          <h4 className="text-sm font-medium text-white mb-2">
-            Billing Information
-          </h4>
+          <h4 className="text-sm font-medium text-white mb-2">Billing Information</h4>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Full Name
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Full Name</label>
               <input
                 type="text"
                 name="billing_name"
@@ -201,9 +181,7 @@ export function EditUserModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Tax ID
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Tax ID</label>
               <input
                 type="text"
                 name="billing_tax_id"
@@ -216,9 +194,7 @@ export function EditUserModal({
           </div>
           <div className="grid grid-cols-2 gap-4 mt-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Address Line 1
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Address Line 1</label>
               <input
                 type="text"
                 name="billing_address_1"
@@ -229,9 +205,7 @@ export function EditUserModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Address Line 2
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Address Line 2</label>
               <input
                 type="text"
                 name="billing_address_2"
@@ -244,9 +218,7 @@ export function EditUserModal({
           </div>
           <div className="grid grid-cols-3 gap-4 mt-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                City
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">City</label>
               <input
                 type="text"
                 name="billing_city"
@@ -257,9 +229,7 @@ export function EditUserModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                State
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">State</label>
               <input
                 type="text"
                 name="billing_state"
@@ -270,9 +240,7 @@ export function EditUserModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Postcode
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Postcode</label>
               <input
                 type="text"
                 name="billing_postcode"
@@ -286,18 +254,13 @@ export function EditUserModal({
         </div>
 
         <div>
-          <h4 className="text-sm font-medium text-white mb-1">
-            Geo Evidence
-          </h4>
+          <h4 className="text-sm font-medium text-white mb-1">Geo Evidence</h4>
           <p className="text-xs text-gray-400 mb-2">
-            IP-derived geolocation. Editing bumps the resolved timestamp. Leave
-            blank to clear.
+            IP-derived geolocation. Editing bumps the resolved timestamp. Leave blank to clear.
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Geo Country
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Geo Country</label>
               <select
                 name="geo_country_code"
                 value={formData.geo_country_code}
@@ -313,9 +276,7 @@ export function EditUserModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Geo IP
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Geo IP</label>
               <input
                 type="text"
                 name="geo_ip"

@@ -1,24 +1,24 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { useAdminApi } from "../hooks/useAdminApi";
-import { PaginatedTable } from "../components/PaginatedTable";
+import {
+  ArrowLeftIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  EyeIcon,
+  GlobeAltIcon,
+  PencilIcon,
+  ServerIcon,
+  TrashIcon,
+  XCircleIcon,
+} from "@heroicons/react/24/outline";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
-import { StatusBadge } from "../components/StatusBadge";
 import { ErrorState } from "../components/ErrorState";
 import { Modal } from "../components/Modal";
-import type { AdminVmIpAssignmentInfo, AdminIpRangeInfo } from "../lib/api";
-import {
-  GlobeAltIcon,
-  ArrowLeftIcon,
-  ServerIcon,
-  ClockIcon,
-  CheckCircleIcon,
-  XCircleIcon,
-  EyeIcon,
-  PencilIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
+import { PaginatedTable } from "../components/PaginatedTable";
+import { StatusBadge } from "../components/StatusBadge";
+import { useAdminApi } from "../hooks/useAdminApi";
 import { useToast } from "../hooks/useToast";
+import type { AdminIpRangeInfo, AdminVmIpAssignmentInfo } from "../lib/api";
 import { confirmDialog } from "../services/confirmService";
 
 export function IpAddressDetailsPage() {
@@ -30,11 +30,9 @@ export function IpAddressDetailsPage() {
   const [error, setError] = useState<string | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [ipRange, setIpRange] = useState<AdminIpRangeInfo | null>(null);
-  const [currentAssignment, setCurrentAssignment] =
-    useState<AdminVmIpAssignmentInfo | null>(null);
+  const [currentAssignment, setCurrentAssignment] = useState<AdminVmIpAssignmentInfo | null>(null);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [selectedAssignment, setSelectedAssignment] =
-    useState<AdminVmIpAssignmentInfo | null>(null);
+  const [selectedAssignment, setSelectedAssignment] = useState<AdminVmIpAssignmentInfo | null>(null);
 
   const decodedIp = ip ? decodeURIComponent(ip) : "";
 
@@ -101,9 +99,7 @@ export function IpAddressDetailsPage() {
       setError(null);
     } catch (err) {
       console.error("Failed to load IP details:", err);
-      setError(
-        err instanceof Error ? err.message : "Failed to load IP details",
-      );
+      setError(err instanceof Error ? err.message : "Failed to load IP details");
     } finally {
       setLoading(false);
     }
@@ -118,10 +114,7 @@ export function IpAddressDetailsPage() {
     </>
   );
 
-  const renderAssignmentRow = (
-    assignment: AdminVmIpAssignmentInfo,
-    index: number,
-  ) => (
+  const renderAssignmentRow = (assignment: AdminVmIpAssignmentInfo, index: number) => (
     <tr key={assignment.id || index}>
       <td className="align-top">
         <div className="min-w-0 max-w-[18rem]">
@@ -228,12 +221,7 @@ export function IpAddressDetailsPage() {
   }
 
   if (error && !decodedIp) {
-    return (
-      <ErrorState
-        error={new Error("Invalid IP address")}
-        action="load IP address details"
-      />
-    );
+    return <ErrorState error={new Error("Invalid IP address")} action="load IP address details" />;
   }
 
   return (
@@ -241,11 +229,7 @@ export function IpAddressDetailsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <Button
-            variant="secondary"
-            onClick={() => navigate(-1)}
-            className="p-2"
-          >
+          <Button variant="secondary" onClick={() => navigate(-1)} className="p-2">
             <ArrowLeftIcon className="h-4 w-4" />
           </Button>
           <div className="min-w-0">
@@ -262,9 +246,7 @@ export function IpAddressDetailsPage() {
 
       {/* Current Status Card */}
       <div className="bg-gray-800 rounded-lg p-6">
-        <h2 className="text-lg font-semibold text-white mb-4">
-          Current Status
-        </h2>
+        <h2 className="text-lg font-semibold text-white mb-4">Current Status</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <div className="text-gray-400 text-sm mb-1">Assignment Status</div>
@@ -287,18 +269,13 @@ export function IpAddressDetailsPage() {
             <>
               <div>
                 <div className="text-gray-400 text-sm mb-1">Current VM</div>
-                <Link
-                  to={`/vms/${currentAssignment.vm_id}`}
-                  className="text-blue-400 hover:text-blue-300 font-medium"
-                >
+                <Link to={`/vms/${currentAssignment.vm_id}`} className="text-blue-400 hover:text-blue-300 font-medium">
                   {`VM-${currentAssignment.vm_id}`}
                 </Link>
               </div>
               <div>
                 <div className="text-gray-400 text-sm mb-1">Region</div>
-                <div className="text-white font-medium">
-                  {currentAssignment.region_name || "N/A"}
-                </div>
+                <div className="text-white font-medium">{currentAssignment.region_name || "N/A"}</div>
               </div>
             </>
           )}
@@ -337,9 +314,7 @@ export function IpAddressDetailsPage() {
               )}
               {currentAssignment.arp_ref && (
                 <div className="min-w-0">
-                  <div className="text-gray-400 text-sm mb-1">
-                    ARP Reference
-                  </div>
+                  <div className="text-gray-400 text-sm mb-1">ARP Reference</div>
                   <div className="text-gray-300 font-mono break-all" title={currentAssignment.arp_ref}>
                     {currentAssignment.arp_ref}
                   </div>
@@ -374,20 +349,15 @@ export function IpAddressDetailsPage() {
           calculateStats={(assignments, total) => (
             <div className="flex gap-4 text-sm text-gray-400">
               <span>
-                Total assignments:{" "}
-                <span className="text-white font-medium">{total}</span>
+                Total assignments: <span className="text-white font-medium">{total}</span>
               </span>
               <span>
                 Active:{" "}
-                <span className="text-green-400 font-medium">
-                  {assignments.filter((a) => !a.deleted).length}
-                </span>
+                <span className="text-green-400 font-medium">{assignments.filter((a) => !a.deleted).length}</span>
               </span>
               <span>
                 Historical:{" "}
-                <span className="text-gray-400 font-medium">
-                  {assignments.filter((a) => a.deleted).length}
-                </span>
+                <span className="text-gray-400 font-medium">{assignments.filter((a) => a.deleted).length}</span>
               </span>
             </div>
           )}
@@ -474,26 +444,17 @@ function EditIpAssignmentModal({
       }
     } catch (err) {
       console.error("Failed to update IP assignment:", err);
-      setError(
-        err instanceof Error ? err.message : "Failed to update assignment",
-      );
+      setError(err instanceof Error ? err.message : "Failed to update assignment");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={`Edit IP Assignment for ${assignment.ip}`}
-      size="lg"
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title={`Edit IP Assignment for ${assignment.ip}`} size="lg">
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm">
-            {error}
-          </div>
+          <div className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm">{error}</div>
         )}
 
         <div className="bg-gray-800/50 p-4 rounded border border-gray-700">
@@ -504,29 +465,21 @@ function EditIpAssignmentModal({
             </div>
             <div>
               <span className="text-gray-400">IP Range:</span>
-              <span className="text-white ml-2 font-mono">
-                {assignment.ip_range_cidr}
-              </span>
+              <span className="text-white ml-2 font-mono">{assignment.ip_range_cidr}</span>
             </div>
             <div>
               <span className="text-gray-400">Region:</span>
-              <span className="text-white ml-2">
-                {assignment.region_name || "N/A"}
-              </span>
+              <span className="text-white ml-2">{assignment.region_name || "N/A"}</span>
             </div>
             <div>
               <span className="text-gray-400">Status:</span>
-              <span className="text-white ml-2">
-                {assignment.deleted ? "Deleted" : "Active"}
-              </span>
+              <span className="text-white ml-2">{assignment.deleted ? "Deleted" : "Active"}</span>
             </div>
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            IP Address *
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">IP Address *</label>
           <input
             type="text"
             value={formData.ip}
@@ -535,36 +488,26 @@ function EditIpAssignmentModal({
             required
             placeholder="192.168.1.100"
           />
-          <p className="text-xs text-gray-400 mt-1">
-            Must be within the IP range's CIDR block
-          </p>
+          <p className="text-xs text-gray-400 mt-1">Must be within the IP range's CIDR block</p>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              Forward DNS (Optional)
-            </label>
+            <label className="block text-xs font-medium text-white mb-2">Forward DNS (Optional)</label>
             <input
               type="text"
               value={formData.dns_forward}
-              onChange={(e) =>
-                setFormData({ ...formData, dns_forward: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, dns_forward: e.target.value })}
               className=""
               placeholder="vm123.example.com"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              Reverse DNS (Optional)
-            </label>
+            <label className="block text-xs font-medium text-white mb-2">Reverse DNS (Optional)</label>
             <input
               type="text"
               value={formData.dns_reverse}
-              onChange={(e) =>
-                setFormData({ ...formData, dns_reverse: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, dns_reverse: e.target.value })}
               className=""
               placeholder="vm123.example.com"
             />
@@ -572,15 +515,11 @@ function EditIpAssignmentModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            ARP Reference (Optional)
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">ARP Reference (Optional)</label>
           <input
             type="text"
             value={formData.arp_ref}
-            onChange={(e) =>
-              setFormData({ ...formData, arp_ref: e.target.value })
-            }
+            onChange={(e) => setFormData({ ...formData, arp_ref: e.target.value })}
             className=""
             placeholder="External ARP reference ID"
           />

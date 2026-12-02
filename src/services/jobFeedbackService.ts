@@ -120,16 +120,11 @@ class JobFeedbackService extends EventEmitter<JobFeedbackEvents> {
         }
       } catch (error) {
         // Signer not ready, wait and retry
-        console.debug(
-          `Signer not ready (attempt ${attempt + 1}/${maxAttempts}):`,
-          error,
-        );
+        console.debug(`Signer not ready (attempt ${attempt + 1}/${maxAttempts}):`, error);
       }
 
       // Wait a bit before retrying (exponential backoff)
-      await new Promise((resolve) =>
-        setTimeout(resolve, Math.min(1000 * 2 ** attempt, 5000)),
-      );
+      await new Promise((resolve) => setTimeout(resolve, Math.min(1000 * 2 ** attempt, 5000)));
     }
     return false;
   }
@@ -172,10 +167,7 @@ class JobFeedbackService extends EventEmitter<JobFeedbackEvents> {
   }
 
   async connect(): Promise<void> {
-    if (
-      this.isConnecting ||
-      (this.ws && this.ws.readyState === WebSocket.CONNECTING)
-    ) {
+    if (this.isConnecting || (this.ws && this.ws.readyState === WebSocket.CONNECTING)) {
       return;
     }
 
@@ -245,10 +237,7 @@ class JobFeedbackService extends EventEmitter<JobFeedbackEvents> {
         // Emit disconnected event
         this.emit("disconnected");
 
-        if (
-          !event.wasClean &&
-          this.reconnectAttempts < this.maxReconnectAttempts
-        ) {
+        if (!event.wasClean && this.reconnectAttempts < this.maxReconnectAttempts) {
           this.scheduleReconnect();
         }
       };
@@ -316,14 +305,9 @@ class JobFeedbackService extends EventEmitter<JobFeedbackEvents> {
     }
 
     this.reconnectAttempts++;
-    const delay = Math.min(
-      this.reconnectDelay * 2 ** (this.reconnectAttempts - 1),
-      30000,
-    );
+    const delay = Math.min(this.reconnectDelay * 2 ** (this.reconnectAttempts - 1), 30000);
 
-    console.log(
-      `Reconnecting to job feedback WebSocket in ${delay}ms (attempt ${this.reconnectAttempts})`,
-    );
+    console.log(`Reconnecting to job feedback WebSocket in ${delay}ms (attempt ${this.reconnectAttempts})`);
 
     this.reconnectTimer = setTimeout(() => {
       this.connect();

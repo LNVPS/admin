@@ -9,25 +9,18 @@ export function useUserRoles() {
   // "Access Denied"/empty-nav flash) before the effect populated state.
   const [roles] = useState<UserRoleInfo[]>(() => LoginState.getRoles() ?? []);
 
-  const permissions = useMemo(
-    () => [...new Set(roles.flatMap((roleInfo) => roleInfo.role.permissions))],
-    [roles],
-  );
+  const permissions = useMemo(() => [...new Set(roles.flatMap((roleInfo) => roleInfo.role.permissions))], [roles]);
 
   const hasPermission = (permission: string): boolean => {
     return permissions.includes(permission);
   };
 
   const hasAnyPermission = (requiredPermissions: string[]): boolean => {
-    return requiredPermissions.some((permission) =>
-      permissions.includes(permission),
-    );
+    return requiredPermissions.some((permission) => permissions.includes(permission));
   };
 
   const hasAllPermissions = (requiredPermissions: string[]): boolean => {
-    return requiredPermissions.every((permission) =>
-      permissions.includes(permission),
-    );
+    return requiredPermissions.every((permission) => permissions.includes(permission));
   };
 
   const isSuperAdmin = useMemo(

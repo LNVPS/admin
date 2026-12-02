@@ -12,11 +12,7 @@ class ToastService {
   }
 
   private notifyListeners(): void {
-    console.log(
-      "Toast service notifying listeners with",
-      this.toasts.length,
-      "toasts",
-    );
+    console.log("Toast service notifying listeners with", this.toasts.length, "toasts");
     this.listeners.forEach((listener) => listener([...this.toasts]));
   }
 
@@ -98,56 +94,33 @@ class ToastService {
 
   // Job-specific methods
   jobStarted(jobId: string, jobType: string): string {
-    return this.info(
-      `${jobType} Started`,
-      `Job ${jobId.slice(0, 8)}... is processing`,
-      {
-        duration: 3000,
-      },
-    );
+    return this.info(`${jobType} Started`, `Job ${jobId.slice(0, 8)}... is processing`, {
+      duration: 3000,
+    });
   }
 
-  jobProgress(
-    jobId: string,
-    jobType: string,
-    percent: number,
-    message?: string,
-  ): string {
-    return this.info(
-      `${jobType} Progress`,
-      `${percent}%${message ? ` - ${message}` : ""} (${jobId.slice(0, 8)}...)`,
-      {
-        duration: 2000,
-      },
-    );
+  jobProgress(jobId: string, jobType: string, percent: number, message?: string): string {
+    return this.info(`${jobType} Progress`, `${percent}%${message ? ` - ${message}` : ""} (${jobId.slice(0, 8)}...)`, {
+      duration: 2000,
+    });
   }
 
   jobCompleted(jobId: string, jobType: string, result?: string): string {
-    return this.success(
-      `${jobType} Completed`,
-      result || `Job ${jobId.slice(0, 8)}... completed successfully`,
-      {
-        duration: 5000,
-      },
-    );
+    return this.success(`${jobType} Completed`, result || `Job ${jobId.slice(0, 8)}... completed successfully`, {
+      duration: 5000,
+    });
   }
 
   jobFailed(jobId: string, jobType: string, error: string): string {
-    return this.error(
-      `${jobType} Failed`,
-      `${error} (Job: ${jobId.slice(0, 8)}...)`,
-      {
-        duration: 10000, // Keep error messages longer
-      },
-    );
+    return this.error(`${jobType} Failed`, `${error} (Job: ${jobId.slice(0, 8)}...)`, {
+      duration: 10000, // Keep error messages longer
+    });
   }
 
   jobCancelled(jobId: string, jobType: string, reason?: string): string {
     return this.warning(
       `${jobType} Cancelled`,
-      reason
-        ? `${reason} (${jobId.slice(0, 8)}...)`
-        : `Job ${jobId.slice(0, 8)}... was cancelled`,
+      reason ? `${reason} (${jobId.slice(0, 8)}...)` : `Job ${jobId.slice(0, 8)}... was cancelled`,
       {
         duration: 4000,
       },

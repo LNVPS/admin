@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { Card } from "../components/Card";
-import { Table, SearchBar, Pagination } from "../components/Table";
 import {
   ClockIcon,
-  UserIcon,
-  ServerIcon,
-  KeyIcon,
-  ShieldCheckIcon,
   ExclamationCircleIcon,
+  KeyIcon,
+  ServerIcon,
+  ShieldCheckIcon,
+  UserIcon,
 } from "@heroicons/react/24/outline";
+import React, { useEffect, useState } from "react";
+import { Card } from "../components/Card";
+import { Pagination, SearchBar, Table } from "../components/Table";
 
 interface AuditLogEntry {
   id: number;
@@ -175,11 +175,7 @@ export function AuditLogPage() {
 
       <Card>
         <div className="mb-4">
-          <SearchBar
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder="Search audit log..."
-          />
+          <SearchBar value={searchQuery} onChange={setSearchQuery} placeholder="Search audit log..." />
         </div>
 
         <Table columns={columns} data={logEntries} isLoading={isLoading} />

@@ -1,14 +1,8 @@
+import { Cog6ToothIcon, GlobeAltIcon, KeyIcon, ServerIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import React, { useState } from "react";
-import { Card, DetailList, DetailRow } from "../components/Card";
 import { Button } from "../components/Button";
+import { Card, DetailList, DetailRow } from "../components/Card";
 import { Modal } from "../components/Modal";
-import {
-  Cog6ToothIcon,
-  ServerIcon,
-  GlobeAltIcon,
-  KeyIcon,
-  ShieldCheckIcon,
-} from "@heroicons/react/24/outline";
 
 interface SystemSettings {
   apiUrl: string;
@@ -27,20 +21,14 @@ export function SystemPage() {
     defaultRegion: "us-east",
     maxVMsPerUser: 5,
     paymentProvider: "strike",
-    nostrRelays: [
-      "wss://relay.damus.io",
-      "wss://nostr.zebedee.cloud",
-      "wss://relay.snort.social",
-    ],
+    nostrRelays: ["wss://relay.damus.io", "wss://nostr.zebedee.cloud", "wss://relay.snort.social"],
     backupEnabled: true,
     backupRetention: 30,
     maintenanceMode: false,
   });
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [editingKey, setEditingKey] = useState<keyof SystemSettings | null>(
-    null,
-  );
+  const [editingKey, setEditingKey] = useState<keyof SystemSettings | null>(null);
   const [editValue, setEditValue] = useState<any>(null);
 
   const handleEdit = (key: keyof SystemSettings) => {
@@ -96,11 +84,7 @@ export function SystemPage() {
 
   const renderValue = (key: keyof SystemSettings, value: any) => {
     if (typeof value === "boolean") {
-      return value ? (
-        <span className="text-green-500">Enabled</span>
-      ) : (
-        <span className="text-red-500">Disabled</span>
-      );
+      return value ? <span className="text-green-500">Enabled</span> : <span className="text-red-500">Disabled</span>;
     }
     if (Array.isArray(value)) {
       return value.join(", ");
@@ -113,11 +97,7 @@ export function SystemPage() {
       <h1 className="text-2xl font-bold text-white">System Settings</h1>
 
       {sections.map((section) => (
-        <Card
-          key={section.title}
-          title={section.title}
-          icon={<section.icon className="h-5 w-5" />}
-        >
+        <Card key={section.title} title={section.title} icon={<section.icon className="h-5 w-5" />}>
           <DetailList>
             {section.settings.map(({ key, label }) => (
               <DetailRow
@@ -125,17 +105,8 @@ export function SystemPage() {
                 label={label}
                 value={
                   <div className="flex items-center justify-between">
-                    <span>
-                      {renderValue(
-                        key as keyof SystemSettings,
-                        settings[key as keyof SystemSettings],
-                      )}
-                    </span>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => handleEdit(key as keyof SystemSettings)}
-                    >
+                    <span>{renderValue(key as keyof SystemSettings, settings[key as keyof SystemSettings])}</span>
+                    <Button variant="secondary" size="sm" onClick={() => handleEdit(key as keyof SystemSettings)}>
                       Edit
                     </Button>
                   </div>
@@ -152,10 +123,7 @@ export function SystemPage() {
         title={`Edit ${editingKey ? editingKey.replace(/([A-Z])/g, " $1").toLowerCase() : ""}`}
         footer={
           <>
-            <Button
-              variant="secondary"
-              onClick={() => setIsEditModalOpen(false)}
-            >
+            <Button variant="secondary" onClick={() => setIsEditModalOpen(false)}>
               Cancel
             </Button>
             <Button variant="primary" onClick={handleSave}>
@@ -185,16 +153,10 @@ export function SystemPage() {
               />
             ) : (
               <input
-                type={
-                  typeof settings[editingKey] === "number" ? "number" : "text"
-                }
+                type={typeof settings[editingKey] === "number" ? "number" : "text"}
                 value={editValue}
                 onChange={(e) =>
-                  setEditValue(
-                    typeof settings[editingKey] === "number"
-                      ? parseInt(e.target.value)
-                      : e.target.value,
-                  )
+                  setEditValue(typeof settings[editingKey] === "number" ? parseInt(e.target.value) : e.target.value)
                 }
                 className="w-full rounded-md border-gray-600 bg-gray-700 text-white"
               />

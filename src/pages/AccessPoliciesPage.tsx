@@ -34,7 +34,12 @@ export function AccessPoliciesPage() {
       return;
     }
 
-    if (await confirmDialog({ title: "Delete Access Policy", message: `Are you sure you want to delete access policy "${policy.name}"?` })) {
+    if (
+      await confirmDialog({
+        title: "Delete Access Policy",
+        message: `Are you sure you want to delete access policy "${policy.name}"?`,
+      })
+    ) {
       try {
         await adminApi.deleteAccessPolicy(policy.id);
         refreshData();

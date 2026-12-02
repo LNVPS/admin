@@ -1,15 +1,10 @@
+import { PencilIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { type AdminHostDisk, type AdminHostInfo, DiskInterface, DiskType } from "../lib/api";
+import { formatBytes } from "../utils/formatBytes";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
-import {
-  type AdminHostInfo,
-  type AdminHostDisk,
-  DiskType,
-  DiskInterface,
-} from "../lib/api";
-import { formatBytes } from "../utils/formatBytes";
-import { PencilIcon, PlusIcon } from "@heroicons/react/24/outline";
 
 interface HostDiskEditorProps {
   isOpen: boolean;
@@ -18,12 +13,7 @@ interface HostDiskEditorProps {
   onSuccess: () => void;
 }
 
-export function HostDiskEditor({
-  isOpen,
-  onClose,
-  host,
-  onSuccess,
-}: HostDiskEditorProps) {
+export function HostDiskEditor({ isOpen, onClose, host, onSuccess }: HostDiskEditorProps) {
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [editingDisk, setEditingDisk] = useState<AdminHostDisk | null>(null);
@@ -119,28 +109,19 @@ export function HostDiskEditor({
 
     if (isEditing) {
       return (
-        <div
-          key={disk.id}
-          className="bg-slate-700 p-4 rounded border border-slate-500"
-        >
+        <div key={disk.id} className="bg-slate-700 p-4 rounded border border-slate-500">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Disk Name*
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Disk Name*</label>
               <input
                 type="text"
                 value={editFormData.name}
-                onChange={(e) =>
-                  setEditFormData({ ...editFormData, name: e.target.value })
-                }
+                onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Size (GB)*
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Size (GB)*</label>
               <input
                 type="number"
                 min="1"
@@ -158,14 +139,10 @@ export function HostDiskEditor({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Disk Type*
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Disk Type*</label>
               <select
                 value={editFormData.kind}
-                onChange={(e) =>
-                  setEditFormData({ ...editFormData, kind: e.target.value })
-                }
+                onChange={(e) => setEditFormData({ ...editFormData, kind: e.target.value })}
                 required
               >
                 <option value={DiskType.HDD}>HDD</option>
@@ -173,9 +150,7 @@ export function HostDiskEditor({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
-                Interface*
-              </label>
+              <label className="block text-xs font-medium text-white mb-2">Interface*</label>
               <select
                 value={editFormData.interface}
                 onChange={(e) =>
@@ -198,14 +173,9 @@ export function HostDiskEditor({
               type="checkbox"
               id={`edit-disk-enabled-${disk.id}`}
               checked={editFormData.enabled}
-              onChange={(e) =>
-                setEditFormData({ ...editFormData, enabled: e.target.checked })
-              }
+              onChange={(e) => setEditFormData({ ...editFormData, enabled: e.target.checked })}
             />
-            <label
-              htmlFor={`edit-disk-enabled-${disk.id}`}
-              className="ml-2 text-xs text-white"
-            >
+            <label htmlFor={`edit-disk-enabled-${disk.id}`} className="ml-2 text-xs text-white">
               Disk Enabled
             </label>
           </div>
@@ -223,17 +193,12 @@ export function HostDiskEditor({
     }
 
     return (
-      <div
-        key={disk.id}
-        className="bg-slate-800 p-3 rounded border border-slate-600 flex items-center justify-between"
-      >
+      <div key={disk.id} className="bg-slate-800 p-3 rounded border border-slate-600 flex items-center justify-between">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-4 flex-wrap text-sm">
             <div className="flex items-center gap-2">
               <span className="text-gray-400 text-xs">Name:</span>
-              <span className="font-mono text-purple-400 truncate max-w-32">
-                {disk.name}
-              </span>
+              <span className="font-mono text-purple-400 truncate max-w-32">{disk.name}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-gray-400 text-xs">Size:</span>
@@ -247,24 +212,15 @@ export function HostDiskEditor({
             </div>
             <div className="flex items-center gap-2">
               {disk.enabled ? (
-                <span className="inline-flex px-2 py-0.5 rounded text-green-300 bg-green-900 text-xs">
-                  Enabled
-                </span>
+                <span className="inline-flex px-2 py-0.5 rounded text-green-300 bg-green-900 text-xs">Enabled</span>
               ) : (
-                <span className="inline-flex px-2 py-0.5 rounded text-red-300 bg-red-900 text-xs">
-                  Disabled
-                </span>
+                <span className="inline-flex px-2 py-0.5 rounded text-red-300 bg-red-900 text-xs">Disabled</span>
               )}
             </div>
           </div>
         </div>
         <div className="flex space-x-2 ml-4">
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => handleEditDisk(disk)}
-            className="p-2"
-          >
+          <Button size="sm" variant="secondary" onClick={() => handleEditDisk(disk)} className="p-2">
             <PencilIcon className="h-4 w-4" />
           </Button>
         </div>
@@ -278,31 +234,21 @@ export function HostDiskEditor({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            Disk Name*
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">Disk Name*</label>
           <input
             type="text"
             value={createFormData.name}
-            onChange={(e) =>
-              setCreateFormData({ ...createFormData, name: e.target.value })
-            }
+            onChange={(e) => setCreateFormData({ ...createFormData, name: e.target.value })}
             placeholder="e.g., main-storage"
             required
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            Size (GB)*
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">Size (GB)*</label>
           <input
             type="number"
             min="1"
-            value={
-              createFormData.size > 0
-                ? Math.round(createFormData.size / (1024 * 1024 * 1024))
-                : ""
-            }
+            value={createFormData.size > 0 ? Math.round(createFormData.size / (1024 * 1024 * 1024)) : ""}
             onChange={(e) =>
               setCreateFormData({
                 ...createFormData,
@@ -317,9 +263,7 @@ export function HostDiskEditor({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            Disk Type*
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">Disk Type*</label>
           <select
             value={createFormData.kind}
             onChange={(e) =>
@@ -335,9 +279,7 @@ export function HostDiskEditor({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            Interface*
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">Interface*</label>
           <select
             value={createFormData.interface}
             onChange={(e) =>
@@ -360,24 +302,15 @@ export function HostDiskEditor({
           type="checkbox"
           id="create-disk-enabled"
           checked={createFormData.enabled}
-          onChange={(e) =>
-            setCreateFormData({ ...createFormData, enabled: e.target.checked })
-          }
+          onChange={(e) => setCreateFormData({ ...createFormData, enabled: e.target.checked })}
         />
-        <label
-          htmlFor="create-disk-enabled"
-          className="ml-2 text-xs text-white"
-        >
+        <label htmlFor="create-disk-enabled" className="ml-2 text-xs text-white">
           Disk Enabled
         </label>
       </div>
 
       <div className="flex justify-end space-x-2">
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={() => setShowCreateForm(false)}
-        >
+        <Button size="sm" variant="secondary" onClick={() => setShowCreateForm(false)}>
           Cancel
         </Button>
         <Button size="sm" onClick={handleCreateDisk} disabled={loading}>
@@ -388,17 +321,10 @@ export function HostDiskEditor({
   );
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Manage Host Disks"
-      size="2xl"
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title="Manage Host Disks" size="2xl">
       <div className="space-y-4">
         <div className="bg-slate-800 p-4 rounded border border-slate-600">
-          <h4 className="text-sm font-medium text-white mb-2">
-            Host Information
-          </h4>
+          <h4 className="text-sm font-medium text-white mb-2">Host Information</h4>
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
               <span className="text-gray-400">Host:</span>
@@ -412,15 +338,9 @@ export function HostDiskEditor({
         </div>
 
         <div className="flex justify-between items-center">
-          <h4 className="text-sm font-medium text-white">
-            Existing Disks ({host.disks.length})
-          </h4>
+          <h4 className="text-sm font-medium text-white">Existing Disks ({host.disks.length})</h4>
           {!showCreateForm && (
-            <Button
-              size="sm"
-              onClick={() => setShowCreateForm(true)}
-              className="flex items-center gap-2"
-            >
+            <Button size="sm" onClick={() => setShowCreateForm(true)} className="flex items-center gap-2">
               <PlusIcon className="h-4 w-4" />
               Add New Disk
             </Button>
@@ -433,9 +353,7 @@ export function HostDiskEditor({
         </div>
 
         {host.disks.length === 0 && !showCreateForm && (
-          <div className="text-center py-8 text-gray-400">
-            No disks configured for this host
-          </div>
+          <div className="text-center py-8 text-gray-400">No disks configured for this host</div>
         )}
       </div>
     </Modal>

@@ -1,11 +1,5 @@
 import { ExternalStore } from "@snort/shared";
-import {
-  EventPublisher,
-  Nip46Signer,
-  Nip7Signer,
-  type NostrEvent,
-  PrivateKeySigner,
-} from "@snort/system";
+import { EventPublisher, Nip7Signer, Nip46Signer, type NostrEvent, PrivateKeySigner } from "@snort/system";
 import type { UserRoleInfo } from "./api";
 
 const EXTENSION_WAIT_MS = 5_000;
@@ -126,25 +120,16 @@ class LoginStore extends ExternalStore<LoginSession | undefined> {
     if (!this.#signer && this.#session) {
       switch (this.#session.type) {
         case "nsec":
-          this.#signer = new EventPublisher(
-            new PrivateKeySigner(this.#session.privateKey!),
-            this.#session.publicKey,
-          );
+          this.#signer = new EventPublisher(new PrivateKeySigner(this.#session.privateKey!), this.#session.publicKey);
           break;
         case "nip46":
           this.#signer = new EventPublisher(
-            new Nip46Signer(
-              this.#session.bunker!,
-              new PrivateKeySigner(this.#session.privateKey!),
-            ),
+            new Nip46Signer(this.#session.bunker!, new PrivateKeySigner(this.#session.privateKey!)),
             this.#session.publicKey,
           );
           break;
         case "nip7":
-          this.#signer = new EventPublisher(
-            new ExtensionSigner(),
-            this.#session.publicKey,
-          );
+          this.#signer = new EventPublisher(new ExtensionSigner(), this.#session.publicKey);
           break;
       }
     }
@@ -217,10 +202,7 @@ class LoginStore extends ExternalStore<LoginSession | undefined> {
 
   #save() {
     if (this.#session) {
-      window.localStorage.setItem(
-        "admin_session",
-        JSON.stringify(this.#session),
-      );
+      window.localStorage.setItem("admin_session", JSON.stringify(this.#session));
     } else {
       window.localStorage.removeItem("admin_session");
     }

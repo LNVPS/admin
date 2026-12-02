@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 interface OvhCredentialsInputProps {
   value: string;
@@ -37,9 +37,7 @@ export function OvhCredentialsInput({
     }
   }, [value]);
 
-  const parseOvhCredentials = (
-    credentials: string,
-  ): CredentialsParts | null => {
+  const parseOvhCredentials = (credentials: string): CredentialsParts | null => {
     // Format: APPLICATION_KEY:APPLICATION_SECRET:CONSUMER_KEY
     const parts = credentials.split(":");
     if (parts.length === 3) {
@@ -59,10 +57,7 @@ export function OvhCredentialsInput({
     return "";
   };
 
-  const handlePartChange = (
-    field: keyof CredentialsParts,
-    newValue: string,
-  ) => {
+  const handlePartChange = (field: keyof CredentialsParts, newValue: string) => {
     const updatedParts = { ...credentialsParts, [field]: newValue };
     setCredentialsParts(updatedParts);
 
@@ -78,9 +73,7 @@ export function OvhCredentialsInput({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            Application Key *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">Application Key *</label>
           <input
             type="text"
             value={credentialsParts.applicationKey}
@@ -92,15 +85,11 @@ export function OvhCredentialsInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            Application Secret *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">Application Secret *</label>
           <input
             type="text"
             value={credentialsParts.applicationSecret}
-            onChange={(e) =>
-              handlePartChange("applicationSecret", e.target.value)
-            }
+            onChange={(e) => handlePartChange("applicationSecret", e.target.value)}
             className={`text-sm font-mono ${className}`}
             placeholder="your_application_secret"
             disabled={disabled}
@@ -108,9 +97,7 @@ export function OvhCredentialsInput({
           />
         </div>
         <div className="col-span-2">
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            Consumer Key *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">Consumer Key *</label>
           <input
             type="text"
             value={credentialsParts.consumerKey}

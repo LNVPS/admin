@@ -441,7 +441,9 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
 
         {/* Resource costs */}
         <div>
-          <p className="text-xs text-gray-400 mb-2">All prices are per billing period ({formData.interval_amount || 1} {formData.interval_type})</p>
+          <p className="text-xs text-gray-400 mb-2">
+            All prices are per billing period ({formData.interval_amount || 1} {formData.interval_type})
+          </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-1">

@@ -1,30 +1,28 @@
+import {
+  BugAntIcon,
+  ChartBarIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  ExclamationCircleIcon,
+  EyeIcon,
+  InformationCircleIcon,
+  PlayIcon,
+  TrashIcon,
+  XCircleIcon,
+} from "@heroicons/react/24/outline";
 import { useState } from "react";
+import { Button } from "../components/Button";
+import { JobDebugPanel } from "../components/JobDebugPanel";
+import { Modal } from "../components/Modal";
+import { StatusBadge } from "../components/StatusBadge";
 import { useJobHistory } from "../hooks/useJobHistory";
 import { confirmDialog } from "../services/confirmService";
 import type { JobHistoryEntry } from "../services/jobHistoryService";
-import { Button } from "../components/Button";
-import { StatusBadge } from "../components/StatusBadge";
-import { Modal } from "../components/Modal";
-import { JobDebugPanel } from "../components/JobDebugPanel";
-import {
-  ClockIcon,
-  TrashIcon,
-  EyeIcon,
-  CheckCircleIcon,
-  XCircleIcon,
-  ExclamationCircleIcon,
-  InformationCircleIcon,
-  PlayIcon,
-  ChartBarIcon,
-  BugAntIcon,
-} from "@heroicons/react/24/outline";
 
 export function JobHistoryPage() {
   const { jobs, clearHistory, getStatistics } = useJobHistory();
   const [selectedJob, setSelectedJob] = useState<JobHistoryEntry | null>(null);
-  const [filter, setFilter] = useState<
-    "all" | "completed" | "failed" | "cancelled" | "running"
-  >("all");
+  const [filter, setFilter] = useState<"all" | "completed" | "failed" | "cancelled" | "running">("all");
   const [showDebugPanel, setShowDebugPanel] = useState(false);
 
   const statistics = getStatistics();
@@ -34,9 +32,7 @@ export function JobHistoryPage() {
     return latestEntry?.status;
   };
 
-  const getJobStatusColor = (
-    status: any,
-  ): "running" | "stopped" | "unknown" => {
+  const getJobStatusColor = (status: any): "running" | "stopped" | "unknown" => {
     if ("Completed" in status) return "running";
     if ("Failed" in status) return "stopped";
     if ("Cancelled" in status) return "unknown";
@@ -113,9 +109,7 @@ export function JobHistoryPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white">Job History</h1>
-          <p className="text-gray-400 mt-1">
-            Real-time job execution history and status monitoring
-          </p>
+          <p className="text-gray-400 mt-1">Real-time job execution history and status monitoring</p>
         </div>
         <div className="flex space-x-2">
           <Button
@@ -142,33 +136,23 @@ export function JobHistoryPage() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div className="bg-gray-800 rounded-lg p-4">
           <div className="text-gray-400 text-sm">Total Jobs</div>
-          <div className="text-white text-2xl font-bold">
-            {statistics.total}
-          </div>
+          <div className="text-white text-2xl font-bold">{statistics.total}</div>
         </div>
         <div className="bg-gray-800 rounded-lg p-4">
           <div className="text-gray-400 text-sm">Running</div>
-          <div className="text-blue-400 text-2xl font-bold">
-            {statistics.running}
-          </div>
+          <div className="text-blue-400 text-2xl font-bold">{statistics.running}</div>
         </div>
         <div className="bg-gray-800 rounded-lg p-4">
           <div className="text-gray-400 text-sm">Completed</div>
-          <div className="text-green-400 text-2xl font-bold">
-            {statistics.completed}
-          </div>
+          <div className="text-green-400 text-2xl font-bold">{statistics.completed}</div>
         </div>
         <div className="bg-gray-800 rounded-lg p-4">
           <div className="text-gray-400 text-sm">Failed</div>
-          <div className="text-red-400 text-2xl font-bold">
-            {statistics.failed}
-          </div>
+          <div className="text-red-400 text-2xl font-bold">{statistics.failed}</div>
         </div>
         <div className="bg-gray-800 rounded-lg p-4">
           <div className="text-gray-400 text-sm">Cancelled</div>
-          <div className="text-yellow-400 text-2xl font-bold">
-            {statistics.cancelled}
-          </div>
+          <div className="text-yellow-400 text-2xl font-bold">{statistics.cancelled}</div>
         </div>
       </div>
 
@@ -201,51 +185,34 @@ export function JobHistoryPage() {
           <div className="text-center py-12">
             <ClockIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <p className="text-gray-400">
-              {jobs.length === 0
-                ? "No jobs have been executed yet"
-                : `No ${filter} jobs found`}
+              {jobs.length === 0 ? "No jobs have been executed yet" : `No ${filter} jobs found`}
             </p>
           </div>
         ) : (
           <div className="divide-y divide-gray-700">
             {filteredJobs.map((job) => {
               const latestStatus = getLatestStatus(job);
-              const StatusIcon = latestStatus
-                ? getJobStatusIcon(latestStatus)
-                : InformationCircleIcon;
+              const StatusIcon = latestStatus ? getJobStatusIcon(latestStatus) : InformationCircleIcon;
 
               return (
-                <div
-                  key={job.id}
-                  className="p-4 hover:bg-gray-700/50 transition-colors"
-                >
+                <div key={job.id} className="p-4 hover:bg-gray-700/50 transition-colors">
                   <div className="flex items-start justify-between">
                     <div className="flex items-start space-x-3 flex-1">
                       <StatusIcon className="h-5 w-5 mt-1 text-gray-400" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center space-x-2">
-                          <h3 className="text-white font-medium">
-                            {job.job_type}
-                          </h3>
+                          <h3 className="text-white font-medium">{job.job_type}</h3>
                           {latestStatus && (
-                            <StatusBadge
-                              status={getJobStatusColor(latestStatus)}
-                            >
+                            <StatusBadge status={getJobStatusColor(latestStatus)}>
                               {getJobStatusText(latestStatus)}
                             </StatusBadge>
                           )}
                         </div>
                         <div className="text-gray-400 text-sm mt-1">
-                          Job ID:{" "}
-                          <span className="font-mono">
-                            {job.job_id.slice(0, 16)}...
-                          </span>
+                          Job ID: <span className="font-mono">{job.job_id.slice(0, 16)}...</span>
                           {job.worker_id && (
                             <>
-                              {" • "}Worker:{" "}
-                              <span className="font-mono">
-                                {job.worker_id.slice(0, 8)}...
-                              </span>
+                              {" • "}Worker: <span className="font-mono">{job.worker_id.slice(0, 8)}...</span>
                             </>
                           )}
                         </div>
@@ -258,9 +225,7 @@ export function JobHistoryPage() {
                           )}
                         </div>
                         {job.status_history.length > 1 && (
-                          <div className="text-gray-500 text-xs mt-1">
-                            {job.status_history.length} status updates
-                          </div>
+                          <div className="text-gray-500 text-xs mt-1">{job.status_history.length} status updates</div>
                         )}
                       </div>
                     </div>
@@ -295,9 +260,7 @@ export function JobHistoryPage() {
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <div className="text-gray-400">Job ID</div>
-                  <div className="text-white font-mono text-xs break-all">
-                    {selectedJob.job_id}
-                  </div>
+                  <div className="text-white font-mono text-xs break-all">{selectedJob.job_id}</div>
                 </div>
                 <div>
                   <div className="text-gray-400">Job Type</div>
@@ -305,59 +268,40 @@ export function JobHistoryPage() {
                 </div>
                 <div>
                   <div className="text-gray-400">Worker ID</div>
-                  <div className="text-white font-mono text-xs">
-                    {selectedJob.worker_id || "Unknown"}
-                  </div>
+                  <div className="text-white font-mono text-xs">{selectedJob.worker_id || "Unknown"}</div>
                 </div>
                 <div>
                   <div className="text-gray-400">Duration</div>
-                  <div className="text-white">
-                    {formatDuration(selectedJob.duration)}
-                  </div>
+                  <div className="text-white">{formatDuration(selectedJob.duration)}</div>
                 </div>
                 <div>
                   <div className="text-gray-400">Created</div>
-                  <div className="text-white">
-                    {selectedJob.created_at.toLocaleString()}
-                  </div>
+                  <div className="text-white">{selectedJob.created_at.toLocaleString()}</div>
                 </div>
                 <div>
                   <div className="text-gray-400">Last Updated</div>
-                  <div className="text-white">
-                    {selectedJob.updated_at.toLocaleString()}
-                  </div>
+                  <div className="text-white">{selectedJob.updated_at.toLocaleString()}</div>
                 </div>
               </div>
             </div>
 
             {/* Status History */}
             <div>
-              <h4 className="text-lg font-medium text-white mb-3">
-                Status History
-              </h4>
+              <h4 className="text-lg font-medium text-white mb-3">Status History</h4>
               <div className="space-y-2">
                 {selectedJob.status_history.map((entry, index) => {
                   const StatusIcon = getJobStatusIcon(entry.status);
                   return (
-                    <div
-                      key={index}
-                      className="flex items-start space-x-3 p-3 bg-gray-700 rounded-lg"
-                    >
+                    <div key={index} className="flex items-start space-x-3 p-3 bg-gray-700 rounded-lg">
                       <StatusIcon className="h-4 w-4 mt-0.5 text-gray-400" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center space-x-2">
                           <StatusBadge status={getJobStatusColor(entry.status)}>
                             {getJobStatusText(entry.status)}
                           </StatusBadge>
-                          <span className="text-gray-400 text-xs">
-                            {entry.timestamp.toLocaleString()}
-                          </span>
+                          <span className="text-gray-400 text-xs">{entry.timestamp.toLocaleString()}</span>
                         </div>
-                        {entry.message && (
-                          <div className="text-gray-300 text-sm mt-1">
-                            {entry.message}
-                          </div>
-                        )}
+                        {entry.message && <div className="text-gray-300 text-sm mt-1">{entry.message}</div>}
                       </div>
                     </div>
                   );
@@ -369,10 +313,7 @@ export function JobHistoryPage() {
       )}
 
       {/* Debug Panel */}
-      <JobDebugPanel
-        isOpen={showDebugPanel}
-        onClose={() => setShowDebugPanel(false)}
-      />
+      <JobDebugPanel isOpen={showDebugPanel} onClose={() => setShowDebugPanel(false)} />
     </div>
   );
 }

@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
-  XCircleIcon,
   InformationCircleIcon,
+  XCircleIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import { useEffect, useState } from "react";
 
 export type ToastType = "success" | "error" | "warning" | "info";
 
@@ -110,16 +110,12 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
       `}
     >
       <div className="flex items-start space-x-3">
-        <IconComponent
-          className={`h-5 w-5 mt-0.5 flex-shrink-0 ${colors.icon}`}
-        />
+        <IconComponent className={`h-5 w-5 mt-0.5 flex-shrink-0 ${colors.icon}`} />
 
         <div className="flex-1 min-w-0">
           <h4 className={`font-medium ${colors.title}`}>{toast.title}</h4>
 
-          {toast.message && (
-            <p className={`mt-1 text-sm ${colors.message}`}>{toast.message}</p>
-          )}
+          {toast.message && <p className={`mt-1 text-sm ${colors.message}`}>{toast.message}</p>}
 
           {toast.actions && toast.actions.length > 0 && (
             <div className="mt-3 flex space-x-2">
@@ -143,10 +139,7 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
           )}
         </div>
 
-        <button
-          onClick={handleDismiss}
-          className="flex-shrink-0 text-gray-400 hover:text-white transition-colors"
-        >
+        <button onClick={handleDismiss} className="flex-shrink-0 text-gray-400 hover:text-white transition-colors">
           <XMarkIcon className="h-4 w-4" />
         </button>
       </div>

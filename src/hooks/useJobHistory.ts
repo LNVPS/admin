@@ -1,8 +1,5 @@
-import { useState, useEffect } from "react";
-import {
-  jobHistoryService,
-  type JobHistoryEntry,
-} from "../services/jobHistoryService";
+import { useEffect, useState } from "react";
+import { type JobHistoryEntry, jobHistoryService } from "../services/jobHistoryService";
 
 export function useJobHistory() {
   const [jobs, setJobs] = useState<JobHistoryEntry[]>([]);

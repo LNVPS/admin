@@ -193,8 +193,7 @@ export function CustomPricingPage() {
             {pricing.disk_pricing.map((disk, idx) => (
               <div key={idx}>
                 <div>
-                  {disk.kind.toUpperCase()} {disk.interface.toUpperCase()}:{" "}
-                  {fmt(disk.cost)}
+                  {disk.kind.toUpperCase()} {disk.interface.toUpperCase()}: {fmt(disk.cost)}
                   /GB
                 </div>
                 <div className="text-xs text-slate-400">

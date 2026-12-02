@@ -1,6 +1,6 @@
-import type React from "react";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
+import type React from "react";
 import { Button } from "./Button";
 
 interface ModalProps {
@@ -12,14 +12,7 @@ interface ModalProps {
   size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 }
 
-export function Modal({
-  isOpen,
-  onClose,
-  title,
-  children,
-  footer,
-  size = "md",
-}: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, footer, size = "md" }: ModalProps) {
   const sizeClasses = {
     sm: "sm:max-w-sm",
     md: "sm:max-w-md",
@@ -49,9 +42,7 @@ export function Modal({
         <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <DialogPanel className={baseClasses}>
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium leading-6 text-white">
-                {title}
-              </h3>
+              <h3 className="text-lg font-medium leading-6 text-white">{title}</h3>
               <button
                 type="button"
                 className="rounded-md text-slate-400 hover:text-white focus:outline-none"
@@ -63,9 +54,7 @@ export function Modal({
 
             <div className="mt-4">{children}</div>
 
-            {footer && (
-              <div className="mt-6 flex justify-end space-x-3">{footer}</div>
-            )}
+            {footer && <div className="mt-6 flex justify-end space-x-3">{footer}</div>}
           </DialogPanel>
         </div>
       </div>

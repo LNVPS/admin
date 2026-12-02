@@ -1,8 +1,4 @@
-import {
-  jobFeedbackService,
-  type JobFeedback,
-  normalizeJobStatus,
-} from "./jobFeedbackService";
+import { type JobFeedback, jobFeedbackService, normalizeJobStatus } from "./jobFeedbackService";
 import { toastService } from "./toastService";
 
 // Map job types from job IDs to human-readable names
@@ -82,13 +78,9 @@ class JobNotificationService {
 
     // Handle different status types
     if ("Started" in status) {
-      const toastId = toastService.info(
-        `${jobType} Started`,
-        `Processing job ${job_id.slice(0, 8)}...`,
-        {
-          duration: 3000,
-        },
-      );
+      const toastId = toastService.info(`${jobType} Started`, `Processing job ${job_id.slice(0, 8)}...`, {
+        duration: 3000,
+      });
       this.activeJobs.set(job_id, toastId);
     } else if ("Progress" in status) {
       const { percent, message } = status.Progress;
@@ -116,13 +108,9 @@ class JobNotificationService {
         toastService.dismiss(existingToastId);
       }
 
-      toastService.success(
-        `${jobType} Completed`,
-        result || `Job ${job_id.slice(0, 8)}... completed successfully`,
-        {
-          duration: 5000,
-        },
-      );
+      toastService.success(`${jobType} Completed`, result || `Job ${job_id.slice(0, 8)}... completed successfully`, {
+        duration: 5000,
+      });
 
       this.activeJobs.delete(job_id);
     } else if ("Failed" in status) {
@@ -134,13 +122,9 @@ class JobNotificationService {
         toastService.dismiss(existingToastId);
       }
 
-      toastService.error(
-        `${jobType} Failed`,
-        `${error} (Job: ${job_id.slice(0, 8)}...)`,
-        {
-          duration: 10000, // Keep error messages longer
-        },
-      );
+      toastService.error(`${jobType} Failed`, `${error} (Job: ${job_id.slice(0, 8)}...)`, {
+        duration: 10000, // Keep error messages longer
+      });
 
       this.activeJobs.delete(job_id);
     } else if ("Cancelled" in status) {
@@ -154,9 +138,7 @@ class JobNotificationService {
 
       toastService.warning(
         `${jobType} Cancelled`,
-        reason
-          ? `${reason} (${job_id.slice(0, 8)}...)`
-          : `Job ${job_id.slice(0, 8)}... was cancelled`,
+        reason ? `${reason} (${job_id.slice(0, 8)}...)` : `Job ${job_id.slice(0, 8)}... was cancelled`,
         {
           duration: 4000,
         },

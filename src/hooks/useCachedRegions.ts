@@ -1,7 +1,7 @@
 import { useCallback } from "react";
-import { useCached } from "./useCached";
-import { useAdminApi } from "./useAdminApi";
 import type { AdminRegionInfo } from "../lib/api";
+import { useAdminApi } from "./useAdminApi";
+import { useCached } from "./useCached";
 
 export function useCachedRegions(expires: number = 300) {
   const adminApi = useAdminApi();

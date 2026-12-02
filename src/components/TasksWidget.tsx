@@ -1,12 +1,6 @@
-import { useState, useEffect } from "react";
-import { jobHistoryService, type JobHistoryEntry } from "../services/jobHistoryService";
-import {
-  PlayIcon,
-  PauseIcon,
-  CheckCircleIcon,
-  XCircleIcon,
-  ClockIcon,
-} from "@heroicons/react/24/outline";
+import { CheckCircleIcon, ClockIcon, PauseIcon, PlayIcon, XCircleIcon } from "@heroicons/react/24/outline";
+import { useEffect, useState } from "react";
+import { type JobHistoryEntry, jobHistoryService } from "../services/jobHistoryService";
 
 export function TasksWidget() {
   const [jobs, setJobs] = useState<JobHistoryEntry[]>([]);
@@ -71,12 +65,15 @@ export function TasksWidget() {
     const latestStatus = job.status_history[job.status_history.length - 1]?.status;
 
     // Has a status that isn't Started/Progress/Completed/Failed/Cancelled
-    return !!latestStatus && !(
-      "Started" in latestStatus
-      || "Progress" in latestStatus
-      || "Completed" in latestStatus
-      || "Failed" in latestStatus
-      || "Cancelled" in latestStatus
+    return (
+      !!latestStatus &&
+      !(
+        "Started" in latestStatus ||
+        "Progress" in latestStatus ||
+        "Completed" in latestStatus ||
+        "Failed" in latestStatus ||
+        "Cancelled" in latestStatus
+      )
     );
   });
 
@@ -174,17 +171,12 @@ export function TasksWidget() {
                     <div key={job.job_id} className="flex items-center bg-slate-700 rounded p-2">
                       <div className="flex-1">
                         <div className="flex items-baseline">
-                          <span className="text-xs font-medium text-slate-300">
-                            {job.job_type}
-                          </span>
-                          {progress > 0 && (
-                            <span className="text-xs text-slate-400 ml-2">
-                              ({progress}%)
-                            </span>
-                          )}
+                          <span className="text-xs font-medium text-slate-300">{job.job_type}</span>
+                          {progress > 0 && <span className="text-xs text-slate-400 ml-2">({progress}%)</span>}
                         </div>
                         <span className="text-xs text-slate-500">
-                          {job.job_id.slice(0, 12)}{job.job_id.length > 12 && "..."}
+                          {job.job_id.slice(0, 12)}
+                          {job.job_id.length > 12 && "..."}
                         </span>
                       </div>
                       <div className="ml-2 flex items-center">
@@ -195,9 +187,7 @@ export function TasksWidget() {
                   );
                 })}
                 {runningJobs.length > 5 && (
-                  <span className="text-xs text-slate-500">
-                    +{runningJobs.length - 5} more
-                  </span>
+                  <span className="text-xs text-slate-500">+{runningJobs.length - 5} more</span>
                 )}
               </div>
             </div>
@@ -214,12 +204,11 @@ export function TasksWidget() {
                     <div key={job.job_id} className="flex items-center bg-slate-700 rounded p-2">
                       <div className="flex-1">
                         <div className="flex items-baseline">
-                          <span className="text-xs font-medium text-slate-300">
-                            {job.job_type}
-                          </span>
+                          <span className="text-xs font-medium text-slate-300">{job.job_type}</span>
                         </div>
                         <span className="text-xs text-slate-500">
-                          {job.job_id.slice(0, 12)}{job.job_id.length > 12 && "..."}
+                          {job.job_id.slice(0, 12)}
+                          {job.job_id.length > 12 && "..."}
                         </span>
                       </div>
                       <div className="ml-2 flex items-center">
@@ -230,16 +219,14 @@ export function TasksWidget() {
                   );
                 })}
                 {waitingJobs.length > 5 && (
-                  <span className="text-xs text-slate-500">
-                    +{waitingJobs.length - 5} more
-                  </span>
+                  <span className="text-xs text-slate-500">+{waitingJobs.length - 5} more</span>
                 )}
               </div>
             </div>
           )}
 
           <button
-            onClick={() => window.location.href = "/job-history"}
+            onClick={() => (window.location.href = "/job-history")}
             className="w-full text-xs text-blue-400 hover:text-blue-300 transition-colors cursor-pointer py-1"
           >
             View All Job History →

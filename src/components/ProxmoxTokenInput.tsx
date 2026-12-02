@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 interface ProxmoxTokenInputProps {
   value: string;
@@ -70,15 +70,11 @@ export function ProxmoxTokenInput({
 
   return (
     <div className="space-y-3">
-      <div className="text-xs text-gray-400">
-        Proxmox Token Format: USER@REALM!TOKENID=UUID
-      </div>
+      <div className="text-xs text-gray-400">Proxmox Token Format: USER@REALM!TOKENID=UUID</div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            User *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">User *</label>
           <input
             type="text"
             value={tokenParts.user}
@@ -90,9 +86,7 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            Realm *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">Realm *</label>
           <input
             type="text"
             value={tokenParts.realm}
@@ -104,9 +98,7 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            Token ID *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">Token ID *</label>
           <input
             type="text"
             value={tokenParts.tokenId}
@@ -118,9 +110,7 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1">
-            UUID *
-          </label>
+          <label className="block text-xs font-medium text-gray-300 mb-1">UUID *</label>
           <input
             type="text"
             value={tokenParts.uuid}

@@ -7,11 +7,7 @@ interface PermissionGuardProps {
   fallback?: React.ReactNode;
 }
 
-export function PermissionGuard({
-  requiredPermissions,
-  children,
-  fallback,
-}: PermissionGuardProps) {
+export function PermissionGuard({ requiredPermissions, children, fallback }: PermissionGuardProps) {
   const { hasAnyPermission } = useUserRoles();
 
   if (!hasAnyPermission(requiredPermissions)) {
@@ -33,12 +29,8 @@ export function PermissionGuard({
             </svg>
           </div>
           <h3 className="mt-2 text-sm font-medium text-white">Access Denied</h3>
-          <p className="mt-1 text-sm text-gray-400">
-            You don't have permission to access this page.
-          </p>
-          <p className="mt-1 text-xs text-gray-500">
-            Required permissions: {requiredPermissions.join(", ")}
-          </p>
+          <p className="mt-1 text-sm text-gray-400">You don't have permission to access this page.</p>
+          <p className="mt-1 text-xs text-gray-500">Required permissions: {requiredPermissions.join(", ")}</p>
         </div>
       </div>
     );

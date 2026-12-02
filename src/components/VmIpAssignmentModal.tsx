@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
+import type { AdminIpRangeInfo, AdminVmInfo, AdminVmInfo as VM } from "../lib/api";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
-import type { AdminVmInfo, AdminIpRangeInfo, AdminVmInfo as VM } from "../lib/api";
 
 interface VmIpAssignmentModalProps {
   isOpen: boolean;
@@ -11,12 +11,7 @@ interface VmIpAssignmentModalProps {
   onSuccess: () => void;
 }
 
-export function VmIpAssignmentModal({
-  isOpen,
-  onClose,
-  vm,
-  onSuccess,
-}: VmIpAssignmentModalProps) {
+export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssignmentModalProps) {
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -119,17 +114,10 @@ export function VmIpAssignmentModal({
   // IP ranges are already filtered by region_id on the server side when vm is provided
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={vm ? `Assign IP to VM #${vm.id}` : "Assign IP to VM"}
-      size="lg"
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title={vm ? `Assign IP to VM #${vm.id}` : "Assign IP to VM"} size="lg">
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm">
-            {error}
-          </div>
+          <div className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm">{error}</div>
         )}
 
         {vm && (
@@ -141,9 +129,7 @@ export function VmIpAssignmentModal({
               </div>
               <div>
                 <span className="text-gray-400">Owner:</span>
-                <span className="text-white ml-2">
-                  {vm.user_pubkey?.substring(0, 16)}...
-                </span>
+                <span className="text-white ml-2">{vm.user_pubkey?.substring(0, 16)}...</span>
               </div>
               <div>
                 <span className="text-gray-400">Template:</span>
@@ -151,9 +137,7 @@ export function VmIpAssignmentModal({
               </div>
               <div>
                 <span className="text-gray-400">Region:</span>
-                <span className="text-white ml-2">
-                  {vm.region_name || "N/A"}
-                </span>
+                <span className="text-white ml-2">{vm.region_name || "N/A"}</span>
               </div>
             </div>
           </div>
@@ -161,9 +145,7 @@ export function VmIpAssignmentModal({
 
         {!vm && (
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              VM *
-            </label>
+            <label className="block text-xs font-medium text-white mb-2">VM *</label>
             <select
               value={formData.vm_id}
               onChange={(e) => {
@@ -180,26 +162,19 @@ export function VmIpAssignmentModal({
               <option value="">Select a VM...</option>
               {vms.map((vmItem) => (
                 <option key={vmItem.id} value={vmItem.id.toString()}>
-                  VM-{vmItem.id} ({vmItem.user_pubkey?.substring(0, 16)}... -{" "}
-                  {vmItem.template_name})
+                  VM-{vmItem.id} ({vmItem.user_pubkey?.substring(0, 16)}... - {vmItem.template_name})
                 </option>
               ))}
             </select>
-            {loadingData && (
-              <p className="text-xs text-gray-400 mt-1">Loading VMs...</p>
-            )}
+            {loadingData && <p className="text-xs text-gray-400 mt-1">Loading VMs...</p>}
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            IP Range *
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">IP Range *</label>
           <select
             value={formData.ip_range_id}
-            onChange={(e) =>
-              setFormData({ ...formData, ip_range_id: e.target.value })
-            }
+            onChange={(e) => setFormData({ ...formData, ip_range_id: e.target.value })}
             className=""
             disabled={loadingData}
             required
@@ -213,19 +188,14 @@ export function VmIpAssignmentModal({
           </select>
           {vm && (
             <p className="text-xs text-gray-400 mt-1">
-              Only showing IP ranges from {vm.region_name} region for network
-              locality
+              Only showing IP ranges from {vm.region_name} region for network locality
             </p>
           )}
-          {loadingData && (
-            <p className="text-xs text-gray-400 mt-1">Loading IP ranges...</p>
-          )}
+          {loadingData && <p className="text-xs text-gray-400 mt-1">Loading IP ranges...</p>}
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            Specific IP Address (Optional)
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">Specific IP Address (Optional)</label>
           <input
             type="text"
             value={formData.ip}
@@ -234,36 +204,27 @@ export function VmIpAssignmentModal({
             placeholder="Leave empty for auto-assignment"
           />
           <p className="text-xs text-gray-400 mt-1">
-            If left empty, an IP will be automatically assigned from the range
-            using the range's allocation mode
+            If left empty, an IP will be automatically assigned from the range using the range's allocation mode
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              Forward DNS (Optional)
-            </label>
+            <label className="block text-xs font-medium text-white mb-2">Forward DNS (Optional)</label>
             <input
               type="text"
               value={formData.dns_forward}
-              onChange={(e) =>
-                setFormData({ ...formData, dns_forward: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, dns_forward: e.target.value })}
               className=""
               placeholder={vm ? `vm${vm.id}.example.com` : "vm123.example.com"}
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
-              Reverse DNS (Optional)
-            </label>
+            <label className="block text-xs font-medium text-white mb-2">Reverse DNS (Optional)</label>
             <input
               type="text"
               value={formData.dns_reverse}
-              onChange={(e) =>
-                setFormData({ ...formData, dns_reverse: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, dns_reverse: e.target.value })}
               className=""
               placeholder={vm ? `vm${vm.id}.example.com` : "vm123.example.com"}
             />
@@ -271,15 +232,11 @@ export function VmIpAssignmentModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
-            ARP Reference (Optional)
-          </label>
+          <label className="block text-xs font-medium text-white mb-2">ARP Reference (Optional)</label>
           <input
             type="text"
             value={formData.arp_ref}
-            onChange={(e) =>
-              setFormData({ ...formData, arp_ref: e.target.value })
-            }
+            onChange={(e) => setFormData({ ...formData, arp_ref: e.target.value })}
             className=""
             placeholder="External ARP reference ID"
           />

@@ -1,15 +1,10 @@
+import { BugAntIcon, CheckCircleIcon, WifiIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useJobHistory } from "../hooks/useJobHistory";
 import { useToast } from "../hooks/useToast";
 import { jobFeedbackService } from "../services/jobFeedbackService";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
-import {
-  BugAntIcon,
-  WifiIcon,
-  XCircleIcon,
-  CheckCircleIcon,
-} from "@heroicons/react/24/outline";
 
 interface JobDebugPanelProps {
   isOpen: boolean;
@@ -33,18 +28,11 @@ export function JobDebugPanel({ isOpen, onClose }: JobDebugPanelProps) {
     };
 
     console.log("Sending test feedback:", testFeedback);
-    setTestMessage(
-      `Sent test job feedback at ${new Date().toLocaleTimeString()}`,
-    );
+    setTestMessage(`Sent test job feedback at ${new Date().toLocaleTimeString()}`);
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Job Feedback Debug Panel"
-      size="lg"
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title="Job Feedback Debug Panel" size="lg">
       <div className="space-y-6">
         {/* Connection Status */}
         <div className="bg-gray-800 rounded-lg p-4">
@@ -58,11 +46,7 @@ export function JobDebugPanel({ isOpen, onClose }: JobDebugPanelProps) {
             ) : (
               <XCircleIcon className="h-5 w-5 text-red-400" />
             )}
-            <span
-              className={
-                isWebSocketConnected ? "text-green-400" : "text-red-400"
-              }
-            >
+            <span className={isWebSocketConnected ? "text-green-400" : "text-red-400"}>
               {isWebSocketConnected ? "Connected" : "Disconnected"}
             </span>
           </div>
@@ -70,39 +54,27 @@ export function JobDebugPanel({ isOpen, onClose }: JobDebugPanelProps) {
 
         {/* Job Statistics */}
         <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-lg font-medium text-white mb-3">
-            Job History Statistics
-          </h3>
+          <h3 className="text-lg font-medium text-white mb-3">Job History Statistics</h3>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <div>
               <div className="text-gray-400 text-sm">Total</div>
-              <div className="text-white text-xl font-bold">
-                {statistics.total}
-              </div>
+              <div className="text-white text-xl font-bold">{statistics.total}</div>
             </div>
             <div>
               <div className="text-gray-400 text-sm">Running</div>
-              <div className="text-blue-400 text-xl font-bold">
-                {statistics.running}
-              </div>
+              <div className="text-blue-400 text-xl font-bold">{statistics.running}</div>
             </div>
             <div>
               <div className="text-gray-400 text-sm">Completed</div>
-              <div className="text-green-400 text-xl font-bold">
-                {statistics.completed}
-              </div>
+              <div className="text-green-400 text-xl font-bold">{statistics.completed}</div>
             </div>
             <div>
               <div className="text-gray-400 text-sm">Failed</div>
-              <div className="text-red-400 text-xl font-bold">
-                {statistics.failed}
-              </div>
+              <div className="text-red-400 text-xl font-bold">{statistics.failed}</div>
             </div>
             <div>
               <div className="text-gray-400 text-sm">Cancelled</div>
-              <div className="text-yellow-400 text-xl font-bold">
-                {statistics.cancelled}
-              </div>
+              <div className="text-yellow-400 text-xl font-bold">{statistics.cancelled}</div>
             </div>
           </div>
         </div>
@@ -118,11 +90,7 @@ export function JobDebugPanel({ isOpen, onClose }: JobDebugPanelProps) {
                   [{toast.type}] {toast.title}
                 </div>
               ))}
-              {toasts.length > 3 && (
-                <div className="text-sm text-gray-400">
-                  ... and {toasts.length - 3} more
-                </div>
-              )}
+              {toasts.length > 3 && <div className="text-sm text-gray-400">... and {toasts.length - 3} more</div>}
             </div>
           )}
         </div>
@@ -135,18 +103,12 @@ export function JobDebugPanel({ isOpen, onClose }: JobDebugPanelProps) {
           ) : (
             <div className="space-y-2 max-h-40 overflow-y-auto">
               {jobs.slice(0, 5).map((job) => (
-                <div
-                  key={job.id}
-                  className="flex items-center justify-between text-sm"
-                >
+                <div key={job.id} className="flex items-center justify-between text-sm">
                   <div className="text-white">{job.job_type}</div>
                   <div className="text-gray-400">
-                    {job.status_history[job.status_history.length - 1]
-                      ?.message || "No status"}
+                    {job.status_history[job.status_history.length - 1]?.message || "No status"}
                   </div>
-                  <div className="text-gray-500 text-xs">
-                    {job.updated_at.toLocaleTimeString()}
-                  </div>
+                  <div className="text-gray-500 text-xs">{job.updated_at.toLocaleTimeString()}</div>
                 </div>
               ))}
             </div>
@@ -157,25 +119,17 @@ export function JobDebugPanel({ isOpen, onClose }: JobDebugPanelProps) {
         <div className="bg-gray-800 rounded-lg p-4">
           <h3 className="text-lg font-medium text-white mb-3">Test Controls</h3>
           <div className="space-y-3">
-            <Button
-              variant="secondary"
-              onClick={sendTestMessage}
-              className="w-full"
-            >
+            <Button variant="secondary" onClick={sendTestMessage} className="w-full">
               <BugAntIcon className="h-4 w-4 mr-2" />
               Send Test Job Feedback
             </Button>
-            {testMessage && (
-              <div className="text-green-400 text-sm">{testMessage}</div>
-            )}
+            {testMessage && <div className="text-green-400 text-sm">{testMessage}</div>}
           </div>
         </div>
 
         {/* Debug Info */}
         <div className="bg-gray-800 rounded-lg p-4">
-          <h3 className="text-lg font-medium text-white mb-3">
-            Debug Instructions
-          </h3>
+          <h3 className="text-lg font-medium text-white mb-3">Debug Instructions</h3>
           <div className="text-gray-300 text-sm space-y-2">
             <p>1. Check the browser console for debug logs</p>
             <p>2. Look for "Job feedback received:" messages</p>

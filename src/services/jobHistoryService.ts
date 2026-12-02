@@ -1,9 +1,5 @@
-import {
-  jobFeedbackService,
-  type JobFeedback,
-  normalizeJobStatus,
-} from "./jobFeedbackService";
 import { EventEmitter } from "eventemitter3";
+import { type JobFeedback, jobFeedbackService, normalizeJobStatus } from "./jobFeedbackService";
 
 export interface JobHistoryEntry {
   id: string;
@@ -205,11 +201,7 @@ class JobHistoryService extends EventEmitter<JobHistoryEvents> {
     // Sort by most recent first
     jobArray.sort((a, b) => b.updated_at.getTime() - a.updated_at.getTime());
 
-    console.log(
-      "Job history service notifying listeners with",
-      jobArray.length,
-      "jobs",
-    );
+    console.log("Job history service notifying listeners with", jobArray.length, "jobs");
     this.emit("jobsUpdated", jobArray);
   }
 
@@ -272,8 +264,7 @@ class JobHistoryService extends EventEmitter<JobHistoryEvents> {
     };
 
     jobs.forEach((job) => {
-      const latestStatus =
-        job.status_history[job.status_history.length - 1]?.status;
+      const latestStatus = job.status_history[job.status_history.length - 1]?.status;
       if (!latestStatus) return;
 
       if ("Completed" in latestStatus) {

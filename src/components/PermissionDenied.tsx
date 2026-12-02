@@ -18,8 +18,8 @@ export function PermissionDenied({
           <h2 className="text-xl font-semibold text-white">Access Denied</h2>
           <p className="text-gray-400">{message}</p>
           <p className="text-sm text-gray-500">
-            You need administrator privileges to {action}. Please contact your
-            system administrator if you believe this is an error.
+            You need administrator privileges to {action}. Please contact your system administrator if you believe this
+            is an error.
           </p>
         </div>
       </Card>

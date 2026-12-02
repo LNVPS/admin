@@ -80,7 +80,12 @@ export function IpRangesPage() {
       return;
     }
 
-    if (await confirmDialog({ title: "Delete IP Range", message: `Are you sure you want to delete IP range "${ipRange.cidr}"?` })) {
+    if (
+      await confirmDialog({
+        title: "Delete IP Range",
+        message: `Are you sure you want to delete IP range "${ipRange.cidr}"?`,
+      })
+    ) {
       try {
         await adminApi.deleteIpRange(ipRange.id);
         refreshData();

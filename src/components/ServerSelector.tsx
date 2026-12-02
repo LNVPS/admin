@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
-import { SimpleModal } from "./SimpleModal";
-import { Button } from "./Button";
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { useEffect, useState } from "react";
+import { Button } from "./Button";
+import { SimpleModal } from "./SimpleModal";
 
 interface ServerConfig {
   name: string;
@@ -74,18 +74,13 @@ export function ServerSelector() {
   const handleRemoveServer = (index: number) => {
     const newServers = servers.filter((_, i) => i !== index);
     const serverToRemove = servers[index];
-    const newCurrentServer =
-      currentServer === serverToRemove.url
-        ? window.location.origin
-        : currentServer;
+    const newCurrentServer = currentServer === serverToRemove.url ? window.location.origin : currentServer;
     saveConfig(newServers, newCurrentServer);
   };
 
   const getCurrentServerName = () => {
     const server = servers.find((s) => s.url === currentServer);
-    return server
-      ? server.name
-      : new URL(currentServer || window.location.origin).hostname;
+    return server ? server.name : new URL(currentServer || window.location.origin).hostname;
   };
 
   return (
@@ -111,38 +106,25 @@ export function ServerSelector() {
       >
         <div className="space-y-4">
           <div>
-            <h4 className="text-sm font-medium text-white mb-2">
-              Current Server
-            </h4>
+            <h4 className="text-sm font-medium text-white mb-2">Current Server</h4>
             <div className="text-sm text-green-400 font-mono bg-slate-800 px-3 py-2 rounded">
               {currentServer || window.location.origin}
             </div>
           </div>
 
           <div>
-            <h4 className="text-sm font-medium text-white mb-2">
-              Available Servers
-            </h4>
+            <h4 className="text-sm font-medium text-white mb-2">Available Servers</h4>
             <div className="space-y-2">
               {servers.map((server, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-between bg-slate-800 px-3 py-2 rounded"
-                >
+                <div key={index} className="flex items-center justify-between bg-slate-800 px-3 py-2 rounded">
                   <div className="flex-1">
-                    <div className="text-sm font-medium text-white">
-                      {server.name}
-                    </div>
-                    <div className="text-xs text-gray-400 font-mono">
-                      {server.url}
-                    </div>
+                    <div className="text-sm font-medium text-white">{server.name}</div>
+                    <div className="text-xs text-gray-400 font-mono">{server.url}</div>
                   </div>
                   <div className="flex gap-2">
                     <Button
                       size="sm"
-                      variant={
-                        currentServer === server.url ? "primary" : "secondary"
-                      }
+                      variant={currentServer === server.url ? "primary" : "secondary"}
                       onClick={() => handleServerSelect(server.url)}
                       disabled={currentServer === server.url}
                     >
@@ -165,9 +147,7 @@ export function ServerSelector() {
           </div>
 
           <div>
-            <h4 className="text-sm font-medium text-white mb-2">
-              Add Custom Server
-            </h4>
+            <h4 className="text-sm font-medium text-white mb-2">Add Custom Server</h4>
             <div className="flex gap-2">
               <input
                 type="text"
@@ -177,21 +157,15 @@ export function ServerSelector() {
                 className="flex-1"
                 onKeyDown={(e) => e.key === "Enter" && handleAddCustomServer()}
               />
-              <Button
-                size="sm"
-                variant="primary"
-                onClick={handleAddCustomServer}
-                disabled={!customUrl.trim()}
-              >
+              <Button size="sm" variant="primary" onClick={handleAddCustomServer} disabled={!customUrl.trim()}>
                 Add
               </Button>
             </div>
           </div>
 
           <div className="text-xs text-gray-400 bg-slate-800 p-3 rounded">
-            <strong>Note:</strong> Changing the server will reload the page.
-            Make sure the target server has the LNVPS Admin API available and
-            CORS configured properly.
+            <strong>Note:</strong> Changing the server will reload the page. Make sure the target server has the LNVPS
+            Admin API available and CORS configured properly.
           </div>
         </div>
       </SimpleModal>

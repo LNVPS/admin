@@ -9,6 +9,8 @@ import {
 } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
+import { GatewayConfigForm } from "../components/GatewayConfigForm";
+import { GatewayPanel } from "../components/GatewayPanel";
 import { Modal } from "../components/Modal";
 import { PaginatedTable } from "../components/PaginatedTable";
 import { StatsHeader } from "../components/StatsHeader";
@@ -28,8 +30,6 @@ import type {
   StripeProviderConfig,
 } from "../lib/api";
 import { AdminPaymentMethod, PaymentProviderType } from "../lib/api";
-import { GatewayConfigForm } from "../components/GatewayConfigForm";
-import { GatewayPanel } from "../components/GatewayPanel";
 import { confirmDialog } from "../services/confirmService";
 import { toastService } from "../services/toastService";
 import { CURRENCIES, formatCurrency, fromSmallestUnits, parseRate, toSmallestUnits } from "../utils/currency";
@@ -891,11 +891,7 @@ function CreatePaymentMethodModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (
-      formData.provider_type === PaymentProviderType.GATEWAY &&
-      formData.enabled &&
-      !(await confirmGatewayEnable())
-    ) {
+    if (formData.provider_type === PaymentProviderType.GATEWAY && formData.enabled && !(await confirmGatewayEnable())) {
       return;
     }
     setLoading(true);
@@ -1011,11 +1007,13 @@ function CreatePaymentMethodModal({
               className=""
               required
             >
-              {Object.values(AdminPaymentMethod).filter((method) => method !== AdminPaymentMethod.CREDIT && method !== AdminPaymentMethod.FIXEDFLOAT).map((method) => (
-                <option key={method} value={method}>
-                  {getPaymentMethodName(method)}
-                </option>
-              ))}
+              {Object.values(AdminPaymentMethod)
+                .filter((method) => method !== AdminPaymentMethod.CREDIT && method !== AdminPaymentMethod.FIXEDFLOAT)
+                .map((method) => (
+                  <option key={method} value={method}>
+                    {getPaymentMethodName(method)}
+                  </option>
+                ))}
             </select>
           </div>
           <div>
@@ -1189,10 +1187,7 @@ function CreatePaymentMethodModal({
         </div>
 
         {error && (
-          <div
-            role="alert"
-            className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm"
-          >
+          <div role="alert" className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm">
             {error}
           </div>
         )}
@@ -1459,11 +1454,13 @@ function EditPaymentMethodModal({
               className=""
               required
             >
-              {Object.values(AdminPaymentMethod).filter((method) => method !== AdminPaymentMethod.CREDIT && method !== AdminPaymentMethod.FIXEDFLOAT).map((method) => (
-                <option key={method} value={method}>
-                  {getPaymentMethodName(method)}
-                </option>
-              ))}
+              {Object.values(AdminPaymentMethod)
+                .filter((method) => method !== AdminPaymentMethod.CREDIT && method !== AdminPaymentMethod.FIXEDFLOAT)
+                .map((method) => (
+                  <option key={method} value={method}>
+                    {getPaymentMethodName(method)}
+                  </option>
+                ))}
             </select>
           </div>
           <div>
@@ -1648,10 +1645,7 @@ function EditPaymentMethodModal({
         </div>
 
         {error && (
-          <div
-            role="alert"
-            className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm"
-          >
+          <div role="alert" className="bg-red-900/20 border border-red-500/30 text-red-400 px-3 py-2 rounded text-sm">
             {error}
           </div>
         )}

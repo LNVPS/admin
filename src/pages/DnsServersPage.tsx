@@ -57,7 +57,12 @@ export function DnsServersPage() {
       );
       return;
     }
-    if (!(await confirmDialog({ title: "Delete DNS Server", message: `Are you sure you want to delete DNS server "${dns.name}"?` })))
+    if (
+      !(await confirmDialog({
+        title: "Delete DNS Server",
+        message: `Are you sure you want to delete DNS server "${dns.name}"?`,
+      }))
+    )
       return;
     try {
       await adminApi.deleteDnsServer(dns.id);

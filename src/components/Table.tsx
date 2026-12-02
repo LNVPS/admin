@@ -14,12 +14,7 @@ interface TableProps<T> {
   onRowClick?: (item: T) => void;
 }
 
-export function Table<T extends { id: string | number }>({
-  columns,
-  data,
-  isLoading,
-  onRowClick,
-}: TableProps<T>) {
+export function Table<T extends { id: string | number }>({ columns, data, isLoading, onRowClick }: TableProps<T>) {
   if (isLoading) {
     return (
       <div className="rounded-lg bg-slate-800 p-4">
@@ -52,17 +47,10 @@ export function Table<T extends { id: string | number }>({
             <tr
               key={item.id}
               onClick={() => onRowClick?.(item)}
-              className={
-                onRowClick
-                  ? "cursor-pointer transition-colors hover:bg-slate-700"
-                  : ""
-              }
+              className={onRowClick ? "cursor-pointer transition-colors hover:bg-slate-700" : ""}
             >
               {columns.map((column) => (
-                <td
-                  key={`${item.id}-${column.key}`}
-                  className="whitespace-nowrap px-3 py-2 text-[13px] text-slate-200"
-                >
+                <td key={`${item.id}-${column.key}`} className="whitespace-nowrap px-3 py-2 text-[13px] text-slate-200">
                   {column.render
                     ? column.render(item)
                     : (() => {
@@ -81,10 +69,7 @@ export function Table<T extends { id: string | number }>({
           ))}
           {data.length === 0 && (
             <tr>
-              <td
-                colSpan={columns.length}
-                className="px-0.5 py-1 text-center text-xs text-slate-400"
-              >
+              <td colSpan={columns.length} className="px-0.5 py-1 text-center text-xs text-slate-400">
                 No data available
               </td>
             </tr>
@@ -114,11 +99,7 @@ function getPageItems(current: number, total: number, window = 1): (number | "ga
   return items;
 }
 
-export function Pagination({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: PaginationProps) {
+export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   const [jump, setJump] = useState("");
 
   const go = (page: number) => {
@@ -156,9 +137,7 @@ export function Pagination({
               onClick={() => go(item)}
               aria-current={item === currentPage ? "page" : undefined}
               className={`rounded px-2 py-1 text-xs font-medium transition-colors ${
-                item === currentPage
-                  ? "bg-blue-500 text-slate-950"
-                  : "bg-slate-700 text-white hover:bg-slate-600"
+                item === currentPage ? "bg-blue-500 text-slate-950" : "bg-slate-700 text-white hover:bg-slate-600"
               }`}
             >
               {item}
@@ -173,12 +152,7 @@ export function Pagination({
         >
           ›
         </button>
-        <button
-          className={ctrl}
-          onClick={() => go(totalPages)}
-          disabled={currentPage === totalPages}
-          title="Last page"
-        >
+        <button className={ctrl} onClick={() => go(totalPages)} disabled={currentPage === totalPages} title="Last page">
           »
         </button>
       </div>
@@ -212,11 +186,7 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-export function SearchBar({
-  value,
-  onChange,
-  placeholder = "Search...",
-}: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder = "Search..." }: SearchBarProps) {
   return (
     <div className="relative">
       <input
@@ -227,12 +197,7 @@ export function SearchBar({
         className="w-full rounded-lg border-0 bg-slate-700 px-4 py-2 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-        <svg
-          className="h-5 w-5 text-slate-400"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

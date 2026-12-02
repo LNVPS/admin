@@ -1,10 +1,7 @@
-import {
-  ExclamationTriangleIcon,
-  ExclamationCircleIcon,
-} from "@heroicons/react/24/outline";
-import { Card } from "./Card";
+import { ExclamationCircleIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { isAuthError, isPermissionError } from "../lib/errorHandler";
 import { Button } from "./Button";
-import { isPermissionError, isAuthError } from "../lib/errorHandler";
+import { Card } from "./Card";
 
 interface ErrorStateProps {
   error: Error;
@@ -12,11 +9,7 @@ interface ErrorStateProps {
   action?: string;
 }
 
-export function ErrorState({
-  error,
-  onRetry,
-  action = "access this resource",
-}: ErrorStateProps) {
+export function ErrorState({ error, onRetry, action = "access this resource" }: ErrorStateProps) {
   const isPermission = isPermissionError(error);
   const isAuth = isAuthError(error);
 
@@ -27,12 +20,9 @@ export function ErrorState({
           <div className="flex flex-col items-center space-y-4">
             <ExclamationTriangleIcon className="h-16 w-16 text-yellow-500" />
             <h2 className="text-xl font-semibold text-white">Access Denied</h2>
-            <p className="text-gray-400">
-              You don't have permission to {action}.
-            </p>
+            <p className="text-gray-400">You don't have permission to {action}.</p>
             <p className="text-sm text-gray-500">
-              Please contact your system administrator if you believe this is an
-              error.
+              Please contact your system administrator if you believe this is an error.
             </p>
           </div>
         </Card>
@@ -46,16 +36,9 @@ export function ErrorState({
         <Card className="max-w-md text-center">
           <div className="flex flex-col items-center space-y-4">
             <ExclamationCircleIcon className="h-16 w-16 text-red-500" />
-            <h2 className="text-xl font-semibold text-white">
-              Authentication Required
-            </h2>
-            <p className="text-gray-400">
-              Your session has expired or you need to log in again.
-            </p>
-            <Button
-              variant="primary"
-              onClick={() => (window.location.href = "/login")}
-            >
+            <h2 className="text-xl font-semibold text-white">Authentication Required</h2>
+            <p className="text-gray-400">Your session has expired or you need to log in again.</p>
+            <Button variant="primary" onClick={() => (window.location.href = "/login")}>
               Go to Login
             </Button>
           </div>
@@ -70,12 +53,8 @@ export function ErrorState({
       <Card className="max-w-md text-center">
         <div className="flex flex-col items-center space-y-4">
           <ExclamationCircleIcon className="h-16 w-16 text-red-500" />
-          <h2 className="text-xl font-semibold text-white">
-            Something went wrong
-          </h2>
-          <p className="text-gray-400">
-            {error.message || "An unexpected error occurred"}
-          </p>
+          <h2 className="text-xl font-semibold text-white">Something went wrong</h2>
+          <p className="text-gray-400">{error.message || "An unexpected error occurred"}</p>
           {onRetry && (
             <Button variant="primary" onClick={onRetry}>
               Try Again

@@ -1,5 +1,5 @@
 import { PencilIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
 import { Button } from "../components/Button";
 import { countActiveFilters, FilterBar, FilterButton, type FilterField } from "../components/FilterBar";
 import { Modal } from "../components/Modal";
@@ -469,8 +469,13 @@ function PermissionPicker({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-white mb-2">Permissions</label>
-      <div className="max-h-60 overflow-y-auto border border-slate-600 rounded p-3 bg-slate-800">
+      <span id={`${idPrefix}-permissions`} className="block text-xs font-medium text-white mb-2">
+        Permissions
+      </span>
+      <fieldset
+        aria-labelledby={`${idPrefix}-permissions`}
+        className="max-h-60 overflow-y-auto border border-slate-600 rounded p-3 bg-slate-800"
+      >
         <div className="grid grid-cols-2 gap-2">
           {AVAILABLE_PERMISSIONS.map((permission) => {
             const grantable = canGrant(permission);
@@ -495,7 +500,7 @@ function PermissionPicker({
             );
           })}
         </div>
-      </div>
+      </fieldset>
       {blocked > 0 && (
         <p className="mt-2 text-xs text-gray-400">
           {blocked} permission{blocked === 1 ? " is" : "s are"} greyed out because you do not hold
@@ -516,6 +521,7 @@ function CreateRoleModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -561,8 +567,11 @@ function CreateRoleModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Role" size="xl">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Role Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Role Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -572,8 +581,11 @@ function CreateRoleModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Description</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Description
+          </label>
           <textarea
+            id={`${uid}-2`}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             className=""
@@ -608,6 +620,7 @@ function EditRoleModal({
   role: AdminRoleInfo;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -650,8 +663,11 @@ function EditRoleModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Edit Role" size="xl">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Role Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Role Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -661,8 +677,11 @@ function EditRoleModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Description</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Description
+          </label>
           <textarea
+            id={`${uid}-2`}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             className=""

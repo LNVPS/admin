@@ -1,5 +1,5 @@
 import { BuildingOfficeIcon, PencilIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { MoneyAmountInput } from "../components/MoneyInput";
@@ -231,6 +231,7 @@ function CreateCompanyModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -302,8 +303,11 @@ function CreateCompanyModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Company">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Company Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Company Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -313,8 +317,11 @@ function CreateCompanyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Base Currency *</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Base Currency *
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.base_currency}
             onChange={(e) => setFormData({ ...formData, base_currency: e.target.value })}
             className=""
@@ -333,8 +340,11 @@ function CreateCompanyModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Address Line 1</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Address Line 1
+            </label>
             <input
+              id={`${uid}-3`}
               type="text"
               value={formData.address_1}
               onChange={(e) => setFormData({ ...formData, address_1: e.target.value })}
@@ -342,8 +352,11 @@ function CreateCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Address Line 2</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Address Line 2
+            </label>
             <input
+              id={`${uid}-4`}
               type="text"
               value={formData.address_2}
               onChange={(e) => setFormData({ ...formData, address_2: e.target.value })}
@@ -354,8 +367,11 @@ function CreateCompanyModal({
 
         <div className="grid grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">City</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              City
+            </label>
             <input
+              id={`${uid}-5`}
               type="text"
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
@@ -363,8 +379,11 @@ function CreateCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">State/Province</label>
+            <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+              State/Province
+            </label>
             <input
+              id={`${uid}-6`}
               type="text"
               value={formData.state}
               onChange={(e) => setFormData({ ...formData, state: e.target.value })}
@@ -372,8 +391,11 @@ function CreateCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Postal Code</label>
+            <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+              Postal Code
+            </label>
             <input
+              id={`${uid}-7`}
               type="text"
               value={formData.postcode}
               onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
@@ -384,8 +406,11 @@ function CreateCompanyModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Country Code</label>
+            <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+              Country Code
+            </label>
             <input
+              id={`${uid}-8`}
               type="text"
               value={formData.country_code}
               onChange={(e) => setFormData({ ...formData, country_code: e.target.value })}
@@ -394,8 +419,11 @@ function CreateCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Tax ID</label>
+            <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+              Tax ID
+            </label>
             <input
+              id={`${uid}-9`}
               type="text"
               value={formData.tax_id}
               onChange={(e) => setFormData({ ...formData, tax_id: e.target.value })}
@@ -406,8 +434,11 @@ function CreateCompanyModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Phone</label>
+            <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
+              Phone
+            </label>
             <input
+              id={`${uid}-10`}
               type="tel"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -415,8 +446,11 @@ function CreateCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Email</label>
+            <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+              Email
+            </label>
             <input
+              id={`${uid}-11`}
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -426,8 +460,11 @@ function CreateCompanyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Referral Rate (%)</label>
+          <label htmlFor={`${uid}-12`} className="block text-xs font-medium text-white mb-2">
+            Referral Rate (%)
+          </label>
           <input
+            id={`${uid}-12`}
             type="number"
             step="0.1"
             min="0"
@@ -441,8 +478,11 @@ function CreateCompanyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Max Prepay Days</label>
+          <label htmlFor={`${uid}-13`} className="block text-xs font-medium text-white mb-2">
+            Max Prepay Days
+          </label>
           <input
+            id={`${uid}-13`}
             type="number"
             step="1"
             min="0"
@@ -496,6 +536,7 @@ function EditCompanyModal({
   company: AdminCompanyInfo;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -551,8 +592,11 @@ function EditCompanyModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Edit Company">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Company Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Company Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -562,8 +606,11 @@ function EditCompanyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Base Currency *</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Base Currency *
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.base_currency}
             onChange={(e) => setFormData({ ...formData, base_currency: e.target.value })}
             className=""
@@ -582,8 +629,11 @@ function EditCompanyModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Address Line 1</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Address Line 1
+            </label>
             <input
+              id={`${uid}-3`}
               type="text"
               value={formData.address_1}
               onChange={(e) => setFormData({ ...formData, address_1: e.target.value })}
@@ -591,8 +641,11 @@ function EditCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Address Line 2</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Address Line 2
+            </label>
             <input
+              id={`${uid}-4`}
               type="text"
               value={formData.address_2}
               onChange={(e) => setFormData({ ...formData, address_2: e.target.value })}
@@ -603,8 +656,11 @@ function EditCompanyModal({
 
         <div className="grid grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">City</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              City
+            </label>
             <input
+              id={`${uid}-5`}
               type="text"
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
@@ -612,8 +668,11 @@ function EditCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">State/Province</label>
+            <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+              State/Province
+            </label>
             <input
+              id={`${uid}-6`}
               type="text"
               value={formData.state}
               onChange={(e) => setFormData({ ...formData, state: e.target.value })}
@@ -621,8 +680,11 @@ function EditCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Postal Code</label>
+            <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+              Postal Code
+            </label>
             <input
+              id={`${uid}-7`}
               type="text"
               value={formData.postcode}
               onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
@@ -633,8 +695,11 @@ function EditCompanyModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Country Code</label>
+            <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+              Country Code
+            </label>
             <input
+              id={`${uid}-8`}
               type="text"
               value={formData.country_code}
               onChange={(e) => setFormData({ ...formData, country_code: e.target.value })}
@@ -643,8 +708,11 @@ function EditCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Tax ID</label>
+            <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+              Tax ID
+            </label>
             <input
+              id={`${uid}-9`}
               type="text"
               value={formData.tax_id}
               onChange={(e) => setFormData({ ...formData, tax_id: e.target.value })}
@@ -655,8 +723,11 @@ function EditCompanyModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Phone</label>
+            <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
+              Phone
+            </label>
             <input
+              id={`${uid}-10`}
               type="tel"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -664,8 +735,11 @@ function EditCompanyModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Email</label>
+            <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+              Email
+            </label>
             <input
+              id={`${uid}-11`}
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -675,8 +749,11 @@ function EditCompanyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Referral Rate (%)</label>
+          <label htmlFor={`${uid}-12`} className="block text-xs font-medium text-white mb-2">
+            Referral Rate (%)
+          </label>
           <input
+            id={`${uid}-12`}
             type="number"
             step="0.1"
             min="0"
@@ -690,8 +767,11 @@ function EditCompanyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Max Prepay Days</label>
+          <label htmlFor={`${uid}-13`} className="block text-xs font-medium text-white mb-2">
+            Max Prepay Days
+          </label>
           <input
+            id={`${uid}-13`}
             type="number"
             step="1"
             min="0"

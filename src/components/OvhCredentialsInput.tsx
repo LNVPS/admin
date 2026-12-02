@@ -35,7 +35,7 @@ export function OvhCredentialsInput({
         setCredentialsParts(parsed);
       }
     }
-  }, [value, parseOvhCredentials]);
+  }, [value]);
 
   const parseOvhCredentials = (credentials: string): CredentialsParts | null => {
     // Format: APPLICATION_KEY:APPLICATION_SECRET:CONSUMER_KEY

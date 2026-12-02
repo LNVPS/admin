@@ -62,7 +62,7 @@ export function SubscriptionsPage() {
     }, 300);
     return () => clearTimeout(handle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInput, syncParam]);
+  }, [searchInput]);
 
   const clearFilters = () => {
     setFilters({ user_id: "", search: "", show_inactive: "", auto_renewal: "" });

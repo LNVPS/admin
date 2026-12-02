@@ -760,7 +760,7 @@ function AddRoleModal({
       loadData();
       setSelectedRoleId(null);
     }
-  }, [isOpen, loadData]);
+  }, [isOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

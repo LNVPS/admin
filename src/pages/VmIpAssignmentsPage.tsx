@@ -46,7 +46,7 @@ export function VmIpAssignmentsPage() {
 
   React.useEffect(() => {
     loadIpRanges();
-  }, [loadIpRanges]);
+  }, []);
 
   const getApiFilters = () => {
     const apiFilters: any = {};

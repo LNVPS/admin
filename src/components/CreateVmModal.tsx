@@ -107,7 +107,7 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
       setShowAdvanced(false);
       setError(null);
     }
-  }, [isOpen, preselectedUser, fetchData]);
+  }, [isOpen, preselectedUser]);
 
   useEffect(() => {
     // Load SSH keys when user changes
@@ -117,7 +117,7 @@ export function CreateVmModal({ isOpen, onClose, onSuccess, preselectedUser }: C
       setSshKeys([]);
       setFormData((prev) => ({ ...prev, ssh_key_id: "" }));
     }
-  }, [formData.user_id, loadSshKeys]);
+  }, [formData.user_id]);
 
   const fetchData = async () => {
     try {

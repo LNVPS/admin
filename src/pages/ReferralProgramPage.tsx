@@ -116,7 +116,7 @@ function ReferrersTab() {
     }, 300);
     return () => clearTimeout(handle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInput, setSearchParams]);
+  }, [searchInput]);
 
   const renderStats = (items: AdminReferralListItem[], total: number) => {
     const withOverride = items.filter((r) => r.referral_rate != null).length;

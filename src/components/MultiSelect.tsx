@@ -40,7 +40,7 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
   return (
     <div ref={containerRef} className={clsx("relative", className)}>
       <div
-        role="listbox"
+        role="combobox"
         tabIndex={0}
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}

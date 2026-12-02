@@ -97,14 +97,14 @@ export function ReferralsReportPage() {
   // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, [loadCompanies]);
+  }, []);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadReferralData();
     }
-  }, [companyId, companiesLoading, loadReferralData]);
+  }, [companyId]);
 
   const generatePeriodSummaries = () => {
     if (!reportData) return [];

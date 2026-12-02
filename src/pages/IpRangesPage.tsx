@@ -386,7 +386,7 @@ function CreateIpRangeModal({
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen, fetchData]);
+  }, [isOpen]);
 
   const fetchData = async () => {
     setLoadingData(true);
@@ -670,7 +670,7 @@ function EditIpRangeModal({
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen, fetchData]);
+  }, [isOpen]);
 
   const fetchData = async () => {
     setLoadingData(true);
@@ -924,7 +924,7 @@ function FreeIpsModal({
     if (isOpen) {
       fetchFreeIps();
     }
-  }, [isOpen, fetchFreeIps]);
+  }, [isOpen, ipRange.id]);
 
   const fetchFreeIps = async () => {
     setLoading(true);

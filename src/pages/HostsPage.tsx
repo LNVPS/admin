@@ -72,7 +72,7 @@ export function HostsPage() {
         setRegions(response.data);
       })
       .catch(console.error);
-  }, [adminApi.getRegions]);
+  }, []);
 
   const handleEdit = (host: AdminHostInfo) => {
     setSelectedHost(host);
@@ -1254,7 +1254,7 @@ function ImportVmModal({
       .getUsers({ limit: 1000 })
       .then((res) => setUsers(res.data))
       .catch((err) => console.error("Failed to load users:", err));
-  }, [isOpen, adminApi.getUsers]);
+  }, [isOpen]);
 
   // Reset state when reopened for a different host
   useEffect(() => {
@@ -1265,7 +1265,7 @@ function ImportVmModal({
       setReason("");
       setDiscoverError(null);
     }
-  }, [isOpen]);
+  }, [isOpen, host.id]);
 
   const discover = async () => {
     setDiscovering(true);

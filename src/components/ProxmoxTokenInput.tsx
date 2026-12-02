@@ -37,7 +37,7 @@ export function ProxmoxTokenInput({
         setTokenParts(parsed);
       }
     }
-  }, [value, parseProxmoxToken]);
+  }, [value]);
 
   const parseProxmoxToken = (token: string): TokenParts | null => {
     // Format: USER@REALM!TOKENID=UUID

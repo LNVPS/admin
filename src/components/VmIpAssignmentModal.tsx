@@ -31,7 +31,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
     if (isOpen) {
       fetchData();
     }
-  }, [isOpen, fetchData]);
+  }, [isOpen, vm]);
 
   useEffect(() => {
     // Update form data when VM changes
@@ -41,7 +41,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
   useEffect(() => {
     // Clear IP range selection when VM changes (since available ranges change)
     setFormData((prev) => ({ ...prev, ip_range_id: "" }));
-  }, []);
+  }, [formData.vm_id]);
 
   useEffect(() => {
     if (!isOpen) {

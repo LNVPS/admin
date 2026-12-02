@@ -116,7 +116,7 @@ export function VMDetailPage() {
   // Initial load
   useEffect(() => {
     loadVM();
-  }, [loadVM]);
+  }, [vmId, adminApi]);
 
   // Auto-refresh every 30 seconds
   useEffect(() => {
@@ -127,7 +127,7 @@ export function VMDetailPage() {
     }, 30000); // 30 seconds
 
     return () => clearInterval(interval);
-  }, [vm, actionLoading, loadVM]);
+  }, [vm, vmId, adminApi, actionLoading]);
 
   const handleStartVM = async () => {
     if (!vm) return;

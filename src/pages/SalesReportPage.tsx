@@ -139,14 +139,14 @@ export function SalesReportPage() {
   // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, [loadCompanies]);
+  }, []);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadTimeSeriesData();
     }
-  }, [companyId, companiesLoading, loadTimeSeriesData]);
+  }, [companyId]);
 
   const baseCurrency = reportData?.payments[0]?.company_base_currency || "USD";
 

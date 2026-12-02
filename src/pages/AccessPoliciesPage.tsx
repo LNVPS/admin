@@ -212,7 +212,7 @@ function CreateAccessPolicyModal({
     if (isOpen) {
       fetchRouters();
     }
-  }, [isOpen, fetchRouters]);
+  }, [isOpen]);
 
   const fetchRouters = async () => {
     setLoadingRouters(true);
@@ -348,7 +348,7 @@ function EditAccessPolicyModal({
     if (isOpen) {
       fetchRouters();
     }
-  }, [isOpen, fetchRouters]);
+  }, [isOpen]);
 
   const fetchRouters = async () => {
     setLoadingRouters(true);

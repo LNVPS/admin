@@ -51,7 +51,7 @@ export function VmRefundModal({ isOpen, onClose, vm }: VmRefundModalProps) {
       calculateRefund(AdminPaymentMethod.LIGHTNING);
     }
     // Only depend on isOpen to prevent resets on VM data updates
-  }, [isOpen, calculateRefund, vm]);
+  }, [isOpen]);
 
   const calculateRefund = async (method: AdminPaymentMethod, fromDateString?: string) => {
     if (!vm) return;

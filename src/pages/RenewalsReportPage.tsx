@@ -66,14 +66,14 @@ export function RenewalsReportPage() {
       setCompanyId(companies[0].id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companies, companyId]);
+  }, [companies]);
 
   useEffect(() => {
     if (companyId) {
       loadReport();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId, loadReport]);
+  }, [companyId]);
 
   const periods = reportData?.periods ?? [];
   const cohorts = reportData?.cohorts ?? [];

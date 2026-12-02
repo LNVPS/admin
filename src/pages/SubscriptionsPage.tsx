@@ -1,5 +1,5 @@
 import { DocumentTextIcon, PencilIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { countActiveFilters, FilterBar, FilterButton, type FilterField } from "../components/FilterBar";
@@ -397,6 +397,7 @@ export function SubscriptionsPage() {
 }
 
 function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { data: companies } = useCachedCompanies();
   const [submitting, setSubmitting] = useState(false);
@@ -463,8 +464,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
     <Modal isOpen={true} onClose={onClose} title="Create Subscription" icon={PlusIcon}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">User ID</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            User ID
+          </label>
           <input
+            id={`${uid}-1`}
             type="number"
             value={formData.user_id}
             onChange={(e) => setFormData({ ...formData, user_id: e.target.value })}
@@ -498,8 +502,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name</label>
+          <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name
+          </label>
           <input
+            id={`${uid}-2`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -510,8 +517,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Description (Optional)</label>
+          <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+            Description (Optional)
+          </label>
           <textarea
+            id={`${uid}-3`}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             placeholder="Description"
@@ -522,8 +532,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Currency
+            </label>
             <CurrencySelect
+              id={`${uid}-4`}
               value={formData.currency}
               onChange={(currency) => setFormData({ ...formData, currency })}
               className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -531,10 +544,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
               Setup Fee ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-5`}
               value={formData.setup_fee}
               currency={formData.currency}
               onChange={(setup_fee) => setFormData({ ...formData, setup_fee })}
@@ -552,8 +566,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
         />
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Expires (Optional)</label>
+          <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+            Expires (Optional)
+          </label>
           <input
+            id={`${uid}-6`}
             type="datetime-local"
             value={formData.expires}
             onChange={(e) => setFormData({ ...formData, expires: e.target.value })}
@@ -562,8 +579,11 @@ function CreateSubscriptionModal({ onClose, onSuccess }: { onClose: () => void; 
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">External ID (Optional)</label>
+          <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
+            External ID (Optional)
+          </label>
           <input
+            id={`${uid}-7`}
             type="text"
             value={formData.external_id}
             onChange={(e) => setFormData({ ...formData, external_id: e.target.value })}
@@ -620,6 +640,7 @@ export function EditSubscriptionModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -667,8 +688,11 @@ export function EditSubscriptionModal({
     <Modal isOpen={true} onClose={onClose} title="Edit Subscription" icon={PencilIcon}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -678,8 +702,11 @@ export function EditSubscriptionModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Description</label>
+          <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+            Description
+          </label>
           <textarea
+            id={`${uid}-2`}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -689,8 +716,11 @@ export function EditSubscriptionModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Currency
+            </label>
             <CurrencySelect
+              id={`${uid}-3`}
               value={formData.currency}
               onChange={(currency) => setFormData({ ...formData, currency })}
               className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -698,10 +728,11 @@ export function EditSubscriptionModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
               Setup Fee ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-4`}
               value={formData.setup_fee}
               currency={formData.currency}
               onChange={(setup_fee) => setFormData({ ...formData, setup_fee })}
@@ -719,8 +750,11 @@ export function EditSubscriptionModal({
         />
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Expires</label>
+          <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+            Expires
+          </label>
           <input
+            id={`${uid}-5`}
             type="datetime-local"
             value={formData.expires}
             onChange={(e) => setFormData({ ...formData, expires: e.target.value })}
@@ -730,8 +764,11 @@ export function EditSubscriptionModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">External ID</label>
+          <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+            External ID
+          </label>
           <input
+            id={`${uid}-6`}
             type="text"
             value={formData.external_id}
             onChange={(e) => setFormData({ ...formData, external_id: e.target.value })}

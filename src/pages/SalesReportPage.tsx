@@ -8,7 +8,7 @@ import {
   DocumentDuplicateIcon,
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -32,6 +32,7 @@ const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "CHF", "AUD", "JPY", "BTC"];
 type PaymentRow = Omit<TimeSeriesPayment, "id"> & { id: number };
 
 export function SalesReportPage() {
+  const uid = useId();
   const [reportData, setReportData] = useState<TimeSeriesReportData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -457,8 +458,11 @@ export function SalesReportPage() {
       <Card>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Start Date</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Start Date
+            </label>
             <input
+              id={`${uid}-1`}
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
@@ -467,8 +471,11 @@ export function SalesReportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">End Date</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              End Date
+            </label>
             <input
+              id={`${uid}-2`}
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
@@ -477,8 +484,11 @@ export function SalesReportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Interval</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Interval
+            </label>
             <select
+              id={`${uid}-3`}
               value={interval}
               onChange={(e) => setInterval(e.target.value as any)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
@@ -492,8 +502,11 @@ export function SalesReportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Company</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Company
+            </label>
             <select
+              id={`${uid}-4`}
               value={companyId || ""}
               onChange={(e) => setCompanyId(e.target.value ? parseInt(e.target.value, 10) : null)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
@@ -515,8 +528,11 @@ export function SalesReportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+            <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+              Currency
+            </label>
             <select
+              id={`${uid}-5`}
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
@@ -531,8 +547,11 @@ export function SalesReportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Region</label>
+            <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+              Region
+            </label>
             <select
+              id={`${uid}-6`}
               value={regionId || ""}
               onChange={(e) => setRegionId(e.target.value ? parseInt(e.target.value, 10) : null)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
@@ -548,8 +567,11 @@ export function SalesReportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Host</label>
+            <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
+              Host
+            </label>
             <select
+              id={`${uid}-7`}
               value={hostId || ""}
               onChange={(e) => setHostId(e.target.value ? parseInt(e.target.value, 10) : null)}
               className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:border-blue-500 focus:outline-none"

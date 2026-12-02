@@ -17,7 +17,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -711,6 +711,7 @@ function CreateLineItemModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -764,8 +765,11 @@ function CreateLineItemModal({
     <Modal isOpen={true} onClose={onClose} title="Add Line Item" icon={PlusIcon}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -798,8 +802,11 @@ function CreateLineItemModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Description (Optional)</label>
+          <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+            Description (Optional)
+          </label>
           <textarea
+            id={`${uid}-2`}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -809,8 +816,11 @@ function CreateLineItemModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Recurring Amount ({currency})</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Recurring Amount ({currency})
+            </label>
             <input
+              id={`${uid}-3`}
               type="number"
               step="0.01"
               value={formData.amount}
@@ -821,8 +831,11 @@ function CreateLineItemModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Setup Amount ({currency})</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Setup Amount ({currency})
+            </label>
             <input
+              id={`${uid}-4`}
               type="number"
               step="0.01"
               value={formData.setup_amount}
@@ -833,8 +846,11 @@ function CreateLineItemModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Configuration (Optional JSON)</label>
+          <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+            Configuration (Optional JSON)
+          </label>
           <textarea
+            id={`${uid}-5`}
             value={formData.configuration}
             onChange={(e) => setFormData({ ...formData, configuration: e.target.value })}
             placeholder='{"service_type": "ip_range", "cidr": "192.168.1.0/24"}'
@@ -871,6 +887,7 @@ function EditLineItemModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -919,8 +936,11 @@ function EditLineItemModal({
     <Modal isOpen={true} onClose={onClose} title="Edit Line Item" icon={PencilIcon}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -930,8 +950,11 @@ function EditLineItemModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Description</label>
+          <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+            Description
+          </label>
           <textarea
+            id={`${uid}-2`}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -941,8 +964,11 @@ function EditLineItemModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Recurring Amount ({currency})</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Recurring Amount ({currency})
+            </label>
             <input
+              id={`${uid}-3`}
               type="number"
               step="0.01"
               value={formData.amount}
@@ -953,8 +979,11 @@ function EditLineItemModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Setup Amount ({currency})</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Setup Amount ({currency})
+            </label>
             <input
+              id={`${uid}-4`}
               type="number"
               step="0.01"
               value={formData.setup_amount}
@@ -965,8 +994,11 @@ function EditLineItemModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Configuration (JSON)</label>
+          <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+            Configuration (JSON)
+          </label>
           <textarea
+            id={`${uid}-5`}
             value={formData.configuration}
             onChange={(e) => setFormData({ ...formData, configuration: e.target.value })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white font-mono text-sm"

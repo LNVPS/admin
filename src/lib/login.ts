@@ -120,11 +120,14 @@ class LoginStore extends ExternalStore<LoginSession | undefined> {
     if (!this.#signer && this.#session) {
       switch (this.#session.type) {
         case "nsec":
-          this.#signer = new EventPublisher(new PrivateKeySigner(this.#session.privateKey!), this.#session.publicKey);
+          this.#signer = new EventPublisher(
+            new PrivateKeySigner(this.#session.privateKey ?? ""),
+            this.#session.publicKey,
+          );
           break;
         case "nip46":
           this.#signer = new EventPublisher(
-            new Nip46Signer(this.#session.bunker!, new PrivateKeySigner(this.#session.privateKey!)),
+            new Nip46Signer(this.#session.bunker ?? "", new PrivateKeySigner(this.#session.privateKey ?? "")),
             this.#session.publicKey,
           );
           break;

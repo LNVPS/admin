@@ -19,7 +19,7 @@ export function Table<T extends { id: string | number }>({ columns, data, isLoad
     return (
       <div className="rounded-lg bg-slate-800 p-4">
         <div className="animate-pulse space-y-4">
-          {[...Array(5)].map((_, i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className="h-8 rounded bg-slate-700" />
           ))}
         </div>
@@ -123,12 +123,18 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         <button type="button" className={ctrl} onClick={() => go(1)} disabled={currentPage === 1} title="First page">
           «
         </button>
-        <button type="button" className={ctrl} onClick={() => go(currentPage - 1)} disabled={currentPage === 1} title="Previous page">
+        <button
+          type="button"
+          className={ctrl}
+          onClick={() => go(currentPage - 1)}
+          disabled={currentPage === 1}
+          title="Previous page"
+        >
           ‹
         </button>
-        {getPageItems(currentPage, totalPages).map((item, i) =>
+        {getPageItems(currentPage, totalPages).map((item) =>
           item === "gap" ? (
-            <span key={`gap-${i}`} className="px-1 text-xs text-slate-500">
+            <span key={item} className="px-1 text-xs text-slate-500">
               …
             </span>
           ) : (
@@ -154,7 +160,13 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         >
           ›
         </button>
-        <button type="button" className={ctrl} onClick={() => go(totalPages)} disabled={currentPage === totalPages} title="Last page">
+        <button
+          type="button"
+          className={ctrl}
+          onClick={() => go(totalPages)}
+          disabled={currentPage === totalPages}
+          title="Last page"
+        >
           »
         </button>
       </div>
@@ -199,7 +211,13 @@ export function SearchBar({ value, onChange, placeholder = "Search..." }: Search
         className="w-full rounded-lg border-0 bg-slate-700 px-4 py-2 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-        <svg className="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg
+          className="h-5 w-5 text-slate-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

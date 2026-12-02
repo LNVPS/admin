@@ -293,7 +293,10 @@ export function JobHistoryPage() {
                 {selectedJob.status_history.map((entry, index) => {
                   const StatusIcon = getJobStatusIcon(entry.status);
                   return (
-                    <div key={index} className="flex items-start space-x-3 p-3 bg-gray-700 rounded-lg">
+                    <div
+                      key={entry.timestamp?.toString() || index}
+                      className="flex items-start space-x-3 p-3 bg-gray-700 rounded-lg"
+                    >
                       <StatusIcon className="h-4 w-4 mt-0.5 text-gray-400" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center space-x-2">

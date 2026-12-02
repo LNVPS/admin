@@ -60,7 +60,7 @@ export function SubscriptionDetailPage() {
     loading,
     error,
     retry,
-  } = useApiCall(() => adminApi.getSubscription(parseInt(id!, 10)), [id, refreshTrigger]);
+  } = useApiCall(() => adminApi.getSubscription(parseInt(id ?? "", 10)), [id, refreshTrigger]);
 
   const refreshData = () => {
     setRefreshTrigger((prev) => prev + 1);
@@ -453,7 +453,8 @@ function SubscriptionPaymentsTable({ subscriptionId, refreshKey }: { subscriptio
     }
   };
 
-  const handleCopyExternalId = async (externalId: string) => {
+  const handleCopyExternalId = async (externalId: string | null) => {
+    if (!externalId) return;
     try {
       await navigator.clipboard.writeText(externalId);
       setCopiedExternalId(externalId);
@@ -590,7 +591,7 @@ function SubscriptionPaymentsTable({ subscriptionId, refreshKey }: { subscriptio
             <span title={payment.external_id}>{payment.external_id.slice(0, 12)}...</span>
             <button
               type="button"
-              onClick={() => handleCopyExternalId(payment.external_id!)}
+              onClick={() => handleCopyExternalId(payment.external_id)}
               className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer"
               title={copiedExternalId === payment.external_id ? "Copied!" : "Copy external ID"}
             >

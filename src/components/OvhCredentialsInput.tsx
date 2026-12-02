@@ -73,7 +73,9 @@ export function OvhCredentialsInput({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="ovh-application-key">Application Key *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="ovh-application-key">
+            Application Key *
+          </label>
           <input
             type="text"
             id="ovh-application-key"
@@ -86,7 +88,9 @@ export function OvhCredentialsInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="ovh-application-secret">Application Secret *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="ovh-application-secret">
+            Application Secret *
+          </label>
           <input
             type="text"
             id="ovh-application-secret"
@@ -99,7 +103,9 @@ export function OvhCredentialsInput({
           />
         </div>
         <div className="col-span-2">
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="ovh-consumer-key">Consumer Key *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="ovh-consumer-key">
+            Consumer Key *
+          </label>
           <input
             type="text"
             id="ovh-consumer-key"

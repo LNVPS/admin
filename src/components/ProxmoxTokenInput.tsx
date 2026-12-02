@@ -74,7 +74,9 @@ export function ProxmoxTokenInput({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-user">User *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-user">
+            User *
+          </label>
           <input
             type="text"
             id="proxmox-token-user"
@@ -87,7 +89,9 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-realm">Realm *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-realm">
+            Realm *
+          </label>
           <input
             type="text"
             id="proxmox-token-realm"
@@ -100,7 +104,9 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-id">Token ID *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-id">
+            Token ID *
+          </label>
           <input
             type="text"
             id="proxmox-token-id"
@@ -113,7 +119,9 @@ export function ProxmoxTokenInput({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-uuid">UUID *</label>
+          <label className="block text-xs font-medium text-gray-300 mb-1" htmlFor="proxmox-token-uuid">
+            UUID *
+          </label>
           <input
             type="text"
             id="proxmox-token-uuid"

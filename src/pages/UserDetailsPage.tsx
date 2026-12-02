@@ -215,7 +215,7 @@ export function UserDetailsPage() {
             <>
               {roleInfo.role.permissions.slice(0, 3).map((permission: string, idx: number) => (
                 <span
-                  key={idx}
+                  key={permission || idx}
                   className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-900 text-blue-300"
                 >
                   {permission}
@@ -847,7 +847,7 @@ function AddRoleModal({
                       <div className="mt-1 flex flex-wrap gap-1">
                         {selectedRole.permissions?.slice(0, 5).map((permission, idx) => (
                           <span
-                            key={idx}
+                            key={permission || idx}
                             className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-900 text-blue-300"
                           >
                             {permission}

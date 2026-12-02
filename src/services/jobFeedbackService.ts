@@ -11,7 +11,7 @@ export interface JobFeedback {
 }
 
 export type JobStatus =
-  | { Started: {} }
+  | { Started: Record<string, never> }
   | { Progress: { percent: number; message?: string } }
   | { Completed: { result?: string } }
   | { Failed: { error: string } }

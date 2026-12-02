@@ -43,7 +43,7 @@ const MODE_LABELS: Record<ReferralMode, string> = {
 
 export function ReferralProgramDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const referralId = parseInt(id!, 10);
+  const referralId = parseInt(id ?? "", 10);
   const api = useAdminApi();
   const { hasPermission } = useUserRoles();
   const [refreshTrigger, setRefreshTrigger] = useState(0);

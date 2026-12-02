@@ -228,7 +228,9 @@ export function TasksWidget() {
 
           <button
             type="button"
-            onClick={() => (window.location.href = "/job-history")}
+            onClick={() => {
+              window.location.href = "/job-history";
+            }}
             className="w-full text-xs text-blue-400 hover:text-blue-300 transition-colors cursor-pointer py-1"
           >
             View All Job History →

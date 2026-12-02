@@ -326,7 +326,9 @@ function CreateRegionModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Region">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-white mb-2" htmlFor="create-region-name">Region Name *</label>
+          <label className="block text-sm font-medium text-white mb-2" htmlFor="create-region-name">
+            Region Name *
+          </label>
           <input
             type="text"
             id="create-region-name"
@@ -339,7 +341,9 @@ function CreateRegionModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-white mb-2" htmlFor="create-region-company">Company</label>
+          <label className="block text-sm font-medium text-white mb-2" htmlFor="create-region-company">
+            Company
+          </label>
           <select
             id="create-region-company"
             value={formData.company_id}
@@ -443,7 +447,9 @@ function EditRegionModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Edit Region">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-white mb-2" htmlFor="edit-region-name">Region Name *</label>
+          <label className="block text-sm font-medium text-white mb-2" htmlFor="edit-region-name">
+            Region Name *
+          </label>
           <input
             type="text"
             id="edit-region-name"
@@ -455,7 +461,9 @@ function EditRegionModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-white mb-2" htmlFor="edit-region-company">Company</label>
+          <label className="block text-sm font-medium text-white mb-2" htmlFor="edit-region-company">
+            Company
+          </label>
           <select
             id="edit-region-company"
             value={formData.company_id}

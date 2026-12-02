@@ -86,7 +86,7 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
                 if (e.key === "Enter" || e.key === " ") {
                   toggleOption(option);
                 }
-              }}}
+              }}
               className={clsx(
                 "px-3 py-2 cursor-pointer hover:bg-slate-600 text-sm",
                 selected.includes(option) ? "bg-slate-600 text-blue-400" : "text-white",

@@ -179,7 +179,7 @@ export function RolesPage() {
             <>
               {role.permissions.slice(0, 3).map((permission: string, idx: number) => (
                 <span
-                  key={idx}
+                  key={permission || idx}
                   className="inline-flex max-w-[12rem] truncate px-2 py-0.5 font-mono text-xs rounded-full bg-blue-900 text-blue-300"
                   title={permission}
                 >

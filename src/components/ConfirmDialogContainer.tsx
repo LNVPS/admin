@@ -88,7 +88,11 @@ export function ConfirmDialogContainer() {
     >
       <div className="space-y-3">
         {message && <p className="text-sm text-slate-300 whitespace-pre-line">{message}</p>}
-        {label && <label className="block text-xs font-medium text-white" htmlFor="confirm-dialog-input">{label}</label>}
+        {label && (
+          <label className="block text-xs font-medium text-white" htmlFor="confirm-dialog-input">
+            {label}
+          </label>
+        )}
         <input
           type={inputType}
           id="confirm-dialog-input"

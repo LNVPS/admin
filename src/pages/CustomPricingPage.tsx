@@ -191,7 +191,7 @@ export function CustomPricingPage() {
         <td className="align-top text-gray-300">
           <div className="space-y-0.5 text-sm tabular-nums">
             {pricing.disk_pricing.map((disk, idx) => (
-              <div key={idx}>
+              <div key={`${disk.kind}-${disk.interface}-${idx}`}>
                 <div>
                   {disk.kind.toUpperCase()} {disk.interface.toUpperCase()}: {fmt(disk.cost)}
                   /GB

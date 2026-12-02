@@ -337,7 +337,8 @@ export function VMDetailPage() {
     }
   };
 
-  const handleCopyExternalId = async (externalId: string) => {
+  const handleCopyExternalId = async (externalId: string | null) => {
+    if (!externalId) return;
     try {
       await navigator.clipboard.writeText(externalId);
       setCopiedExternalId(externalId);
@@ -537,7 +538,7 @@ export function VMDetailPage() {
             <span title={payment.external_id}>{payment.external_id.slice(0, 12)}...</span>
             <button
               type="button"
-              onClick={() => handleCopyExternalId(payment.external_id!)}
+              onClick={() => handleCopyExternalId(payment.external_id)}
               className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer"
               title={copiedExternalId === payment.external_id ? "Copied!" : "Copy external ID"}
             >
@@ -1017,7 +1018,7 @@ export function VMDetailPage() {
               {vm.ip_addresses.length > 0 ? (
                 vm.ip_addresses.map((ip, idx) => (
                   <Link
-                    key={idx}
+                    key={ip.ip || idx}
                     to={`/ip-address/${encodeURIComponent(ip.ip)}`}
                     className="block truncate font-mono text-blue-400 hover:text-blue-300 hover:underline text-xs"
                     title={ip.ip}

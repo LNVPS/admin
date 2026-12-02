@@ -91,7 +91,6 @@ export function BulkMessagePage() {
     subject.trim().length > 0 && message.trim().length > 0 && !hasEmptyTarget && invalidIds.length === 0;
 
   // Any change to the message or audience invalidates a previously resolved blast radius.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reset preview whenever the request changes
   useEffect(() => {
     setPreview(null);
   }, [subject, message, targetMode, userIdsInput, vmIdsInput, hostIds, regionIds]);

@@ -79,6 +79,7 @@ export function RenewalsReportPage() {
   const cohorts = reportData?.cohorts ?? [];
   // Widest curve in the set decides the column count; older cohorts have more.
   const maxOffset = cohorts.reduce((m, c) => Math.max(m, c.retained_pct.length - 1), 0);
+  const monthOffsets = Array.from({ length: maxOffset + 1 }, (_, i) => i);
   // `complete` comes from the server, which owns the notion of "this month".
   const upcoming = periods.filter((p) => !p.complete);
   const _complete = periods.filter((p) => p.complete);
@@ -421,10 +422,8 @@ export function RenewalsReportPage() {
                       <tr className="text-left text-xs uppercase text-slate-400">
                         <th className="py-2 pr-4 font-medium">Cohort</th>
                         <th className="py-2 pr-4 font-medium">Signups</th>
-                        {Array.from({ length: maxOffset + 1 }, (_, i) => (
-                          <th key={i} className="py-2 px-2 text-center font-medium">
-                            M{i}
-                          </th>
+                        {monthOffsets.map((i) => (
+                          <th key={`M${i}`}>M{i}</th>
                         ))}
                       </tr>
                     </thead>
@@ -433,17 +432,17 @@ export function RenewalsReportPage() {
                         <tr key={c.cohort} className="border-t border-slate-800">
                           <td className="py-1.5 pr-4 whitespace-nowrap text-white">{c.cohort}</td>
                           <td className="py-1.5 pr-4 text-gray-300">{c.size}</td>
-                          {Array.from({ length: maxOffset + 1 }, (_, i) => {
+                          {monthOffsets.map((i) => {
                             const pct = c.retained_pct[i];
                             // A cohort younger than this offset simply has not
                             // got here yet; leaving the cell empty says that,
                             // where a 0% would read as total churn.
                             if (pct === undefined) {
-                              return <td key={i} className="py-1.5 px-2" />;
+                              return <td key={`cell-${i}`} className="py-1.5 px-2" />;
                             }
                             return (
                               <td
-                                key={i}
+                                key={`cell-${i}`}
                                 className="py-1.5 px-2 text-center tabular-nums"
                                 style={{ backgroundColor: `rgba(34, 197, 94, ${(pct / 100) * 0.35})` }}
                                 title={`${c.retained[i]} of ${c.size} still paid up`}

@@ -756,7 +756,10 @@ export function PricingModal({ isOpen, onClose, onSuccess, pricing }: PricingMod
           </div>
           <div className="space-y-3">
             {formData.disk_pricing.map((disk, index) => (
-              <div key={index} className="grid grid-cols-2 md:grid-cols-6 gap-3 p-3 bg-slate-700 rounded-md">
+              <div
+                key={`${disk.kind}-${disk.interface}-${index}`}
+                className="grid grid-cols-2 md:grid-cols-6 gap-3 p-3 bg-slate-700 rounded-md"
+              >
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">Type</label>
                   <select

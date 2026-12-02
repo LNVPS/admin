@@ -24,7 +24,7 @@ import { EditDiscountModal } from "./DiscountsPage";
 
 export function DiscountDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const discountId = parseInt(id!, 10);
+  const discountId = parseInt(id ?? "", 10);
   const adminApi = useAdminApi();
   const navigate = useNavigate();
   const { hasPermission } = useUserRoles();

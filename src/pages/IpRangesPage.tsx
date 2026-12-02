@@ -964,7 +964,7 @@ function FreeIpsModal({
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                 {freeIps.map((ip, index) => (
                   <Link
-                    key={index}
+                    key={ip || index}
                     to={`/ip-address/${encodeURIComponent(ip)}`}
                     className="font-mono text-xs px-2 py-1 rounded transition-colors truncate text-center block bg-slate-700 text-green-400 hover:bg-slate-600"
                     title={ip}

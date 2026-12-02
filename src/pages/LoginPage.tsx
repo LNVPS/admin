@@ -83,7 +83,7 @@ export function LoginPage() {
         const signer = new Nip46Signer(keyIn);
         await signer.init();
         const pubkey = await signer.getPubKey();
-        LoginState.loginBunker(keyIn, signer.privateKey!, pubkey);
+        LoginState.loginBunker(keyIn, signer.privateKey ?? "", pubkey);
         // Fetch and cache user roles after successful login
         await fetchAndCacheRoles();
         navigate("/");

@@ -38,7 +38,12 @@ export function ErrorState({ error, onRetry, action = "access this resource" }: 
             <ExclamationCircleIcon className="h-16 w-16 text-red-500" />
             <h2 className="text-xl font-semibold text-white">Authentication Required</h2>
             <p className="text-gray-400">Your session has expired or you need to log in again.</p>
-            <Button variant="primary" onClick={() => (window.location.href = "/login")}>
+            <Button
+              variant="primary"
+              onClick={() => {
+                window.location.href = "/login";
+              }}
+            >
               Go to Login
             </Button>
           </div>

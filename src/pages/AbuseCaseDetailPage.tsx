@@ -55,7 +55,7 @@ export function noticeState(action: AdminAbuseAction): { label: string; variant:
 
 export function AbuseCaseDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const caseId = parseInt(id!, 10);
+  const caseId = parseInt(id ?? "", 10);
   const adminApi = useAdminApi();
   const { hasPermission } = useUserRoles();
   const canUpdate = hasPermission("abuse::update");

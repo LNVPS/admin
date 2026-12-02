@@ -165,7 +165,7 @@ export function VmTemplatesPage() {
                   <div className="flex flex-wrap gap-1">
                     {template.cpu_features.slice(0, 3).map((feature, idx) => (
                       <span
-                        key={idx}
+                        key={feature || idx}
                         className="max-w-[8rem] truncate text-xs bg-gray-700 text-gray-300 px-1 py-0.5 rounded"
                         title={feature}
                       >

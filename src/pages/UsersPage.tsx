@@ -95,7 +95,6 @@ export function UsersPage() {
   // The list endpoint's `search` only accepts a 64-char hex pubkey, so email and
   // numeric-ID lookups go through their dedicated single-user endpoints and are
   // wrapped as a one-row paginated response.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: getSearchParams only reads the listed state
   const fetchUsers = useCallback(
     async (params: { limit: number; offset: number }): Promise<PaginatedApiResponse<AdminUserInfo>> => {
       const term = searchTerm.trim();

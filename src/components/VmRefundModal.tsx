@@ -1,5 +1,5 @@
 import { CreditCardIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { AdminPaymentMethod, type AdminRefundAmountInfo, type AdminVmInfo } from "../lib/api";
 import { formatCurrency } from "../utils/currency";
@@ -42,34 +42,43 @@ export function VmRefundModal({ isOpen, onClose, vm }: VmRefundModalProps) {
   const [paymentMethod, setPaymentMethod] = useState(AdminPaymentMethod.LIGHTNING);
   const [fromDate, setFromDate] = useState("");
 
+  const vmRef = useRef(vm);
   useEffect(() => {
-    if (isOpen && vm) {
+    vmRef.current = vm;
+  });
+
+  const calculateRefund = useCallback(
+    async (method: AdminPaymentMethod, fromDateString?: string) => {
+      const currentVm = vmRef.current;
+      if (!currentVm) return;
+
+      try {
+        setCalculating(true);
+        setError(null);
+        const fromTimestamp = fromDateString ? Math.floor(new Date(fromDateString).getTime() / 1000) : undefined;
+        const amount = await adminApi.calculateVMRefund(currentVm.id, method, fromTimestamp);
+        setRefundAmount(amount);
+      } catch (err) {
+        console.error("Failed to calculate refund:", err);
+        setError(err instanceof Error ? err.message : "Failed to calculate refund");
+        setRefundAmount(null);
+      } finally {
+        setCalculating(false);
+      }
+    },
+    [adminApi],
+  );
+
+  const hasVm = vm !== null;
+  useEffect(() => {
+    if (isOpen && hasVm) {
       setPaymentMethod(AdminPaymentMethod.LIGHTNING);
       setFromDate("");
       setRefundAmount(null);
       setError(null);
       calculateRefund(AdminPaymentMethod.LIGHTNING);
     }
-    // Only depend on isOpen to prevent resets on VM data updates
-  }, [isOpen]);
-
-  const calculateRefund = async (method: AdminPaymentMethod, fromDateString?: string) => {
-    if (!vm) return;
-
-    try {
-      setCalculating(true);
-      setError(null);
-      const fromTimestamp = fromDateString ? Math.floor(new Date(fromDateString).getTime() / 1000) : undefined;
-      const amount = await adminApi.calculateVMRefund(vm.id, method, fromTimestamp);
-      setRefundAmount(amount);
-    } catch (err) {
-      console.error("Failed to calculate refund:", err);
-      setError(err instanceof Error ? err.message : "Failed to calculate refund");
-      setRefundAmount(null);
-    } finally {
-      setCalculating(false);
-    }
-  };
+  }, [isOpen, hasVm, calculateRefund]);
 
   const handlePaymentMethodChange = (method: AdminPaymentMethod) => {
     setPaymentMethod(method);

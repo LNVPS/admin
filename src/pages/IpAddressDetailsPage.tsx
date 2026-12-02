@@ -9,7 +9,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { ErrorState } from "../components/ErrorState";
@@ -63,13 +63,7 @@ export function IpAddressDetailsPage() {
     }
   };
 
-  useEffect(() => {
-    if (decodedIp) {
-      loadIpDetails();
-    }
-  }, [decodedIp]);
-
-  const loadIpDetails = async () => {
+  const loadIpDetails = useCallback(async () => {
     if (!decodedIp) return;
 
     setLoading(true);
@@ -103,7 +97,13 @@ export function IpAddressDetailsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [adminApi, decodedIp]);
+
+  useEffect(() => {
+    if (decodedIp) {
+      loadIpDetails();
+    }
+  }, [decodedIp, loadIpDetails]);
 
   const renderAssignmentHeader = () => (
     <>

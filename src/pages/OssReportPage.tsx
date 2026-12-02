@@ -10,6 +10,7 @@ import { Card } from "../components/Card";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedCompanies } from "../hooks/useCachedCompanies";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type { OssReportData, OssReportPeriod, OssReportRow } from "../lib/api";
 import { formatCurrency, signedAmountClass } from "../utils/currency";
 
@@ -39,7 +40,7 @@ export function OssReportPage() {
     return { startDate: fmt(start), endDate: fmt(end) };
   };
 
-  const loadReport = async () => {
+  const loadReport = useStableCallback(async () => {
     try {
       setLoading(true);
       setError(null);
@@ -56,13 +57,11 @@ export function OssReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
-  // Initial load once on mount
   useEffect(() => {
     loadReport();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadReport]);
 
   const exportCSV = () => {
     if (!reportData) return;

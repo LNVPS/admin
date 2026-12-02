@@ -14,6 +14,7 @@ import { Profile } from "../components/Profile";
 import { StatsHeader } from "../components/StatsHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { useStableCallback } from "../hooks/useStableCallback";
 import { useUserRoles } from "../hooks/useUserRoles";
 import type { AdminReferralListItem, AdminVmInfo, ReferralMode } from "../lib/api";
 import { formatCurrency } from "../utils/currency";
@@ -100,23 +101,25 @@ function ReferrersTab() {
   const [appliedSearch, setAppliedSearch] = useState(searchParams.get("search") ?? "");
 
   // Debounce the free-text search (referral code substring or 64-char hex pubkey).
+  const applySearch = useStableCallback((next: string) => {
+    setAppliedSearch(next);
+    setSearchParams(
+      (prev) => {
+        const params = new URLSearchParams(prev);
+        if (next) params.set("search", next);
+        else params.delete("search");
+        return params;
+      },
+      { replace: true },
+    );
+  });
+
   useEffect(() => {
     const handle = setTimeout(() => {
-      const next = searchInput.trim();
-      setAppliedSearch(next);
-      setSearchParams(
-        (prev) => {
-          const params = new URLSearchParams(prev);
-          if (next) params.set("search", next);
-          else params.delete("search");
-          return params;
-        },
-        { replace: true },
-      );
+      applySearch(searchInput.trim());
     }, 300);
     return () => clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInput]);
+  }, [searchInput, applySearch]);
 
   const renderStats = (items: AdminReferralListItem[], total: number) => {
     const withOverride = items.filter((r) => r.referral_rate != null).length;

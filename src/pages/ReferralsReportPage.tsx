@@ -12,6 +12,7 @@ import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type {
   AdminCompanyInfo,
   ReferralPeriodSummary,
@@ -53,7 +54,7 @@ export function ReferralsReportPage() {
 
   const api = useAdminApi();
 
-  const loadCompanies = async () => {
+  const loadCompanies = useStableCallback(async () => {
     try {
       setCompaniesLoading(true);
       const result = await api.getCompanies({ limit: 100 });
@@ -68,9 +69,9 @@ export function ReferralsReportPage() {
     } finally {
       setCompaniesLoading(false);
     }
-  };
+  });
 
-  const loadReferralData = async () => {
+  const loadReferralData = useStableCallback(async () => {
     if (!companyId) {
       setError("Please select a company");
       return;
@@ -94,19 +95,18 @@ export function ReferralsReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
-  // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, []);
+  }, [loadCompanies]);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadReferralData();
     }
-  }, [companyId]);
+  }, [companyId, companiesLoading, loadReferralData]);
 
   const generatePeriodSummaries = () => {
     if (!reportData) return [];

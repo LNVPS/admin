@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useDepsVersion } from "./useDepsVersion";
 
 interface UseApiCallResult<T> {
   data: T | null;
@@ -30,11 +31,13 @@ export function useApiCall<T>(apiCall: () => Promise<T>, dependencies: unknown[]
     } finally {
       setLoading(false);
     }
-  }, dependencies);
+  }, []);
 
+  const depsVersion = useDepsVersion(dependencies);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: depsVersion is the caller's dependency list reduced to a number
   useEffect(() => {
     executeCall();
-  }, [executeCall]);
+  }, [executeCall, depsVersion]);
 
   const retry = useCallback(() => {
     executeCall();

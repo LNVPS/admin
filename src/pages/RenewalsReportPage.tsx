@@ -14,6 +14,7 @@ import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedCompanies } from "../hooks/useCachedCompanies";
 import { useCachedRegions } from "../hooks/useCachedRegions";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type { RenewalsPeriod, RenewalsReportData } from "../lib/api";
 
 export function RenewalsReportPage() {
@@ -39,7 +40,7 @@ export function RenewalsReportPage() {
   const [companyId, setCompanyId] = useState<number | null>(null);
   const [regionId, setRegionId] = useState<number | null>(null);
 
-  const loadReport = async () => {
+  const loadReport = useStableCallback(async () => {
     if (!companyId) {
       setError("Select a company");
       return;
@@ -59,21 +60,19 @@ export function RenewalsReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
   useEffect(() => {
     if (companies?.length && companyId === null) {
       setCompanyId(companies[0].id);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companies]);
+  }, [companies, companyId]);
 
   useEffect(() => {
     if (companyId) {
       loadReport();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId]);
+  }, [companyId, loadReport]);
 
   const periods = reportData?.periods ?? [];
   const cohorts = reportData?.cohorts ?? [];

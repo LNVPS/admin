@@ -15,6 +15,19 @@ interface TokenParts {
   uuid: string;
 }
 
+const parseProxmoxToken = (token: string): TokenParts | null => {
+  const match = token.match(/^([^@]+)@([^!]+)!([^=]+)=(.+)$/);
+  if (match) {
+    return {
+      user: match[1],
+      realm: match[2],
+      tokenId: match[3],
+      uuid: match[4],
+    };
+  }
+  return null;
+};
+
 export function ProxmoxTokenInput({
   value,
   onChange,
@@ -38,20 +51,6 @@ export function ProxmoxTokenInput({
       }
     }
   }, [value]);
-
-  const parseProxmoxToken = (token: string): TokenParts | null => {
-    // Format: USER@REALM!TOKENID=UUID
-    const match = token.match(/^([^@]+)@([^!]+)!([^=]+)=(.+)$/);
-    if (match) {
-      return {
-        user: match[1],
-        realm: match[2],
-        tokenId: match[3],
-        uuid: match[4],
-      };
-    }
-    return null;
-  };
 
   const buildToken = (parts: TokenParts): string => {
     if (parts.user && parts.realm && parts.tokenId && parts.uuid) {

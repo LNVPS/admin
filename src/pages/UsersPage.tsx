@@ -22,6 +22,39 @@ import { useAdminApi } from "../hooks/useAdminApi";
 import { useApiCall } from "../hooks/useApiCall";
 import { type AdminUserInfo, AdminUserRole, getCountryName, type PaginatedApiResponse } from "../lib/api";
 
+const parseSearchTerm = (term: string): string => {
+  const trimmedTerm = term.trim();
+  if (!trimmedTerm) return "";
+
+  if (/^\d+$/.test(trimmedTerm)) {
+    return trimmedTerm;
+  }
+
+  if (trimmedTerm.includes("@")) {
+    return trimmedTerm;
+  }
+
+  const looksLikeNostr =
+    trimmedTerm.startsWith("npub1") || trimmedTerm.startsWith("nprofile1") || trimmedTerm.startsWith("nostr:");
+
+  if (looksLikeNostr) {
+    try {
+      const link = tryParseNostrLink(trimmedTerm);
+      if (link) {
+        return link.id;
+      }
+
+      if (trimmedTerm.startsWith("npub1") || trimmedTerm.startsWith("nprofile1")) {
+        return bech32ToHex(trimmedTerm);
+      }
+    } catch (error) {
+      console.debug("Failed to parse nostr identifier:", error);
+    }
+  }
+
+  return trimmedTerm;
+};
+
 export function UsersPage() {
   const adminApi = useAdminApi();
   const [showEditModal, setShowEditModal] = useState(false);
@@ -40,64 +73,26 @@ export function UsersPage() {
     setRefreshTrigger((prev) => prev + 1);
   };
 
-  const parseSearchTerm = (term: string): string => {
-    const trimmedTerm = term.trim();
-    if (!trimmedTerm) return "";
-
-    // If it's a number (user ID), return as-is
-    if (/^\d+$/.test(trimmedTerm)) {
-      return trimmedTerm;
-    }
-
-    // If it looks like an email, return as-is
-    if (trimmedTerm.includes("@")) {
-      return trimmedTerm;
-    }
-
-    // Only try nostr parsing if it looks like a nostr identifier
-    const looksLikeNostr =
-      trimmedTerm.startsWith("npub1") || trimmedTerm.startsWith("nprofile1") || trimmedTerm.startsWith("nostr:");
-
-    if (looksLikeNostr) {
-      try {
-        const link = tryParseNostrLink(trimmedTerm);
-        if (link) {
-          return link.id; // This gives us the hex pubkey
-        }
-
-        // Try bech32 decode for npub/nprofile without nostr: prefix
-        if (trimmedTerm.startsWith("npub1") || trimmedTerm.startsWith("nprofile1")) {
-          return bech32ToHex(trimmedTerm);
-        }
-      } catch (error) {
-        console.debug("Failed to parse nostr identifier:", error);
-      }
-    }
-
-    return trimmedTerm;
-  };
-
-  const getSearchParams = () => {
-    const parsed = parseSearchTerm(searchTerm);
-    const params: {
-      search?: string;
-      region_id?: number;
-      role?: AdminUserRole;
-      has_vms?: boolean;
-    } = {};
-    if (parsed) params.search = parsed;
-    if (regionFilter) params.region_id = Number(regionFilter);
-    if (roleFilter) params.role = roleFilter as AdminUserRole;
-    if (hasVmsFilter) params.has_vms = hasVmsFilter === "true";
-    return params;
-  };
-
   // The list endpoint's `search` only accepts a 64-char hex pubkey, so email and
   // numeric-ID lookups go through their dedicated single-user endpoints and are
   // wrapped as a one-row paginated response.
   const fetchUsers = useCallback(
     async (params: { limit: number; offset: number }): Promise<PaginatedApiResponse<AdminUserInfo>> => {
       const term = searchTerm.trim();
+      const getSearchParams = () => {
+        const parsed = parseSearchTerm(searchTerm);
+        const filters: {
+          search?: string;
+          region_id?: number;
+          role?: AdminUserRole;
+          has_vms?: boolean;
+        } = {};
+        if (parsed) filters.search = parsed;
+        if (regionFilter) filters.region_id = Number(regionFilter);
+        if (roleFilter) filters.role = roleFilter as AdminUserRole;
+        if (hasVmsFilter) filters.has_vms = hasVmsFilter === "true";
+        return filters;
+      };
 
       const single = async (fetch: () => Promise<AdminUserInfo>): Promise<PaginatedApiResponse<AdminUserInfo>> => {
         try {
@@ -117,7 +112,7 @@ export function UsersPage() {
 
       return adminApi.getUsers({ ...params, ...getSearchParams() });
     },
-    [searchTerm, regionFilter, roleFilter, hasVmsFilter],
+    [adminApi, searchTerm, regionFilter, roleFilter, hasVmsFilter],
   );
 
   const handleSearchChange = (value: string) => {

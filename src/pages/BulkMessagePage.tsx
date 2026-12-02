@@ -46,7 +46,7 @@ export function BulkMessagePage() {
   const [regions, setRegions] = useState<AdminRegionInfo[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
-  const [preview, setPreview] = useState<AdminBulkMessageResult | null>(null);
+  const [previewState, setPreviewState] = useState<{ result: AdminBulkMessageResult; key: string } | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -90,10 +90,8 @@ export function BulkMessagePage() {
   const canSubmit =
     subject.trim().length > 0 && message.trim().length > 0 && !hasEmptyTarget && invalidIds.length === 0;
 
-  // Any change to the message or audience invalidates a previously resolved blast radius.
-  useEffect(() => {
-    setPreview(null);
-  }, [subject, message, targetMode, userIdsInput, vmIdsInput, hostIds, regionIds]);
+  const inputsKey = JSON.stringify([subject, message, targetMode, userIdsInput, vmIdsInput, hostIds, regionIds]);
+  const preview = previewState?.key === inputsKey ? previewState.result : null;
 
   const submit = async (dryRun: boolean) => {
     if (!canSubmit) {
@@ -120,7 +118,7 @@ export function BulkMessagePage() {
         ...(dryRun && { dry_run: true }),
       });
 
-      setPreview(result);
+      setPreviewState({ result, key: inputsKey });
 
       if (!dryRun) {
         if (result.job_dispatched) {
@@ -149,7 +147,7 @@ export function BulkMessagePage() {
     setVmIdsInput("");
     setHostIds([]);
     setRegionIds([]);
-    setPreview(null);
+    setPreviewState(null);
     setError(null);
     setSuccessMessage(null);
   };

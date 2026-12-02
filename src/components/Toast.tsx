@@ -5,7 +5,7 @@ import {
   XCircleIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type ToastType = "success" | "error" | "warning" | "info";
 
@@ -74,6 +74,19 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
   const IconComponent = TOAST_ICONS[toast.type];
   const colors = TOAST_COLORS[toast.type];
 
+  const onDismissRef = useRef(onDismiss);
+  useEffect(() => {
+    onDismissRef.current = onDismiss;
+  });
+
+  const toastId = toast.id;
+  const handleDismiss = useCallback(() => {
+    setIsExiting(true);
+    setTimeout(() => {
+      onDismissRef.current(toastId);
+    }, 300); // Match exit animation duration
+  }, [toastId]);
+
   useEffect(() => {
     // Show animation
     const showTimer = setTimeout(() => setIsVisible(true), 50);
@@ -90,14 +103,7 @@ export function ToastComponent({ toast, onDismiss }: ToastProps) {
       clearTimeout(showTimer);
       if (dismissTimer) clearTimeout(dismissTimer);
     };
-  }, [toast.duration]);
-
-  const handleDismiss = () => {
-    setIsExiting(true);
-    setTimeout(() => {
-      onDismiss(toast.id);
-    }, 300); // Match exit animation duration
-  };
+  }, [toast.duration, handleDismiss]);
 
   return (
     <div

@@ -29,7 +29,7 @@
 				"noUselessFragments": "off"
 			},
 			"correctness": {
-				"useExhaustiveDependencies": "off"
+				"useExhaustiveDependencies": "error"
 			}
 		}
 	},

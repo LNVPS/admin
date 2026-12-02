@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import type { AdminIpRangeInfo, AdminVmInfo, AdminVmInfo as VM } from "../lib/api";
 import { Button } from "./Button";
@@ -27,38 +27,7 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
     dns_reverse: "",
   });
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchData();
-    }
-  }, [isOpen, vm]);
-
-  useEffect(() => {
-    // Update form data when VM changes
-    setFormData((prev) => ({ ...prev, vm_id: vm?.id.toString() || "" }));
-  }, [vm]);
-
-  useEffect(() => {
-    // Clear IP range selection when VM changes (since available ranges change)
-    setFormData((prev) => ({ ...prev, ip_range_id: "" }));
-  }, [formData.vm_id]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      // Reset form when modal closes
-      setFormData({
-        vm_id: vm?.id.toString() || "",
-        ip_range_id: "",
-        ip: "",
-        arp_ref: "",
-        dns_forward: "",
-        dns_reverse: "",
-      });
-      setError(null);
-    }
-  }, [isOpen, vm]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoadingData(true);
     try {
       const [ipRangesResult, vmsResult] = await Promise.all([
@@ -76,7 +45,31 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [adminApi, vm]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchData();
+    }
+  }, [isOpen, fetchData]);
+
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, vm_id: vm?.id.toString() || "", ip_range_id: "" }));
+  }, [vm]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setFormData({
+        vm_id: vm?.id.toString() || "",
+        ip_range_id: "",
+        ip: "",
+        arp_ref: "",
+        dns_forward: "",
+        dns_reverse: "",
+      });
+      setError(null);
+    }
+  }, [isOpen, vm]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

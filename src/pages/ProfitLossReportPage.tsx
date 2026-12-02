@@ -28,6 +28,7 @@ import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedCompanies } from "../hooks/useCachedCompanies";
 import { useCachedRegions } from "../hooks/useCachedRegions";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type { ProfitLossPeriod, ProfitLossReportData } from "../lib/api";
 import { CURRENCIES, formatCurrency, signedAmountClass } from "../utils/currency";
 
@@ -52,7 +53,7 @@ export function ProfitLossReportPage() {
   const [regionId, setRegionId] = useState<number | null>(null);
   const [currency, setCurrency] = useState<string>("");
 
-  const loadReport = async () => {
+  const loadReport = useStableCallback(async () => {
     if (!companyId && !currency) {
       setError("Select a company or a target currency (currency is required when reporting across all companies)");
       return;
@@ -74,22 +75,20 @@ export function ProfitLossReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
   // Default to first company once loaded, then fetch
   useEffect(() => {
     if (companies?.length && companyId === null) {
       setCompanyId(companies[0].id);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companies]);
+  }, [companies, companyId]);
 
   useEffect(() => {
     if (companyId) {
       loadReport();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId]);
+  }, [companyId, loadReport]);
 
   const totals = reportData?.periods.reduce(
     (acc, p) => ({

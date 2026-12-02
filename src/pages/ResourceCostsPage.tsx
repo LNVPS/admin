@@ -282,8 +282,7 @@ function ResourceCostModal({
     if (formData.resource_type === "generic" && regions?.length && !formData.resource_id) {
       setFormData((f) => ({ ...f, resource_id: String(regions[0].id) }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formData.resource_type, hosts, ipRanges, regions]);
+  }, [formData.resource_type, formData.resource_id, hosts, ipRanges, regions, cost]);
 
   const isRecurring = formData.cost_type === "recurring";
   const isGeneric = formData.resource_type === "generic";

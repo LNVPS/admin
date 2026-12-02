@@ -1,5 +1,5 @@
 import { GlobeAltIcon, PencilIcon, ServerIcon, TrashIcon } from "@heroicons/react/24/outline";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
 import { countActiveFilters, FilterBar, FilterButton, type FilterField } from "../components/FilterBar";
@@ -31,7 +31,7 @@ export function VmIpAssignmentsPage() {
     setRefreshTrigger((prev) => prev + 1);
   };
 
-  const loadIpRanges = async () => {
+  const loadIpRanges = useCallback(async () => {
     try {
       const [ipRangesResult, regionsResult] = await Promise.all([
         adminApi.getIpRanges({ limit: 1000 }),
@@ -42,11 +42,11 @@ export function VmIpAssignmentsPage() {
     } catch (error) {
       console.error("Failed to load data:", error);
     }
-  };
+  }, [adminApi]);
 
   React.useEffect(() => {
     loadIpRanges();
-  }, []);
+  }, [loadIpRanges]);
 
   const getApiFilters = () => {
     const apiFilters: NonNullable<Parameters<AdminApi["getVmIpAssignments"]>[0]> & { region_id?: number } = {};

@@ -14,6 +14,7 @@ import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { useStableCallback } from "../hooks/useStableCallback";
 import type { AdminCompanyInfo, TimeSeriesPayment, TimeSeriesReportData } from "../lib/api";
 import { isRefundPayment, paymentSign } from "../lib/api";
 import { formatCurrency, signedAmountClass } from "../utils/currency";
@@ -69,7 +70,7 @@ export function SalesReportPage() {
 
   const api = useAdminApi();
 
-  const loadCompanies = async () => {
+  const loadCompanies = useStableCallback(async () => {
     try {
       setCompaniesLoading(true);
       const result = await api.getCompanies({ limit: 100 });
@@ -84,9 +85,9 @@ export function SalesReportPage() {
     } finally {
       setCompaniesLoading(false);
     }
-  };
+  });
 
-  const loadTimeSeriesData = async () => {
+  const loadTimeSeriesData = useStableCallback(async () => {
     if (!companyId) {
       setError("Please select a company");
       return;
@@ -110,7 +111,7 @@ export function SalesReportPage() {
     } finally {
       setLoading(false);
     }
-  };
+  });
 
   // Extract unique regions from payment data
   const availableRegions = reportData
@@ -149,17 +150,16 @@ export function SalesReportPage() {
     }
   }, [regionId, availableHosts, hostId]);
 
-  // Load companies on component mount
   useEffect(() => {
     loadCompanies();
-  }, []);
+  }, [loadCompanies]);
 
   // Load data when company changes
   useEffect(() => {
     if (companyId && !companiesLoading) {
       loadTimeSeriesData();
     }
-  }, [companyId]);
+  }, [companyId, companiesLoading, loadTimeSeriesData]);
 
   const baseCurrency = reportData?.payments[0]?.company_base_currency || "USD";
 

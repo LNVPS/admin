@@ -36,15 +36,12 @@ export function SimpleModal({ isOpen, onClose, title, children, footer }: Simple
     <div className="fixed inset-0 z-[9999] overflow-y-auto">
       <div className="flex min-h-full items-center justify-center p-4">
         {/* Backdrop */}
-        <div
-          role="presentation"
-          className="fixed inset-0 bg-black bg-opacity-50 transition-opacity"
+        <button
+          type="button"
+          aria-label="Close"
+          tabIndex={-1}
+          className="fixed inset-0 cursor-default bg-black bg-opacity-50 transition-opacity"
           onClick={onClose}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              onClose();
-            }
-          }}
         />
 
         {/* Modal */}

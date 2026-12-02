@@ -18,6 +18,7 @@ import { useUserRoles } from "../hooks/useUserRoles";
 import type { AdminReferralListItem, AdminVmInfo, ReferralMode } from "../lib/api";
 import { formatCurrency } from "../utils/currency";
 import { formatBytes } from "../utils/formatBytes";
+import { rowClickHandler } from "../utils/rowClick";
 
 const MODE_LABELS: Record<ReferralMode, string> = {
   lightning_address: "Lightning Address",
@@ -152,7 +153,7 @@ function ReferrersTab() {
   const renderRow = (referral: AdminReferralListItem) => (
     <tr
       key={referral.id}
-      onClick={() => navigate(`/referral-program/${referral.id}`)}
+      onClick={rowClickHandler(() => navigate(`/referral-program/${referral.id}`))}
       className="cursor-pointer hover:bg-slate-800/50"
     >
       <td className="align-top">
@@ -165,7 +166,7 @@ function ReferrersTab() {
         </Link>
       </td>
       <td className="align-top">
-        <div onClick={(e) => e.stopPropagation()} role="presentation" className="max-w-[16rem]">
+        <div className="max-w-[16rem]">
           <Profile pubkey={referral.user_pubkey} avatarSize="sm" />
           <Link to={`/users/${referral.user_id}`} className="text-xs text-blue-400 hover:text-blue-300">
             User #{referral.user_id}

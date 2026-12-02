@@ -1,5 +1,5 @@
 import { PencilIcon, PlusIcon, ServerIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { IntervalInput } from "../components/IntervalInput";
 import { Modal } from "../components/Modal";
@@ -362,6 +362,7 @@ const emptyForm = {
 };
 
 function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPlans }: VmTemplateModalProps) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const isEdit = template !== null;
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -542,8 +543,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
           {/* Left column — main config */}
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Template Name *</label>
+              <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-2">
+                Template Name *
+              </label>
               <input
+                id={`${uid}-1`}
                 type="text"
                 required
                 value={formData.name}
@@ -555,8 +559,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">CPU Cores *</label>
+                <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-2">
+                  CPU Cores *
+                </label>
                 <input
+                  id={`${uid}-2`}
                   type="number"
                   required
                   value={formData.cpu}
@@ -565,8 +572,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Memory (GB) *</label>
+                <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Memory (GB) *
+                </label>
                 <input
+                  id={`${uid}-3`}
                   type="number"
                   required
                   value={formData.memory}
@@ -578,8 +588,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">CPU Mfg</label>
+                <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-2">
+                  CPU Mfg
+                </label>
                 <select
+                  id={`${uid}-4`}
                   value={formData.cpu_mfg}
                   onChange={(e) => setFormData({ ...formData, cpu_mfg: e.target.value })}
                   className={inputCls}
@@ -593,8 +606,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">CPU Arch</label>
+                <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-2">
+                  CPU Arch
+                </label>
                 <select
+                  id={`${uid}-5`}
                   value={formData.cpu_arch}
                   onChange={(e) => setFormData({ ...formData, cpu_arch: e.target.value })}
                   className={inputCls}
@@ -608,8 +624,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">CPU Features</label>
+                <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-2">
+                  CPU Features
+                </label>
                 <MultiSelect
+                  id={`${uid}-6`}
                   options={Object.values(CpuFeature)}
                   selected={formData.cpu_features}
                   onChange={(features) => setFormData({ ...formData, cpu_features: features })}
@@ -620,8 +639,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Size (GB) *</label>
+                <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Size (GB) *
+                </label>
                 <input
+                  id={`${uid}-7`}
                   type="number"
                   required
                   value={formData.disk_size}
@@ -630,8 +652,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Type *</label>
+                <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Type *
+                </label>
                 <select
+                  id={`${uid}-8`}
                   required
                   value={formData.disk_type}
                   onChange={(e) => setFormData({ ...formData, disk_type: e.target.value as DiskType })}
@@ -642,8 +667,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Interface *</label>
+                <label htmlFor={`${uid}-9`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Interface *
+                </label>
                 <select
+                  id={`${uid}-9`}
                   required
                   value={formData.disk_interface}
                   onChange={(e) => setFormData({ ...formData, disk_interface: e.target.value as DiskInterface })}
@@ -658,8 +686,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">IPv4 Addresses</label>
+                <label htmlFor={`${uid}-10`} className="block text-sm font-medium text-gray-300 mb-2">
+                  IPv4 Addresses
+                </label>
                 <input
+                  id={`${uid}-10`}
                   type="number"
                   min="0"
                   value={formData.ip4_count}
@@ -669,8 +700,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 <p className="mt-1 text-xs text-gray-500">Included in the offer; allocation is all-or-nothing.</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">IPv6 Addresses</label>
+                <label htmlFor={`${uid}-11`} className="block text-sm font-medium text-gray-300 mb-2">
+                  IPv6 Addresses
+                </label>
                 <input
+                  id={`${uid}-11`}
                   type="number"
                   min="0"
                   value={formData.ip6_count}
@@ -682,8 +716,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Region *</label>
+              <label htmlFor={`${uid}-12`} className="block text-sm font-medium text-gray-300 mb-2">
+                Region *
+              </label>
               <select
+                id={`${uid}-12`}
                 required
                 value={formData.region_id}
                 onChange={(e) => setFormData({ ...formData, region_id: parseInt(e.target.value, 10) })}
@@ -703,8 +740,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 <h3 className="text-sm font-semibold text-white uppercase tracking-wide">Cost Plan</h3>
                 {!isEdit && (
                   <div className="flex items-center space-x-2">
-                    <label className="text-sm text-gray-300">Create new:</label>
+                    <label htmlFor={`${uid}-13`} className="text-sm text-gray-300">
+                      Create new:
+                    </label>
                     <input
+                      id={`${uid}-13`}
                       type="checkbox"
                       checked={formData.create_new_cost_plan}
                       onChange={(e) => setFormData({ ...formData, create_new_cost_plan: e.target.checked })}
@@ -716,8 +756,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
 
               {!isEdit && !formData.create_new_cost_plan ? (
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Existing Cost Plan *</label>
+                  <label htmlFor={`${uid}-14`} className="block text-sm font-medium text-gray-300 mb-2">
+                    Existing Cost Plan *
+                  </label>
                   <select
+                    id={`${uid}-14`}
                     required
                     value={formData.cost_plan_id}
                     onChange={(e) => setFormData({ ...formData, cost_plan_id: parseInt(e.target.value, 10) })}
@@ -738,10 +781,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
               ) : (
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label htmlFor={`${uid}-15`} className="block text-sm font-medium text-gray-300 mb-2">
                       {isEdit ? "Cost Plan Name *" : "Cost Plan Name"}
                     </label>
                     <input
+                      id={`${uid}-15`}
                       type="text"
                       required={isEdit}
                       value={formData.cost_plan_name}
@@ -779,8 +823,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Expires (optional)</label>
+              <label htmlFor={`${uid}-16`} className="block text-sm font-medium text-gray-300 mb-2">
+                Expires (optional)
+              </label>
               <input
+                id={`${uid}-16`}
                 type="datetime-local"
                 value={formData.expires}
                 onChange={(e) => setFormData({ ...formData, expires: e.target.value })}
@@ -809,8 +856,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
               <span className="ml-2 text-xs font-normal normal-case text-gray-400">leave blank for uncapped</span>
             </h3>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">CPU Limit (e.g. 0.5 = 50%)</label>
+              <label htmlFor={`${uid}-17`} className="block text-sm font-medium text-gray-300 mb-2">
+                CPU Limit (e.g. 0.5 = 50%)
+              </label>
               <input
+                id={`${uid}-17`}
                 type="number"
                 min="0"
                 max="1"
@@ -822,8 +872,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Network Bandwidth (Mbit/s)</label>
+              <label htmlFor={`${uid}-18`} className="block text-sm font-medium text-gray-300 mb-2">
+                Network Bandwidth (Mbit/s)
+              </label>
               <input
+                id={`${uid}-18`}
                 type="number"
                 min="0"
                 value={formData.network_mbps}
@@ -833,8 +886,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Monthly Transfer (GB out)</label>
+              <label htmlFor={`${uid}-19`} className="block text-sm font-medium text-gray-300 mb-2">
+                Monthly Transfer (GB out)
+              </label>
               <input
+                id={`${uid}-19`}
                 type="number"
                 min="0"
                 step="1"
@@ -846,8 +902,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Read IOPS</label>
+                <label htmlFor={`${uid}-20`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Read IOPS
+                </label>
                 <input
+                  id={`${uid}-20`}
                   type="number"
                   min="0"
                   value={formData.disk_iops_read}
@@ -857,8 +916,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Write IOPS</label>
+                <label htmlFor={`${uid}-21`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Write IOPS
+                </label>
                 <input
+                  id={`${uid}-21`}
                   type="number"
                   min="0"
                   value={formData.disk_iops_write}
@@ -870,8 +932,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Read MB/s</label>
+                <label htmlFor={`${uid}-22`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Read MB/s
+                </label>
                 <input
+                  id={`${uid}-22`}
                   type="number"
                   min="0"
                   value={formData.disk_mbps_read}
@@ -881,8 +946,11 @@ function VmTemplateModal({ isOpen, onClose, onSuccess, template, regions, costPl
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Disk Write MB/s</label>
+                <label htmlFor={`${uid}-23`} className="block text-sm font-medium text-gray-300 mb-2">
+                  Disk Write MB/s
+                </label>
                 <input
+                  id={`${uid}-23`}
                   type="number"
                   min="0"
                   value={formData.disk_mbps_write}

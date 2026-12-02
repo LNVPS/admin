@@ -6,7 +6,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { CurrencySelect, MoneyAmountInput } from "../components/MoneyInput";
@@ -246,6 +246,7 @@ export function IpSpacesPage() {
 }
 
 function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { data: companies } = useCachedCompanies();
   const [submitting, setSubmitting] = useState(false);
@@ -325,8 +326,11 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">CIDR</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            CIDR
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.cidr}
             onChange={(e) => setFormData({ ...formData, cidr: e.target.value })}
@@ -339,8 +343,11 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Min Prefix Size</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Min Prefix Size
+            </label>
             <input
+              id={`${uid}-2`}
               type="number"
               value={formData.min_prefix_size}
               onChange={(e) =>
@@ -358,8 +365,11 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Max Prefix Size</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Max Prefix Size
+            </label>
             <input
+              id={`${uid}-3`}
               type="number"
               value={formData.max_prefix_size}
               onChange={(e) =>
@@ -378,8 +388,11 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Registry</label>
+          <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+            Registry
+          </label>
           <select
+            id={`${uid}-4`}
             value={formData.registry}
             onChange={(e) => setFormData({ ...formData, registry: parseInt(e.target.value, 10) })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -394,8 +407,11 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">External ID (Optional)</label>
+          <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+            External ID (Optional)
+          </label>
           <input
+            id={`${uid}-5`}
             type="text"
             value={formData.external_id}
             onChange={(e) => setFormData({ ...formData, external_id: e.target.value })}
@@ -406,8 +422,11 @@ function CreateIpSpaceModal({ onClose, onSuccess }: { onClose: () => void; onSuc
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Metadata (Optional JSON)</label>
+          <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+            Metadata (Optional JSON)
+          </label>
           <textarea
+            id={`${uid}-6`}
             value={formData.metadata}
             onChange={(e) => setFormData({ ...formData, metadata: e.target.value })}
             placeholder='{"routing_requirements": "BGP", "upstream_provider": "Cogent"}'
@@ -464,6 +483,7 @@ function EditIpSpaceModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -518,8 +538,11 @@ function EditIpSpaceModal({
     <Modal isOpen={true} onClose={onClose} title="Edit IP Space" icon={PencilIcon}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">CIDR</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            CIDR
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.cidr}
             onChange={(e) => setFormData({ ...formData, cidr: e.target.value })}
@@ -530,8 +553,11 @@ function EditIpSpaceModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Min Prefix Size</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Min Prefix Size
+            </label>
             <input
+              id={`${uid}-2`}
               type="number"
               value={formData.min_prefix_size}
               onChange={(e) =>
@@ -548,8 +574,11 @@ function EditIpSpaceModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Max Prefix Size</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Max Prefix Size
+            </label>
             <input
+              id={`${uid}-3`}
               type="number"
               value={formData.max_prefix_size}
               onChange={(e) =>
@@ -567,8 +596,11 @@ function EditIpSpaceModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Registry</label>
+          <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+            Registry
+          </label>
           <select
+            id={`${uid}-4`}
             value={formData.registry}
             onChange={(e) => setFormData({ ...formData, registry: parseInt(e.target.value, 10) })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -583,8 +615,11 @@ function EditIpSpaceModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">External ID</label>
+          <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+            External ID
+          </label>
           <input
+            id={`${uid}-5`}
             type="text"
             value={formData.external_id}
             onChange={(e) => setFormData({ ...formData, external_id: e.target.value })}
@@ -593,8 +628,11 @@ function EditIpSpaceModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Metadata (JSON)</label>
+          <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+            Metadata (JSON)
+          </label>
           <textarea
+            id={`${uid}-6`}
             value={formData.metadata}
             onChange={(e) => setFormData({ ...formData, metadata: e.target.value })}
             className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white font-mono text-sm"
@@ -745,6 +783,7 @@ function AddPricingForm({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -782,8 +821,11 @@ function AddPricingForm({
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Prefix Size</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Prefix Size
+            </label>
             <input
+              id={`${uid}-1`}
               type="number"
               value={formData.prefix_size}
               onChange={(e) =>
@@ -800,8 +842,11 @@ function AddPricingForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Currency
+            </label>
             <CurrencySelect
+              id={`${uid}-2`}
               value={formData.currency}
               onChange={(currency) => setFormData({ ...formData, currency })}
               currencies={["USD", "EUR", "GBP", "BTC"]}
@@ -812,10 +857,11 @@ function AddPricingForm({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
               Price/Month ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-3`}
               value={formData.price_per_month}
               currency={formData.currency}
               onChange={(price_per_month) => setFormData({ ...formData, price_per_month })}
@@ -825,10 +871,11 @@ function AddPricingForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
               Setup Fee ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-4`}
               value={formData.setup_fee}
               currency={formData.currency}
               onChange={(setup_fee) => setFormData({ ...formData, setup_fee })}
@@ -865,6 +912,7 @@ function EditPricingForm({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -902,8 +950,11 @@ function EditPricingForm({
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Prefix Size</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Prefix Size
+            </label>
             <input
+              id={`${uid}-1`}
               type="number"
               value={formData.prefix_size}
               onChange={(e) =>
@@ -920,8 +971,11 @@ function EditPricingForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Currency</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Currency
+            </label>
             <CurrencySelect
+              id={`${uid}-2`}
               value={formData.currency}
               onChange={(currency) => setFormData({ ...formData, currency })}
               currencies={["USD", "EUR", "GBP", "BTC"]}
@@ -932,10 +986,11 @@ function EditPricingForm({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
               Price/Month ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-3`}
               value={formData.price_per_month}
               currency={formData.currency}
               onChange={(price_per_month) => setFormData({ ...formData, price_per_month })}
@@ -945,10 +1000,11 @@ function EditPricingForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
               Setup Fee ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-4`}
               value={formData.setup_fee}
               currency={formData.currency}
               onChange={(setup_fee) => setFormData({ ...formData, setup_fee })}

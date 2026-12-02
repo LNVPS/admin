@@ -731,7 +731,6 @@ function CreateLineItemModal({
     setError(null);
 
     try {
-      // biome-ignore lint/suspicious/noExplicitAny: JSON configuration is dynamic
       let configuration: Record<string, any> | undefined;
       if (formData.configuration.trim()) {
         try {

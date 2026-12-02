@@ -8,7 +8,7 @@ import {
   ServerIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
@@ -264,6 +264,7 @@ function CreateRouterModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [showToken, setShowToken] = useState(false);
@@ -310,8 +311,11 @@ function CreateRouterModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Router">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Router Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Router Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -321,8 +325,11 @@ function CreateRouterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Router Type *</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Router Type *
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.kind}
             onChange={(e) => setFormData({ ...formData, kind: e.target.value as RouterKind })}
             className=""
@@ -342,8 +349,11 @@ function CreateRouterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">{urlLabel(formData.kind)}</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            {urlLabel(formData.kind)}
+          </label>
           <input
+            id={`${uid}-3`}
             type={
               formData.kind === RouterKind.MIKROTIK || formData.kind === RouterKind.OVH_ADDITIONAL_IP ? "url" : "text"
             }
@@ -367,7 +377,9 @@ function CreateRouterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">{tokenLabel(formData.kind)} *</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            {tokenLabel(formData.kind)} *
+          </label>
           {formData.kind === RouterKind.LVD && (
             <p className="mb-2 text-xs text-gray-400">
               The secret the route server presents back, as{" "}
@@ -383,6 +395,7 @@ function CreateRouterModal({
             />
           ) : formData.kind === RouterKind.LINUX_SSH ? (
             <textarea
+              id={`${uid}-4`}
               value={formData.token}
               onChange={(e) => setFormData({ ...formData, token: e.target.value })}
               className="font-mono text-xs"
@@ -448,6 +461,7 @@ function EditRouterModal({
   router: AdminRouterDetail;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [showToken, setShowToken] = useState(false);
@@ -490,8 +504,11 @@ function EditRouterModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Edit Router">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Router Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Router Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -501,8 +518,11 @@ function EditRouterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Router Type *</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Router Type *
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.kind}
             onChange={(e) => setFormData({ ...formData, kind: e.target.value as RouterKind })}
             className=""
@@ -516,8 +536,11 @@ function EditRouterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">{urlLabel(formData.kind)}</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            {urlLabel(formData.kind)}
+          </label>
           <input
+            id={`${uid}-3`}
             type={
               formData.kind === RouterKind.MIKROTIK || formData.kind === RouterKind.OVH_ADDITIONAL_IP ? "url" : "text"
             }
@@ -536,7 +559,9 @@ function EditRouterModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">{tokenLabel(formData.kind)}</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            {tokenLabel(formData.kind)}
+          </label>
           {formData.kind === RouterKind.OVH_ADDITIONAL_IP ? (
             <>
               <OvhCredentialsInput value={formData.token} onChange={(token) => setFormData({ ...formData, token })} />
@@ -545,6 +570,7 @@ function EditRouterModal({
           ) : formData.kind === RouterKind.LINUX_SSH ? (
             <>
               <textarea
+                id={`${uid}-4`}
                 value={formData.token}
                 onChange={(e) => setFormData({ ...formData, token: e.target.value })}
                 className="font-mono text-xs"

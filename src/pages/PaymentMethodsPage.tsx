@@ -7,7 +7,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { GatewayConfigForm } from "../components/GatewayConfigForm";
 import { GatewayPanel } from "../components/GatewayPanel";
@@ -438,6 +438,7 @@ function ProviderConfigForm({
   modifiedFields?: Set<string>;
   onFieldModified?: (field: string) => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const getInitialConfig = (): ProviderConfig => {
     switch (providerType) {
@@ -533,8 +534,11 @@ function ProviderConfigForm({
       return (
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">LND URL *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              LND URL *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={lndConfig.url || ""}
               onChange={(e) => updateField("url", e.target.value)}
@@ -545,8 +549,11 @@ function ProviderConfigForm({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Certificate Path</label>
+              <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+                Certificate Path
+              </label>
               <input
+                id={`${uid}-2`}
                 type="text"
                 value={lndConfig.cert_path || ""}
                 onChange={(e) => updateField("cert_path", e.target.value)}
@@ -555,8 +562,11 @@ function ProviderConfigForm({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Macaroon Path</label>
+              <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+                Macaroon Path
+              </label>
               <input
+                id={`${uid}-3`}
                 type="text"
                 {...getSecretFieldProps("macaroon_path", lndConfig.macaroon_path)}
                 onChange={(e) => updateField("macaroon_path", e.target.value)}
@@ -574,8 +584,11 @@ function ProviderConfigForm({
       return (
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">API Token *</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              API Token *
+            </label>
             <input
+              id={`${uid}-4`}
               type="password"
               {...getSecretFieldProps("token", bitvoraConfig.token)}
               onChange={(e) => updateField("token", e.target.value)}
@@ -585,8 +598,11 @@ function ProviderConfigForm({
             <SecretFieldHint field="token" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Webhook Secret</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              Webhook Secret
+            </label>
             <input
+              id={`${uid}-5`}
               type="password"
               {...getSecretFieldProps("webhook_secret", bitvoraConfig.webhook_secret)}
               onChange={(e) => updateField("webhook_secret", e.target.value)}
@@ -604,8 +620,11 @@ function ProviderConfigForm({
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">API URL *</label>
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+                API URL *
+              </label>
               <input
+                id={`${uid}-6`}
                 type="text"
                 value={revolutConfig.url || ""}
                 onChange={(e) => updateField("url", e.target.value)}
@@ -615,8 +634,11 @@ function ProviderConfigForm({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">API Version</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                API Version
+              </label>
               <input
+                id={`${uid}-7`}
                 type="text"
                 value={revolutConfig.api_version || ""}
                 onChange={(e) => updateField("api_version", e.target.value)}
@@ -626,8 +648,11 @@ function ProviderConfigForm({
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">API Token *</label>
+            <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+              API Token *
+            </label>
             <input
+              id={`${uid}-8`}
               type="password"
               {...getSecretFieldProps("token", revolutConfig.token)}
               onChange={(e) => updateField("token", e.target.value)}
@@ -637,8 +662,11 @@ function ProviderConfigForm({
             <SecretFieldHint field="token" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Public Key</label>
+            <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+              Public Key
+            </label>
             <textarea
+              id={`${uid}-9`}
               value={revolutConfig.public_key || ""}
               onChange={(e) => updateField("public_key", e.target.value)}
               className=""
@@ -647,8 +675,11 @@ function ProviderConfigForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Webhook Secret</label>
+            <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
+              Webhook Secret
+            </label>
             <input
+              id={`${uid}-10`}
               type="password"
               {...getSecretFieldProps("webhook_secret", revolutConfig.webhook_secret)}
               onChange={(e) => updateField("webhook_secret", e.target.value)}
@@ -665,8 +696,11 @@ function ProviderConfigForm({
       return (
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Secret Key *</label>
+            <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+              Secret Key *
+            </label>
             <input
+              id={`${uid}-11`}
               type="password"
               {...getSecretFieldProps("secret_key", stripeConfig.secret_key)}
               onChange={(e) => updateField("secret_key", e.target.value)}
@@ -676,8 +710,11 @@ function ProviderConfigForm({
             <SecretFieldHint field="secret_key" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Publishable Key</label>
+            <label htmlFor={`${uid}-12`} className="block text-xs font-medium text-white mb-2">
+              Publishable Key
+            </label>
             <input
+              id={`${uid}-12`}
               type="text"
               value={stripeConfig.publishable_key || ""}
               onChange={(e) => updateField("publishable_key", e.target.value)}
@@ -686,8 +723,11 @@ function ProviderConfigForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Webhook Secret</label>
+            <label htmlFor={`${uid}-13`} className="block text-xs font-medium text-white mb-2">
+              Webhook Secret
+            </label>
             <input
+              id={`${uid}-13`}
               type="password"
               {...getSecretFieldProps("webhook_secret", stripeConfig.webhook_secret)}
               onChange={(e) => updateField("webhook_secret", e.target.value)}
@@ -704,8 +744,11 @@ function ProviderConfigForm({
       return (
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Client ID *</label>
+            <label htmlFor={`${uid}-14`} className="block text-xs font-medium text-white mb-2">
+              Client ID *
+            </label>
             <input
+              id={`${uid}-14`}
               type="text"
               value={paypalConfig.client_id || ""}
               onChange={(e) => updateField("client_id", e.target.value)}
@@ -714,8 +757,11 @@ function ProviderConfigForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Client Secret *</label>
+            <label htmlFor={`${uid}-15`} className="block text-xs font-medium text-white mb-2">
+              Client Secret *
+            </label>
             <input
+              id={`${uid}-15`}
               type="password"
               {...getSecretFieldProps("client_secret", paypalConfig.client_secret)}
               onChange={(e) => updateField("client_secret", e.target.value)}
@@ -725,8 +771,11 @@ function ProviderConfigForm({
             <SecretFieldHint field="client_secret" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Mode</label>
+            <label htmlFor={`${uid}-16`} className="block text-xs font-medium text-white mb-2">
+              Mode
+            </label>
             <select
+              id={`${uid}-16`}
               value={paypalConfig.mode || "sandbox"}
               onChange={(e) => updateField("mode", e.target.value)}
               className=""
@@ -744,8 +793,11 @@ function ProviderConfigForm({
       return (
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">LND URL *</label>
+            <label htmlFor={`${uid}-17`} className="block text-xs font-medium text-white mb-2">
+              LND URL *
+            </label>
             <input
+              id={`${uid}-17`}
               type="text"
               value={onchainConfig.url || ""}
               onChange={(e) => updateField("url", e.target.value)}
@@ -756,8 +808,11 @@ function ProviderConfigForm({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Certificate Path *</label>
+              <label htmlFor={`${uid}-18`} className="block text-xs font-medium text-white mb-2">
+                Certificate Path *
+              </label>
               <input
+                id={`${uid}-18`}
                 type="text"
                 value={onchainConfig.cert_path || ""}
                 onChange={(e) => updateField("cert_path", e.target.value)}
@@ -767,8 +822,11 @@ function ProviderConfigForm({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Macaroon Path *</label>
+              <label htmlFor={`${uid}-19`} className="block text-xs font-medium text-white mb-2">
+                Macaroon Path *
+              </label>
               <input
+                id={`${uid}-19`}
                 type="text"
                 value={onchainConfig.macaroon_path || ""}
                 onChange={(e) => updateField("macaroon_path", e.target.value)}
@@ -780,8 +838,11 @@ function ProviderConfigForm({
           </div>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Address Type</label>
+              <label htmlFor={`${uid}-20`} className="block text-xs font-medium text-white mb-2">
+                Address Type
+              </label>
               <select
+                id={`${uid}-20`}
                 value={onchainConfig.address_type || "witness_pubkey_hash"}
                 onChange={(e) => onChange({ ...onchainConfig, address_type: e.target.value as OnChainAddressType })}
                 className=""
@@ -792,8 +853,11 @@ function ProviderConfigForm({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Wallet Account</label>
+              <label htmlFor={`${uid}-21`} className="block text-xs font-medium text-white mb-2">
+                Wallet Account
+              </label>
               <input
+                id={`${uid}-21`}
                 type="text"
                 value={onchainConfig.account || ""}
                 onChange={(e) => updateField("account", e.target.value)}
@@ -802,8 +866,11 @@ function ProviderConfigForm({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Min Confirmations</label>
+              <label htmlFor={`${uid}-22`} className="block text-xs font-medium text-white mb-2">
+                Min Confirmations
+              </label>
               <input
+                id={`${uid}-22`}
                 type="number"
                 min="0"
                 step="1"
@@ -838,6 +905,7 @@ function CreatePaymentMethodModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -966,8 +1034,11 @@ function CreatePaymentMethodModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Name *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Name *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -977,8 +1048,11 @@ function CreatePaymentMethodModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Company *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Company *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.company_id}
               onChange={(e) => setFormData({ ...formData, company_id: parseInt(e.target.value, 10) })}
               className=""
@@ -1000,8 +1074,11 @@ function CreatePaymentMethodModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Payment Method *</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Payment Method *
+            </label>
             <select
+              id={`${uid}-3`}
               value={formData.payment_method}
               onChange={(e) => handlePaymentMethodChange(e.target.value as AdminPaymentMethod)}
               className=""
@@ -1017,8 +1094,11 @@ function CreatePaymentMethodModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Provider Type *</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Provider Type *
+            </label>
             <select
+              id={`${uid}-4`}
               value={formData.provider_type}
               onChange={(e) => {
                 setFormData({ ...formData, provider_type: e.target.value as PaymentProviderType });
@@ -1067,8 +1147,11 @@ function CreatePaymentMethodModal({
           <h3 className="text-sm font-medium text-white mb-4">Processing Fee (Optional)</h3>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Rate (%)</label>
+              <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+                Rate (%)
+              </label>
               <input
+                id={`${uid}-5`}
                 type="number"
                 step="0.01"
                 min="0"
@@ -1079,12 +1162,13 @@ function CreatePaymentMethodModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
                 Base Fee
                 {formData.processing_fee_currency &&
                   ` (${formData.processing_fee_currency === "BTC" ? "sats" : formData.processing_fee_currency})`}
               </label>
               <input
+                id={`${uid}-6`}
                 type="number"
                 step={formData.processing_fee_currency === "BTC" ? "1" : "0.01"}
                 min="0"
@@ -1098,8 +1182,11 @@ function CreatePaymentMethodModal({
               </p>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Currency</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                Currency
+              </label>
               <select
+                id={`${uid}-7`}
                 value={formData.processing_fee_currency}
                 onChange={(e) => setFormData({ ...formData, processing_fee_currency: e.target.value })}
                 className=""
@@ -1153,12 +1240,13 @@ function CreatePaymentMethodModal({
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
+              <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
                 Amount
                 {formData.min_amount_currency &&
                   ` (${formData.min_amount_currency === "BTC" ? "sats" : formData.min_amount_currency})`}
               </label>
               <input
+                id={`${uid}-8`}
                 type="number"
                 step={formData.min_amount_currency === "BTC" ? "1" : "0.01"}
                 min="0"
@@ -1169,8 +1257,11 @@ function CreatePaymentMethodModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Currency</label>
+              <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+                Currency
+              </label>
               <select
+                id={`${uid}-9`}
                 value={formData.min_amount_currency}
                 onChange={(e) => setFormData({ ...formData, min_amount_currency: e.target.value })}
                 className=""
@@ -1216,6 +1307,7 @@ function EditPaymentMethodModal({
   config: AdminPaymentMethodConfigInfo;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -1414,8 +1506,11 @@ function EditPaymentMethodModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Name *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Name *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -1424,8 +1519,11 @@ function EditPaymentMethodModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Company *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Company *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.company_id}
               onChange={(e) => setFormData({ ...formData, company_id: parseInt(e.target.value, 10) })}
               className=""
@@ -1447,8 +1545,11 @@ function EditPaymentMethodModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Payment Method *</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Payment Method *
+            </label>
             <select
+              id={`${uid}-3`}
               value={formData.payment_method}
               onChange={(e) => handlePaymentMethodChange(e.target.value as AdminPaymentMethod)}
               className=""
@@ -1464,8 +1565,11 @@ function EditPaymentMethodModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Provider Type *</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Provider Type *
+            </label>
             <select
+              id={`${uid}-4`}
               value={formData.provider_type}
               onChange={(e) => {
                 setFormData({ ...formData, provider_type: e.target.value as PaymentProviderType });
@@ -1525,8 +1629,11 @@ function EditPaymentMethodModal({
           <h3 className="text-sm font-medium text-white mb-4">Processing Fee (Optional)</h3>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Rate (%)</label>
+              <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+                Rate (%)
+              </label>
               <input
+                id={`${uid}-5`}
                 type="number"
                 step="0.01"
                 min="0"
@@ -1537,12 +1644,13 @@ function EditPaymentMethodModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
                 Base Fee
                 {formData.processing_fee_currency &&
                   ` (${formData.processing_fee_currency === "BTC" ? "sats" : formData.processing_fee_currency})`}
               </label>
               <input
+                id={`${uid}-6`}
                 type="number"
                 step={formData.processing_fee_currency === "BTC" ? "1" : "0.01"}
                 min="0"
@@ -1556,8 +1664,11 @@ function EditPaymentMethodModal({
               </p>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Currency</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                Currency
+              </label>
               <select
+                id={`${uid}-7`}
                 value={formData.processing_fee_currency}
                 onChange={(e) => setFormData({ ...formData, processing_fee_currency: e.target.value })}
                 className=""
@@ -1611,12 +1722,13 @@ function EditPaymentMethodModal({
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">
+              <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
                 Amount
                 {formData.min_amount_currency &&
                   ` (${formData.min_amount_currency === "BTC" ? "sats" : formData.min_amount_currency})`}
               </label>
               <input
+                id={`${uid}-8`}
                 type="number"
                 step={formData.min_amount_currency === "BTC" ? "1" : "0.01"}
                 min="0"
@@ -1627,8 +1739,11 @@ function EditPaymentMethodModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Currency</label>
+              <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+                Currency
+              </label>
               <select
+                id={`${uid}-9`}
                 value={formData.min_amount_currency}
                 onChange={(e) => setFormData({ ...formData, min_amount_currency: e.target.value })}
                 className=""

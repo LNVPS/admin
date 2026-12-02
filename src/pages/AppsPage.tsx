@@ -387,6 +387,7 @@ function AppModal({
   /** Categories already in use, offered as suggestions (free text still allowed). */
   categories: string[];
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: toastError } = useToast();
   const isEdit = !!app;
@@ -490,8 +491,11 @@ function AppModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Slug *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Slug *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -504,8 +508,11 @@ function AppModal({
             <p className="text-xs text-gray-500 mt-1">DNS-safe slug, unique.</p>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Display Name *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Display Name *
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={formData.display_name}
               onChange={(e) => setFormData({ ...formData, display_name: e.target.value })}
@@ -517,8 +524,11 @@ function AppModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Description</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            Description
+          </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -528,13 +538,16 @@ function AppModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Category *</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Category *
+          </label>
           {/* Combobox, not a select: the category is deliberately specific free
               text ("Community Nostr relay" ≠ "Nostr relay"), so typing a genuinely
               new class has to stay possible. The existing values are one keystroke
               away, which is what stops "Nostr Relay" being typed next to "Nostr
               relay" and becoming a second category. */}
           <input
+            id={`${uid}-4`}
             type="text"
             list={categoryListId}
             value={formData.category}
@@ -622,8 +635,11 @@ function AppModal({
           </p>
           <div className="mt-3 space-y-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Title override</label>
+              <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+                Title override
+              </label>
               <input
+                id={`${uid}-5`}
                 type="text"
                 value={formData.seo_title}
                 onChange={(e) => setFormData({ ...formData, seo_title: e.target.value })}
@@ -632,8 +648,11 @@ function AppModal({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Description override</label>
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+                Description override
+              </label>
               <input
+                id={`${uid}-6`}
                 type="text"
                 value={formData.seo_description}
                 onChange={(e) => setFormData({ ...formData, seo_description: e.target.value })}
@@ -646,8 +665,11 @@ function AppModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Icon URL</label>
+            <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+              Icon URL
+            </label>
             <input
+              id={`${uid}-7`}
               type="text"
               value={formData.icon}
               onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
@@ -656,8 +678,11 @@ function AppModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Repository URL</label>
+            <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+              Repository URL
+            </label>
             <input
+              id={`${uid}-8`}
               type="text"
               value={formData.repo_url}
               onChange={(e) => setFormData({ ...formData, repo_url: e.target.value })}
@@ -668,8 +693,11 @@ function AppModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Compose *</label>
+          <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+            Compose *
+          </label>
           <textarea
+            id={`${uid}-9`}
             value={formData.compose}
             onChange={(e) => setFormData({ ...formData, compose: e.target.value })}
             className="font-mono text-xs w-full min-h-[10rem]"
@@ -703,10 +731,11 @@ function AppModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
+            <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
               Setup Fee ({formData.currency === "BTC" ? "sats" : formData.currency})
             </label>
             <MoneyAmountInput
+              id={`${uid}-10`}
               value={formData.setup_amount}
               currency={formData.currency}
               onChange={(setup_amount) => setFormData({ ...formData, setup_amount })}

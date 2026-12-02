@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import type { AdminIpRangeInfo, AdminVmInfo, AdminVmInfo as VM } from "../lib/api";
 import { Button } from "./Button";
@@ -12,6 +12,7 @@ interface VmIpAssignmentModalProps {
 }
 
 export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssignmentModalProps) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -145,8 +146,11 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
 
         {!vm && (
           <div>
-            <label className="block text-xs font-medium text-white mb-2">VM *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              VM *
+            </label>
             <select
+              id={`${uid}-1`}
               value={formData.vm_id}
               onChange={(e) => {
                 setFormData({
@@ -171,8 +175,11 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
         )}
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">IP Range *</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            IP Range *
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.ip_range_id}
             onChange={(e) => setFormData({ ...formData, ip_range_id: e.target.value })}
             className=""
@@ -195,8 +202,11 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Specific IP Address (Optional)</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            Specific IP Address (Optional)
+          </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={formData.ip}
             onChange={(e) => setFormData({ ...formData, ip: e.target.value })}
@@ -210,8 +220,11 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Forward DNS (Optional)</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Forward DNS (Optional)
+            </label>
             <input
+              id={`${uid}-4`}
               type="text"
               value={formData.dns_forward}
               onChange={(e) => setFormData({ ...formData, dns_forward: e.target.value })}
@@ -220,8 +233,11 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Reverse DNS (Optional)</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              Reverse DNS (Optional)
+            </label>
             <input
+              id={`${uid}-5`}
               type="text"
               value={formData.dns_reverse}
               onChange={(e) => setFormData({ ...formData, dns_reverse: e.target.value })}
@@ -232,8 +248,11 @@ export function VmIpAssignmentModal({ isOpen, onClose, vm, onSuccess }: VmIpAssi
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">ARP Reference (Optional)</label>
+          <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+            ARP Reference (Optional)
+          </label>
           <input
+            id={`${uid}-6`}
             type="text"
             value={formData.arp_ref}
             onChange={(e) => setFormData({ ...formData, arp_ref: e.target.value })}

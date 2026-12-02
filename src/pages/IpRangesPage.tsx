@@ -7,7 +7,7 @@ import {
   TrashIcon,
   WifiIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
@@ -298,6 +298,7 @@ function ZoneSelect({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [zones, setZones] = useState<AdminDnsZone[]>([]);
   const [loading, setLoading] = useState(false);
@@ -336,8 +337,16 @@ function ZoneSelect({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-white mb-2">{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="" disabled={!dnsServerId || loading}>
+      <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+        {label}
+      </label>
+      <select
+        id={`${uid}-1`}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className=""
+        disabled={!dnsServerId || loading}
+      >
         <option value="">{!dnsServerId ? "Select a DNS server first" : loading ? "Loading zones..." : "None"}</option>
         {hasCurrentValue && <option value={value}>{value}</option>}
         {zones.map((zone) => (
@@ -361,6 +370,7 @@ function CreateIpRangeModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -458,8 +468,11 @@ function CreateIpRangeModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CIDR *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              CIDR *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.cidr}
               onChange={(e) => setFormData({ ...formData, cidr: e.target.value })}
@@ -469,8 +482,11 @@ function CreateIpRangeModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Gateway *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Gateway *
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={formData.gateway}
               onChange={(e) => setFormData({ ...formData, gateway: e.target.value })}
@@ -483,8 +499,11 @@ function CreateIpRangeModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Region *</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Region *
+            </label>
             <select
+              id={`${uid}-3`}
               value={formData.region_id}
               onChange={(e) => setFormData({ ...formData, region_id: e.target.value })}
               className=""
@@ -501,8 +520,11 @@ function CreateIpRangeModal({
             {loadingData && <p className="text-xs text-gray-400 mt-1">Loading regions...</p>}
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Access Policy (Optional)</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Access Policy (Optional)
+            </label>
             <select
+              id={`${uid}-4`}
               value={formData.access_policy_id}
               onChange={(e) => setFormData({ ...formData, access_policy_id: e.target.value })}
               className=""
@@ -520,8 +542,11 @@ function CreateIpRangeModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Allocation Mode</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              Allocation Mode
+            </label>
             <select
+              id={`${uid}-5`}
               value={formData.allocation_mode}
               onChange={(e) =>
                 setFormData({
@@ -545,8 +570,11 @@ function CreateIpRangeModal({
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Forward DNS Server</label>
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+                Forward DNS Server
+              </label>
               <select
+                id={`${uid}-6`}
                 value={formData.forward_dns_server_id}
                 onChange={(e) => setFormData({ ...formData, forward_dns_server_id: e.target.value })}
                 className=""
@@ -561,8 +589,11 @@ function CreateIpRangeModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Reverse DNS Server</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                Reverse DNS Server
+              </label>
               <select
+                id={`${uid}-7`}
                 value={formData.reverse_dns_server_id}
                 onChange={(e) => setFormData({ ...formData, reverse_dns_server_id: e.target.value })}
                 className=""
@@ -645,6 +676,7 @@ function EditIpRangeModal({
   ipRange: AdminIpRangeInfo;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -729,8 +761,11 @@ function EditIpRangeModal({
         )}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">CIDR *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              CIDR *
+            </label>
             <input
+              id={`${uid}-1`}
               type="text"
               value={formData.cidr}
               onChange={(e) => setFormData({ ...formData, cidr: e.target.value })}
@@ -740,8 +775,11 @@ function EditIpRangeModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Gateway *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Gateway *
+            </label>
             <input
+              id={`${uid}-2`}
               type="text"
               value={formData.gateway}
               onChange={(e) => setFormData({ ...formData, gateway: e.target.value })}
@@ -754,8 +792,11 @@ function EditIpRangeModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Region *</label>
+            <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+              Region *
+            </label>
             <select
+              id={`${uid}-3`}
               value={formData.region_id}
               onChange={(e) => setFormData({ ...formData, region_id: e.target.value })}
               className=""
@@ -772,8 +813,11 @@ function EditIpRangeModal({
             {loadingData && <p className="text-xs text-gray-400 mt-1">Loading regions...</p>}
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Access Policy (Optional)</label>
+            <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+              Access Policy (Optional)
+            </label>
             <select
+              id={`${uid}-4`}
               value={formData.access_policy_id}
               onChange={(e) => setFormData({ ...formData, access_policy_id: e.target.value })}
               className=""
@@ -791,8 +835,11 @@ function EditIpRangeModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Allocation Mode</label>
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+              Allocation Mode
+            </label>
             <select
+              id={`${uid}-5`}
               value={formData.allocation_mode}
               onChange={(e) =>
                 setFormData({
@@ -817,8 +864,11 @@ function EditIpRangeModal({
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Forward DNS Server</label>
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+                Forward DNS Server
+              </label>
               <select
+                id={`${uid}-6`}
                 value={formData.forward_dns_server_id}
                 onChange={(e) => setFormData({ ...formData, forward_dns_server_id: e.target.value })}
                 className=""
@@ -833,8 +883,11 @@ function EditIpRangeModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Reverse DNS Server</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                Reverse DNS Server
+              </label>
               <select
+                id={`${uid}-7`}
                 value={formData.reverse_dns_server_id}
                 onChange={(e) => setFormData({ ...formData, reverse_dns_server_id: e.target.value })}
                 className=""

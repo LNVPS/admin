@@ -7,7 +7,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { PaginatedTable } from "../components/PaginatedTable";
@@ -242,6 +242,7 @@ export function TunnelPoolsPage() {
 }
 
 function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { data: regions } = useCachedRegions();
   const [routers, setRouters] = useState<AdminRouterDetail[]>([]);
@@ -307,8 +308,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Route server *</label>
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Route server *
+            </label>
             <select
+              id={`${uid}-1`}
               value={formData.router_id || ""}
               onChange={(e) => setFormData({ ...formData, router_id: Number(e.target.value) })}
               onFocus={() => {
@@ -327,8 +331,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
             <p className="text-xs text-gray-400 mt-1">Terminates peers from this pool.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Region *</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Region *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.region_id || ""}
               onChange={(e) => setFormData({ ...formData, region_id: Number(e.target.value) })}
               className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -345,8 +352,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name *</label>
+          <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name *
+          </label>
           <input
+            id={`${uid}-3`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -358,8 +368,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Listen address *</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Listen address *
+            </label>
             <input
+              id={`${uid}-4`}
               type="text"
               value={formData.listen_addr}
               onChange={(e) => setFormData({ ...formData, listen_addr: e.target.value })}
@@ -372,8 +385,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
             </p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Listen port</label>
+            <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+              Listen port
+            </label>
             <input
+              id={`${uid}-5`}
               type="number"
               value={formData.listen_port}
               onChange={(e) => setFormData({ ...formData, listen_port: e.target.value })}
@@ -385,8 +401,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">IPv4 block</label>
+            <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+              IPv4 block
+            </label>
             <input
+              id={`${uid}-6`}
               type="text"
               value={formData.cidr4}
               onChange={(e) => setFormData({ ...formData, cidr4: e.target.value })}
@@ -395,8 +414,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">IPv6 block</label>
+            <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
+              IPv6 block
+            </label>
             <input
+              id={`${uid}-7`}
               type="text"
               value={formData.cidr6}
               onChange={(e) => setFormData({ ...formData, cidr6: e.target.value })}
@@ -409,8 +431,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Keepalive (s)</label>
+            <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-1">
+              Keepalive (s)
+            </label>
             <input
+              id={`${uid}-8`}
               type="number"
               value={formData.keepalive}
               onChange={(e) => setFormData({ ...formData, keepalive: e.target.value })}
@@ -419,8 +444,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">MTU</label>
+            <label htmlFor={`${uid}-9`} className="block text-sm font-medium text-gray-300 mb-1">
+              MTU
+            </label>
             <input
+              id={`${uid}-9`}
               type="number"
               value={formData.mtu}
               onChange={(e) => setFormData({ ...formData, mtu: e.target.value })}
@@ -431,10 +459,11 @@ function CreateTunnelPoolModal({ onClose, onSuccess }: { onClose: () => void; on
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">
+          <label htmlFor={`${uid}-10`} className="block text-sm font-medium text-gray-300 mb-1">
             Adopt an existing interface (private key)
           </label>
           <input
+            id={`${uid}-10`}
             type="text"
             value={formData.private_key}
             onChange={(e) => setFormData({ ...formData, private_key: e.target.value })}
@@ -482,6 +511,7 @@ function EditTunnelPoolModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { data: regions } = useCachedRegions();
   const [submitting, setSubmitting] = useState(false);
@@ -539,8 +569,11 @@ function EditTunnelPoolModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -551,8 +584,11 @@ function EditTunnelPoolModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Region</label>
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              Region
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.region_id || ""}
               onChange={(e) => setFormData({ ...formData, region_id: Number(e.target.value) })}
               className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white"
@@ -566,8 +602,11 @@ function EditTunnelPoolModal({
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Listen address</label>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Listen address
+            </label>
             <input
+              id={`${uid}-3`}
               type="text"
               value={formData.listen_addr}
               onChange={(e) => setFormData({ ...formData, listen_addr: e.target.value })}
@@ -579,8 +618,11 @@ function EditTunnelPoolModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Listen port</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Listen port
+            </label>
             <input
+              id={`${uid}-4`}
               type="number"
               value={formData.listen_port}
               onChange={(e) => setFormData({ ...formData, listen_port: e.target.value })}
@@ -588,8 +630,11 @@ function EditTunnelPoolModal({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">MTU</label>
+            <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+              MTU
+            </label>
             <input
+              id={`${uid}-5`}
               type="number"
               value={formData.mtu}
               onChange={(e) => setFormData({ ...formData, mtu: e.target.value })}
@@ -600,8 +645,11 @@ function EditTunnelPoolModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">IPv4 block</label>
+            <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+              IPv4 block
+            </label>
             <input
+              id={`${uid}-6`}
               type="text"
               value={formData.cidr4}
               onChange={(e) => setFormData({ ...formData, cidr4: e.target.value })}
@@ -610,8 +658,11 @@ function EditTunnelPoolModal({
             <p className="text-xs text-gray-400 mt-1">Cannot shrink below an allocated tunnel.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">IPv6 block</label>
+            <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
+              IPv6 block
+            </label>
             <input
+              id={`${uid}-7`}
               type="text"
               value={formData.cidr6}
               onChange={(e) => setFormData({ ...formData, cidr6: e.target.value })}
@@ -621,8 +672,11 @@ function EditTunnelPoolModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Keepalive (s)</label>
+          <label htmlFor={`${uid}-8`} className="block text-sm font-medium text-gray-300 mb-1">
+            Keepalive (s)
+          </label>
           <input
+            id={`${uid}-8`}
             type="number"
             value={formData.keepalive}
             onChange={(e) => setFormData({ ...formData, keepalive: e.target.value })}
@@ -632,8 +686,11 @@ function EditTunnelPoolModal({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Re-key interface (private key)</label>
+          <label htmlFor={`${uid}-9`} className="block text-sm font-medium text-gray-300 mb-1">
+            Re-key interface (private key)
+          </label>
           <input
+            id={`${uid}-9`}
             type="text"
             value={formData.private_key}
             onChange={(e) => setFormData({ ...formData, private_key: e.target.value })}

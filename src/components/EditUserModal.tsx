@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { type AdminUserInfo, getAllCountries } from "../lib/api";
 import { Button } from "./Button";
@@ -29,6 +29,7 @@ interface EditUserForm {
 }
 
 export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModalProps) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState<EditUserForm>({
@@ -114,8 +115,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Email</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Email
+            </label>
             <input
+              id={`${uid}-1`}
               type="email"
               name="email"
               value={formData.email}
@@ -125,8 +129,16 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Country</label>
-            <select name="country_code" value={formData.country_code} onChange={handleInputChange} className="">
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Country
+            </label>
+            <select
+              id={`${uid}-2`}
+              name="country_code"
+              value={formData.country_code}
+              onChange={handleInputChange}
+              className=""
+            >
               <option value="">Select a country...</option>
               {getAllCountries().map((country) => (
                 <option key={country.code} value={country.code}>
@@ -170,8 +182,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
           <h4 className="text-sm font-medium text-white mb-2">Billing Information</h4>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Full Name</label>
+              <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+                Full Name
+              </label>
               <input
+                id={`${uid}-3`}
                 type="text"
                 name="billing_name"
                 value={formData.billing_name}
@@ -181,8 +196,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Tax ID</label>
+              <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+                Tax ID
+              </label>
               <input
+                id={`${uid}-4`}
                 type="text"
                 name="billing_tax_id"
                 value={formData.billing_tax_id}
@@ -194,8 +212,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
           </div>
           <div className="grid grid-cols-2 gap-4 mt-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Address Line 1</label>
+              <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
+                Address Line 1
+              </label>
               <input
+                id={`${uid}-5`}
                 type="text"
                 name="billing_address_1"
                 value={formData.billing_address_1}
@@ -205,8 +226,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Address Line 2</label>
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+                Address Line 2
+              </label>
               <input
+                id={`${uid}-6`}
                 type="text"
                 name="billing_address_2"
                 value={formData.billing_address_2}
@@ -218,8 +242,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
           </div>
           <div className="grid grid-cols-3 gap-4 mt-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">City</label>
+              <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+                City
+              </label>
               <input
+                id={`${uid}-7`}
                 type="text"
                 name="billing_city"
                 value={formData.billing_city}
@@ -229,8 +256,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">State</label>
+              <label htmlFor={`${uid}-8`} className="block text-xs font-medium text-white mb-2">
+                State
+              </label>
               <input
+                id={`${uid}-8`}
                 type="text"
                 name="billing_state"
                 value={formData.billing_state}
@@ -240,8 +270,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Postcode</label>
+              <label htmlFor={`${uid}-9`} className="block text-xs font-medium text-white mb-2">
+                Postcode
+              </label>
               <input
+                id={`${uid}-9`}
                 type="text"
                 name="billing_postcode"
                 value={formData.billing_postcode}
@@ -260,8 +293,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Geo Country</label>
+              <label htmlFor={`${uid}-10`} className="block text-xs font-medium text-white mb-2">
+                Geo Country
+              </label>
               <select
+                id={`${uid}-10`}
                 name="geo_country_code"
                 value={formData.geo_country_code}
                 onChange={handleInputChange}
@@ -276,8 +312,11 @@ export function EditUserModal({ isOpen, onClose, user, onSuccess }: EditUserModa
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Geo IP</label>
+              <label htmlFor={`${uid}-11`} className="block text-xs font-medium text-white mb-2">
+                Geo IP
+              </label>
               <input
+                id={`${uid}-11`}
                 type="text"
                 name="geo_ip"
                 value={formData.geo_ip}

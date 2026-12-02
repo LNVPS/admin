@@ -8,7 +8,7 @@ import {
   ExclamationTriangleIcon,
   ScaleIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Bar,
@@ -32,6 +32,7 @@ import type { ProfitLossPeriod, ProfitLossReportData } from "../lib/api";
 import { CURRENCIES, formatCurrency, signedAmountClass } from "../utils/currency";
 
 export function ProfitLossReportPage() {
+  const uid = useId();
   const api = useAdminApi();
   const { data: companies } = useCachedCompanies();
   const { data: regions } = useCachedRegions();
@@ -260,23 +261,32 @@ export function ProfitLossReportPage() {
       <Card>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Start Date</label>
-            <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+            <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+              Start Date
+            </label>
+            <input id={`${uid}-1`} type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">End Date</label>
-            <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+            <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+              End Date
+            </label>
+            <input id={`${uid}-2`} type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Group By</label>
-            <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as "month" | "year")}>
+            <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+              Group By
+            </label>
+            <select id={`${uid}-3`} value={groupBy} onChange={(e) => setGroupBy(e.target.value as "month" | "year")}>
               <option value="month">Month</option>
               <option value="year">Year</option>
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Company</label>
+            <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+              Company
+            </label>
             <select
+              id={`${uid}-4`}
               value={companyId ?? ""}
               onChange={(e) => setCompanyId(e.target.value ? Number.parseInt(e.target.value, 10) : null)}
             >
@@ -289,8 +299,11 @@ export function ProfitLossReportPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Region</label>
+            <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+              Region
+            </label>
             <select
+              id={`${uid}-5`}
               value={regionId ?? ""}
               onChange={(e) => setRegionId(e.target.value ? Number.parseInt(e.target.value, 10) : null)}
             >
@@ -303,10 +316,10 @@ export function ProfitLossReportPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
               Currency {companyId ? "(optional)" : "(required)"}
             </label>
-            <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+            <select id={`${uid}-6`} value={currency} onChange={(e) => setCurrency(e.target.value)}>
               <option value="">{companyId ? "Company base currency" : "Select currency"}</option>
               {CURRENCIES.map((curr) => (
                 <option key={curr} value={curr}>

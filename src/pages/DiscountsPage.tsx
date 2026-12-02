@@ -1,5 +1,5 @@
 import { BanknotesIcon, PencilIcon, PlusIcon, TicketIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../components/Button";
 import { minorUnitsHuman, RulePreviewPanel } from "../components/DiscountRulePreview";
@@ -338,12 +338,16 @@ function DiscountFormFields({
   setForm: (form: DiscountForm) => void;
   isEdit: boolean;
 }) {
+  const uid = useId();
   return (
     <>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Code *</label>
+          <label htmlFor={`${uid}-1`} className="block text-sm font-medium text-gray-300 mb-1">
+            Code *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={form.code}
             onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
@@ -356,8 +360,11 @@ function DiscountFormFields({
           </p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Campaign Name</label>
+          <label htmlFor={`${uid}-2`} className="block text-sm font-medium text-gray-300 mb-1">
+            Campaign Name
+          </label>
           <input
+            id={`${uid}-2`}
             type="text"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -368,8 +375,11 @@ function DiscountFormFields({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1">Rule (CEL) *</label>
+        <label htmlFor={`${uid}-3`} className="block text-sm font-medium text-gray-300 mb-1">
+          Rule (CEL) *
+        </label>
         <textarea
+          id={`${uid}-3`}
           value={form.rule}
           onChange={(e) => setForm({ ...form, rule: e.target.value })}
           rows={3}
@@ -387,8 +397,11 @@ function DiscountFormFields({
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Valid From</label>
+          <label htmlFor={`${uid}-4`} className="block text-sm font-medium text-gray-300 mb-1">
+            Valid From
+          </label>
           <input
+            id={`${uid}-4`}
             type="datetime-local"
             value={form.valid_from}
             onChange={(e) => setForm({ ...form, valid_from: e.target.value })}
@@ -397,8 +410,11 @@ function DiscountFormFields({
           <p className="mt-1 text-xs text-slate-500">Defaults to now at creation.</p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Valid To</label>
+          <label htmlFor={`${uid}-5`} className="block text-sm font-medium text-gray-300 mb-1">
+            Valid To
+          </label>
           <input
+            id={`${uid}-5`}
             type="datetime-local"
             value={form.valid_to}
             onChange={(e) => setForm({ ...form, valid_to: e.target.value })}
@@ -410,8 +426,11 @@ function DiscountFormFields({
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Usage Limit</label>
+          <label htmlFor={`${uid}-6`} className="block text-sm font-medium text-gray-300 mb-1">
+            Usage Limit
+          </label>
           <input
+            id={`${uid}-6`}
             type="number"
             min="0"
             value={form.usage_limit}
@@ -422,8 +441,11 @@ function DiscountFormFields({
           <p className="mt-1 text-xs text-slate-500">Max redemptions. Empty = unlimited.</p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Per-User Limit</label>
+          <label htmlFor={`${uid}-7`} className="block text-sm font-medium text-gray-300 mb-1">
+            Per-User Limit
+          </label>
           <input
+            id={`${uid}-7`}
             type="number"
             min="0"
             value={form.per_user_limit}

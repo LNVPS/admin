@@ -1,5 +1,5 @@
 import { KeyIcon, PencilIcon, PlusIcon, ServerIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
 import { PaginatedTable } from "../components/PaginatedTable";
@@ -197,6 +197,7 @@ function CreateAccessPolicyModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [routers, setRouters] = useState<AdminRouterDetail[]>([]);
@@ -258,8 +259,11 @@ function CreateAccessPolicyModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Access Policy">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Policy Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Policy Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -269,8 +273,11 @@ function CreateAccessPolicyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Kind</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Kind
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.kind}
             onChange={(e) => setFormData({ ...formData, kind: e.target.value })}
             className=""
@@ -280,8 +287,11 @@ function CreateAccessPolicyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Router (Optional)</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            Router (Optional)
+          </label>
           <select
+            id={`${uid}-3`}
             value={formData.router_id}
             onChange={(e) => setFormData({ ...formData, router_id: e.target.value })}
             className=""
@@ -298,8 +308,11 @@ function CreateAccessPolicyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Interface (Optional)</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Interface (Optional)
+          </label>
           <input
+            id={`${uid}-4`}
             type="text"
             value={formData.interface}
             onChange={(e) => setFormData({ ...formData, interface: e.target.value })}
@@ -333,6 +346,7 @@ function EditAccessPolicyModal({
   policy: AdminAccessPolicyDetail;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const [loading, setLoading] = useState(false);
   const [routers, setRouters] = useState<AdminRouterDetail[]>([]);
@@ -388,8 +402,11 @@ function EditAccessPolicyModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Edit Access Policy">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Policy Name *</label>
+          <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+            Policy Name *
+          </label>
           <input
+            id={`${uid}-1`}
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -399,8 +416,11 @@ function EditAccessPolicyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Kind</label>
+          <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+            Kind
+          </label>
           <select
+            id={`${uid}-2`}
             value={formData.kind}
             onChange={(e) =>
               setFormData({
@@ -415,8 +435,11 @@ function EditAccessPolicyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Router (Optional)</label>
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
+            Router (Optional)
+          </label>
           <select
+            id={`${uid}-3`}
             value={formData.router_id}
             onChange={(e) => setFormData({ ...formData, router_id: e.target.value })}
             className=""
@@ -433,8 +456,11 @@ function EditAccessPolicyModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Interface (Optional)</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Interface (Optional)
+          </label>
           <input
+            id={`${uid}-4`}
             type="text"
             value={formData.interface}
             onChange={(e) => setFormData({ ...formData, interface: e.target.value })}

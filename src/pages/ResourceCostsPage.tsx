@@ -1,5 +1,5 @@
 import { BanknotesIcon, PencilIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { IntervalInput } from "../components/IntervalInput";
 import { Modal } from "../components/Modal";
@@ -249,6 +249,7 @@ function ResourceCostModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const uid = useId();
   const adminApi = useAdminApi();
   const { success, error: showError } = useToast();
   const [loading, setLoading] = useState(false);
@@ -329,8 +330,11 @@ function ResourceCostModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Resource Type *</label>
+            <label htmlFor={`${uid}-1`} className="block text-xs font-medium text-white mb-2">
+              Resource Type *
+            </label>
             <select
+              id={`${uid}-1`}
               value={formData.resource_type}
               onChange={(e) =>
                 setFormData({
@@ -348,8 +352,11 @@ function ResourceCostModal({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Cost Type *</label>
+            <label htmlFor={`${uid}-2`} className="block text-xs font-medium text-white mb-2">
+              Cost Type *
+            </label>
             <select
+              id={`${uid}-2`}
               value={formData.cost_type}
               onChange={(e) => setFormData({ ...formData, cost_type: e.target.value as ResourceCostType })}
               required
@@ -361,7 +368,7 @@ function ResourceCostModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">
+          <label htmlFor={`${uid}-3`} className="block text-xs font-medium text-white mb-2">
             {formData.resource_type === "vm_host"
               ? "Host *"
               : formData.resource_type === "ip_range"
@@ -369,6 +376,7 @@ function ResourceCostModal({
                 : "Region *"}
           </label>
           <select
+            id={`${uid}-3`}
             value={formData.resource_id}
             onChange={(e) => setFormData({ ...formData, resource_id: e.target.value })}
             disabled={!!cost && !isGeneric}
@@ -404,8 +412,11 @@ function ResourceCostModal({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-white mb-2">Label {isGeneric ? "*" : "(optional)"}</label>
+          <label htmlFor={`${uid}-4`} className="block text-xs font-medium text-white mb-2">
+            Label {isGeneric ? "*" : "(optional)"}
+          </label>
           <input
+            id={`${uid}-4`}
             type="text"
             value={formData.label}
             onChange={(e) => setFormData({ ...formData, label: e.target.value })}
@@ -434,10 +445,11 @@ function ResourceCostModal({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-white mb-2">
+            <label htmlFor={`${uid}-5`} className="block text-xs font-medium text-white mb-2">
               {formData.cost_type === "one_time" ? "Purchase Date" : "Billing Start"}
             </label>
             <input
+              id={`${uid}-5`}
               type="date"
               value={formData.billing_start}
               onChange={(e) => setFormData({ ...formData, billing_start: e.target.value })}
@@ -445,8 +457,11 @@ function ResourceCostModal({
           </div>
           {isRecurring && (
             <div>
-              <label className="block text-xs font-medium text-white mb-2">Billing End (optional)</label>
+              <label htmlFor={`${uid}-6`} className="block text-xs font-medium text-white mb-2">
+                Billing End (optional)
+              </label>
               <input
+                id={`${uid}-6`}
                 type="date"
                 value={formData.billing_end}
                 onChange={(e) => setFormData({ ...formData, billing_end: e.target.value })}
@@ -458,8 +473,11 @@ function ResourceCostModal({
         {/* Full width: the hint is too long for a half-width column. */}
         {!isRecurring && (
           <div>
-            <label className="block text-xs font-medium text-white mb-2">Depreciate Over (months)</label>
+            <label htmlFor={`${uid}-7`} className="block text-xs font-medium text-white mb-2">
+              Depreciate Over (months)
+            </label>
             <input
+              id={`${uid}-7`}
               type="number"
               min={1}
               placeholder="Blank = expense the whole amount at purchase"

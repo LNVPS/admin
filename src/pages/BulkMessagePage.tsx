@@ -390,7 +390,7 @@ export function BulkMessagePage() {
             )}
           </div>
 
-          <div className="flex items-center justify-between pt-4 border-t border-slate-700">
+          <div className="flex flex-col-reverse gap-3 pt-4 border-t border-slate-700 sm:flex-row sm:items-center sm:justify-between">
             <Button
               type="button"
               variant="secondary"
@@ -400,7 +400,7 @@ export function BulkMessagePage() {
               Clear
             </Button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 type="button"
                 variant="secondary"

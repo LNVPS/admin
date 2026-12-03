@@ -11,6 +11,7 @@ import { Button } from "../components/Button";
 import { useAdminApi } from "../hooks/useAdminApi";
 import type { AdminBulkMessageResult, AdminBulkMessageTarget, AdminHostInfo, AdminRegionInfo } from "../lib/api";
 import { handleApiError } from "../lib/errorHandler";
+import { confirmDialog } from "../services/confirmService";
 
 type TargetMode = "all" | "targeted";
 
@@ -89,15 +90,28 @@ export function BulkMessagePage() {
   const hasEmptyTarget = targetMode === "targeted" && target !== undefined && Object.keys(target).length === 0;
   const canSubmit =
     subject.trim().length > 0 && message.trim().length > 0 && !hasEmptyTarget && invalidIds.length === 0;
+  const canSend = canSubmit && preview !== null && !preview.job_dispatched;
 
   const inputsKey = JSON.stringify([subject, message, targetMode, userIdsInput, vmIdsInput, hostIds, regionIds]);
   const preview = previewState?.key === inputsKey ? previewState.result : null;
+
+  const handleSend = async () => {
+    if (!canSend || !preview) return;
+    const audience = targetMode === "all" ? "all active customers" : "the selected audience";
+    const confirmed = await confirmDialog({
+      title: "Send bulk message",
+      message: `Send "${subject.trim()}" to ${preview.recipient_count.toLocaleString("en-US")} users (${audience})?\nMessages cannot be recalled once sent.`,
+      confirmText: "Send",
+      variant: "danger",
+    });
+    if (confirmed) await submit(false);
+  };
 
   const submit = async (dryRun: boolean) => {
     if (!canSubmit) {
       setError(
         hasEmptyTarget
-          ? "Select at least one user, VM, host or region — or switch to all active customers"
+          ? "Select at least one user, VM, host or region, or switch to all active customers"
           : invalidIds.length > 0
             ? `Invalid ids: ${invalidIds.join(", ")}`
             : "Both subject and message are required",
@@ -188,7 +202,7 @@ export function BulkMessagePage() {
       <div>
         <h1 className="text-2xl font-bold text-white">Bulk Message</h1>
         <p className="mt-2 text-gray-400">
-          Message customers over their own contact preferences — everyone, or just the owners affected by an event.
+          Message customers over their own contact preferences: everyone, or just the owners affected by an event.
         </p>
       </div>
 
@@ -200,7 +214,7 @@ export function BulkMessagePage() {
             <p className="text-blue-300 font-medium">Targeting</p>
             <ul className="text-gray-300 list-disc list-inside space-y-1 ml-2">
               <li>
-                <strong>All active customers</strong> — users with at least one non-deleted VM
+                <strong>All active customers</strong>: users with at least one non-deleted VM
               </li>
               <li>Users, VMs, hosts and regions are unioned and de-duplicated, so an owner is messaged once</li>
               <li>Users with no usable contact method are reported below, never silently dropped</li>
@@ -239,7 +253,7 @@ export function BulkMessagePage() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            void submit(false);
+            void handleSend();
           }}
           className="space-y-6"
         >
@@ -366,7 +380,7 @@ export function BulkMessagePage() {
                 {invalidIds.length > 0 && <p className="text-xs text-red-400">Invalid ids: {invalidIds.join(", ")}</p>}
                 {hasEmptyTarget && (
                   <p className="text-xs text-yellow-400">
-                    Select at least one user, VM, host or region — an empty target is rejected, not treated as
+                    Select at least one user, VM, host or region. An empty target is rejected, not treated as
                     "everyone".
                   </p>
                 )}
@@ -374,7 +388,7 @@ export function BulkMessagePage() {
             )}
           </div>
 
-          <div className="flex items-center justify-between pt-4 border-t border-slate-700">
+          <div className="flex flex-col-reverse gap-3 pt-4 border-t border-slate-700 sm:flex-row sm:items-center sm:justify-between">
             <Button
               type="button"
               variant="secondary"
@@ -384,7 +398,7 @@ export function BulkMessagePage() {
               Clear
             </Button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 type="button"
                 variant="secondary"
@@ -396,7 +410,7 @@ export function BulkMessagePage() {
                 {isPreviewing ? "Resolving..." : "Preview recipients"}
               </Button>
 
-              <Button type="submit" disabled={isLoading || isPreviewing || !canSubmit} className="flex items-center">
+              <Button type="submit" disabled={isLoading || isPreviewing || !canSend} className="flex items-center">
                 <PaperAirplaneIcon className="h-4 w-4 mr-2" />
                 {isLoading ? "Sending..." : "Send Bulk Message"}
               </Button>
@@ -410,7 +424,7 @@ export function BulkMessagePage() {
         <div className="bg-slate-800 rounded-lg p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-white">
-              {preview.job_dispatched ? "Dispatched" : "Blast radius (dry run — nothing sent)"}
+              {preview.job_dispatched ? "Dispatched" : "Blast radius (dry run, nothing sent)"}
             </h2>
             {preview.job_id && <span className="text-xs text-gray-400 font-mono">{preview.job_id}</span>}
           </div>
@@ -455,13 +469,13 @@ export function BulkMessagePage() {
           {preview.unreachable_users.length > 0 && (
             <div>
               <p className="text-sm font-medium text-yellow-300 mb-2">
-                Matched but not contactable — no contact method on file
+                Matched but not contactable: no contact method on file
               </p>
               <ul className="text-sm text-gray-300 space-y-1 max-h-48 overflow-y-auto">
                 {preview.unreachable_users.map((u) => (
                   <li key={u.user_id}>
                     #{u.user_id}
-                    {u.billing_name ? ` — ${u.billing_name}` : ""}
+                    {u.billing_name ? `: ${u.billing_name}` : ""}
                   </li>
                 ))}
               </ul>
@@ -477,8 +491,8 @@ export function BulkMessagePage() {
           <div className="text-sm">
             <p className="text-yellow-300 font-medium">Important Notes:</p>
             <ul className="text-gray-300 list-disc list-inside space-y-1 ml-2 mt-2">
-              <li>Messages cannot be recalled once the job is dispatched — preview the recipients first</li>
-              <li>The job is processed asynchronously — you'll receive a completion notification</li>
+              <li>Messages cannot be recalled once the job is dispatched, so preview the recipients first</li>
+              <li>The job is processed asynchronously: you'll receive a completion notification</li>
               <li>Please review your message carefully before sending</li>
             </ul>
           </div>

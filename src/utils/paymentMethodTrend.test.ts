@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PaymentMethodTrendPeriod } from "../lib/api";
+import fixture from "../test/fixtures/paymentMethodTrend.json";
 import { formatCurrency } from "./currency";
 import { methodColor, trendCsv, trendMethods, trendRows } from "./paymentMethodTrend";
 
@@ -53,6 +54,12 @@ describe("payment method trend reshaping", () => {
     const lines = trendCsv(periods).split("\n");
     expect(lines[0]).toBe('"Period","lightning","paypal","revolut","Total"');
     expect(lines[2]).toBe('"2025-02-01","0","-250","0","-250"');
+  });
+
+  it("reshapes the shared fixture with a refund-only period going negative", () => {
+    const rows = trendRows(fixture.periods);
+    expect(trendMethods(fixture.periods)).toEqual(["lightning", "paypal", "revolut"]);
+    expect(rows[2]).toMatchObject({ lightning: 0, revolut: 0, paypal: -4500, total: -4500 });
   });
 
   it("formats a negative base currency amount", () => {

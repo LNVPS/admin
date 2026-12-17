@@ -295,18 +295,18 @@ const navigation: NavSection[] = [
     icon: ChartBarIcon,
     items: [
       { name: "Sales", to: "/sales-report", icon: ChartBarIcon, requiredPermissions: ["analytics::view"] },
-      {
-        name: "Payment Methods",
-        to: "/payment-methods-report",
-        icon: ChartBarIcon,
-        requiredPermissions: ["analytics::view"],
-      },
       { name: "Referral Usage", to: "/referrals-report", icon: ChartBarIcon, requiredPermissions: ["analytics::view"] },
       { name: "Profit & Loss", to: "/profit-loss", icon: ScaleIcon, requiredPermissions: ["analytics::view"] },
       {
         name: "Renewals & Churn",
         to: "/renewals-report",
         icon: ArrowPathIcon,
+        requiredPermissions: ["analytics::view"],
+      },
+      {
+        name: "Payment Methods Trend",
+        to: "/payment-methods-report",
+        icon: ChartBarIcon,
         requiredPermissions: ["analytics::view"],
       },
       { name: "OSS VAT", to: "/oss-report", icon: GlobeEuropeAfricaIcon, requiredPermissions: ["analytics::view"] },

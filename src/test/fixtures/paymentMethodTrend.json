@@ -1,0 +1,33 @@
+{
+  "company_id": 7,
+  "base_currency": "USD",
+  "interval": "monthly",
+  "periods": [
+    {
+      "period_start": "2025-01-01T00:00:00Z",
+      "period_end": "2025-02-01T00:00:00Z",
+      "methods": [
+        { "payment_method": "lightning", "payment_count": 12, "net_base": 125000, "tax_base": 0, "gross_base": 125000 },
+        { "payment_method": "revolut", "payment_count": 7, "net_base": 80000, "tax_base": 15200, "gross_base": 95200 }
+      ],
+      "total_net_base": 205000
+    },
+    {
+      "period_start": "2025-02-01T00:00:00Z",
+      "period_end": "2025-03-01T00:00:00Z",
+      "methods": [
+        { "payment_method": "lightning", "payment_count": 15, "net_base": 160000, "tax_base": 0, "gross_base": 160000 },
+        { "payment_method": "revolut", "payment_count": 5, "net_base": 60000, "tax_base": 11400, "gross_base": 71400 }
+      ],
+      "total_net_base": 220000
+    },
+    {
+      "period_start": "2025-03-01T00:00:00Z",
+      "period_end": "2025-04-01T00:00:00Z",
+      "methods": [
+        { "payment_method": "paypal", "payment_count": 1, "net_base": -4500, "tax_base": 0, "gross_base": -4500 }
+      ],
+      "total_net_base": -4500
+    }
+  ]
+}

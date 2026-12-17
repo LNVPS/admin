@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminApi } from "../lib/api";
 import { OssReportPage } from "./OssReportPage";
+import { PaymentMethodsReportPage } from "./PaymentMethodsReportPage";
 import { ProfitLossReportPage } from "./ProfitLossReportPage";
 import { ReferralsReportPage } from "./ReferralsReportPage";
 import { RenewalsReportPage } from "./RenewalsReportPage";
@@ -70,6 +71,22 @@ describe("report page fetch counts", () => {
     await settle();
     expect(spy).toHaveBeenCalledTimes(1);
     expect(AdminApi.prototype.getCompanies).toHaveBeenCalledTimes(1);
+  });
+
+  it("PaymentMethodsReportPage fetches once, then once per filter change", async () => {
+    const spy = vi
+      .spyOn(AdminApi.prototype, "getPaymentMethodTrendReport")
+      .mockResolvedValue({ company_id: 7, base_currency: "USD", interval: "monthly", periods: [] } as never);
+    mount(<PaymentMethodsReportPage />);
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+    await settle();
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(AdminApi.prototype.getCompanies).toHaveBeenCalledTimes(1);
+    fireEvent.change(screen.getByLabelText("Interval"), { target: { value: "weekly" } });
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(2));
+    await settle();
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(spy.mock.calls[1][0]).toMatchObject({ company_id: 7, interval: "weekly" });
   });
 
   it("ReferralsReportPage loads companies once and fetches the report once", async () => {

@@ -1832,6 +1832,28 @@ export interface TimeSeriesPayment {
   region_name: string;
 }
 
+export interface PaymentMethodTrendMethod {
+  payment_method: string;
+  payment_count: number;
+  net_base: number;
+  tax_base: number;
+  gross_base: number;
+}
+
+export interface PaymentMethodTrendPeriod {
+  period_start: string;
+  period_end: string;
+  methods: PaymentMethodTrendMethod[];
+  total_net_base: number;
+}
+
+export interface PaymentMethodTrendReportData {
+  company_id: number;
+  base_currency: string;
+  interval: string;
+  periods: PaymentMethodTrendPeriod[];
+}
+
 export interface TimeSeriesReportData {
   start_date: string;
   end_date: string;
@@ -5178,6 +5200,18 @@ export class AdminApi {
   async getTimeSeriesReport(params: { start_date: string; end_date: string; company_id: number; currency?: string }) {
     const result = await this.handleResponse<ApiResponse<TimeSeriesReportData>>(
       await this.req("/api/admin/v1/reports/time-series", "GET", undefined, params),
+    );
+    return result.data;
+  }
+
+  async getPaymentMethodTrendReport(params: {
+    start_date: string;
+    end_date: string;
+    company_id: number;
+    interval?: string;
+  }) {
+    const result = await this.handleResponse<ApiResponse<PaymentMethodTrendReportData>>(
+      await this.req("/api/admin/v1/reports/payment-methods/time-series", "GET", undefined, params),
     );
     return result.data;
   }

@@ -34,6 +34,7 @@ import { MarketplaceOperatorsPage } from "./pages/MarketplaceOperatorsPage";
 import { OsImagesPage } from "./pages/OsImagesPage";
 import { OssReportPage } from "./pages/OssReportPage";
 import { PaymentMethodsPage } from "./pages/PaymentMethodsPage";
+import { PaymentMethodsReportPage } from "./pages/PaymentMethodsReportPage";
 import { ProfitLossReportPage } from "./pages/ProfitLossReportPage";
 import { ReferralProgramDetailPage } from "./pages/ReferralProgramDetailPage";
 import { ReferralProgramPage } from "./pages/ReferralProgramPage";
@@ -488,6 +489,14 @@ function AppContent() {
             element={
               <PermissionGuard requiredPermissions={["analytics::view"]}>
                 <ProfitLossReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="payment-methods-report"
+            element={
+              <PermissionGuard requiredPermissions={["analytics::view"]}>
+                <PaymentMethodsReportPage />
               </PermissionGuard>
             }
           />

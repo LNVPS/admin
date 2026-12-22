@@ -90,10 +90,9 @@ export function BulkMessagePage() {
   const hasEmptyTarget = targetMode === "targeted" && target !== undefined && Object.keys(target).length === 0;
   const canSubmit =
     subject.trim().length > 0 && message.trim().length > 0 && !hasEmptyTarget && invalidIds.length === 0;
-  const canSend = canSubmit && preview !== null && !preview.job_dispatched;
-
   const inputsKey = JSON.stringify([subject, message, targetMode, userIdsInput, vmIdsInput, hostIds, regionIds]);
   const preview = previewState?.key === inputsKey ? previewState.result : null;
+  const canSend = canSubmit && preview !== null && !preview.job_dispatched;
 
   const handleSend = async () => {
     if (!canSend || !preview) return;

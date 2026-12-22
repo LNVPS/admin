@@ -12,12 +12,15 @@ import { useEffect, useId, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
+import { PaymentMethodFilter } from "../components/PaymentMethodFilter";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
+import { usePaymentMethodOptions } from "../hooks/usePaymentMethodOptions";
 import { useStableCallback } from "../hooks/useStableCallback";
 import type { AdminCompanyInfo, TimeSeriesPayment, TimeSeriesReportData } from "../lib/api";
 import { isRefundPayment, paymentSign } from "../lib/api";
 import { formatCurrency, signedAmountClass } from "../utils/currency";
+import { csvFileSuffix, describePaymentMethodFilter, paymentMethodParam } from "../utils/paymentMethodFilter";
 
 const INTERVALS = [
   { value: "daily", label: "Daily" },
@@ -68,6 +71,9 @@ export function SalesReportPage() {
   const [currency, setCurrency] = useState<string>("");
   const [regionId, setRegionId] = useState<number | null>(null);
   const [hostId, setHostId] = useState<number | null>(null);
+  const [paymentMethods, setPaymentMethods] = useState<string[]>([]);
+  const paymentMethodOptions = usePaymentMethodOptions(companyId, startDate, endDate);
+  const paymentMethodKey = paymentMethodParam(paymentMethods) ?? "";
 
   const api = useAdminApi();
 
@@ -103,6 +109,7 @@ export function SalesReportPage() {
         end_date: endDate,
         company_id: companyId,
         ...(currency && { currency }),
+        ...(paymentMethodKey && { payment_method: paymentMethodKey }),
       };
 
       const data = await api.getTimeSeriesReport(params);
@@ -156,11 +163,13 @@ export function SalesReportPage() {
   }, [loadCompanies]);
 
   // Load data when company changes
+  const filterKey = `payment-methods:${paymentMethodKey}`;
+
   useEffect(() => {
-    if (companyId && !companiesLoading) {
+    if (companyId && !companiesLoading && filterKey) {
       loadTimeSeriesData();
     }
-  }, [companyId, companiesLoading, loadTimeSeriesData]);
+  }, [companyId, companiesLoading, filterKey, loadTimeSeriesData]);
 
   const baseCurrency = reportData?.payments[0]?.company_base_currency || "USD";
 
@@ -382,7 +391,10 @@ export function SalesReportPage() {
     const link = document.createElement("a");
     const url = URL.createObjectURL(blob);
     link.setAttribute("href", url);
-    link.setAttribute("download", `payments-${reportData.start_date}-to-${reportData.end_date}.csv`);
+    link.setAttribute(
+      "download",
+      `payments-${reportData.start_date}-to-${reportData.end_date}${csvFileSuffix(paymentMethods)}.csv`,
+    );
     link.style.visibility = "hidden";
     document.body.appendChild(link);
     link.click();
@@ -436,12 +448,12 @@ export function SalesReportPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <DocumentChartBarIcon className="h-8 w-8 text-blue-500" />
           <h1 className="text-2xl font-bold text-white">Sales Report</h1>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             onClick={loadTimeSeriesData}
             variant="secondary"
@@ -605,6 +617,9 @@ export function SalesReportPage() {
             </Button>
           </div>
         </div>
+        <div className="mt-4">
+          <PaymentMethodFilter options={paymentMethodOptions} selected={paymentMethods} onChange={setPaymentMethods} />
+        </div>
       </Card>
 
       {/* Loading State */}
@@ -636,6 +651,11 @@ export function SalesReportPage() {
       {/* Data Display */}
       {reportData && !loading && !error && (
         <>
+          {describePaymentMethodFilter(paymentMethods) && (
+            <p className="text-sm font-medium text-blue-300" data-testid="payment-method-scope">
+              {describePaymentMethodFilter(paymentMethods)}
+            </p>
+          )}
           {/* Summary Info */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Card>

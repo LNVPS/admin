@@ -7,12 +7,15 @@ import {
 import { useEffect, useId, useState } from "react";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
+import { PaymentMethodFilter } from "../components/PaymentMethodFilter";
 import { Table } from "../components/Table";
 import { useAdminApi } from "../hooks/useAdminApi";
 import { useCachedCompanies } from "../hooks/useCachedCompanies";
+import { usePaymentMethodOptions } from "../hooks/usePaymentMethodOptions";
 import { useStableCallback } from "../hooks/useStableCallback";
 import type { OssReportData, OssReportPeriod, OssReportRow } from "../lib/api";
 import { formatCurrency, signedAmountClass } from "../utils/currency";
+import { csvFileSuffix, describePaymentMethodFilter, paymentMethodParam } from "../utils/paymentMethodFilter";
 
 export function OssReportPage() {
   const uid = useId();
@@ -30,6 +33,8 @@ export function OssReportPage() {
   // Selected bucket: 1-4 for quarters, 1-6 for bimonthly
   const [bucket, setBucket] = useState<number>(() => Math.floor(now.getMonth() / 3) + 1);
   const [companyId, setCompanyId] = useState<number | null>(null);
+  const [paymentMethods, setPaymentMethods] = useState<string[]>([]);
+  const paymentMethodKey = paymentMethodParam(paymentMethods) ?? "";
 
   // Derive the exact calendar date range for the selected filing period
   const getDateRange = (): { startDate: string; endDate: string } => {
@@ -40,6 +45,8 @@ export function OssReportPage() {
     const fmt = (d: Date) => d.toISOString().split("T")[0];
     return { startDate: fmt(start), endDate: fmt(end) };
   };
+  const optionRange = getDateRange();
+  const paymentMethodOptions = usePaymentMethodOptions(companyId, optionRange.startDate, optionRange.endDate);
 
   const loadReport = useStableCallback(async () => {
     try {
@@ -51,6 +58,7 @@ export function OssReportPage() {
         end_date: endDate,
         period,
         ...(companyId ? { company_id: companyId } : {}),
+        ...(paymentMethodKey ? { payment_method: paymentMethodKey } : {}),
       });
       setReportData(data);
     } catch (err) {
@@ -60,9 +68,11 @@ export function OssReportPage() {
     }
   });
 
+  const filterKey = `payment-methods:${paymentMethodKey}`;
+
   useEffect(() => {
-    loadReport();
-  }, [loadReport]);
+    if (filterKey) loadReport();
+  }, [loadReport, filterKey]);
 
   const exportCSV = () => {
     if (!reportData) return;
@@ -94,7 +104,7 @@ export function OssReportPage() {
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `oss-vat-${reportData.start_date}-to-${reportData.end_date}.csv`;
+    link.download = `oss-vat-${reportData.start_date}-to-${reportData.end_date}${csvFileSuffix(paymentMethods)}.csv`;
     link.click();
   };
 
@@ -254,6 +264,9 @@ export function OssReportPage() {
             </Button>
           </div>
         </div>
+        <div className="mt-4">
+          <PaymentMethodFilter options={paymentMethodOptions} selected={paymentMethods} onChange={setPaymentMethods} />
+        </div>
       </Card>
 
       {/* Loading State */}
@@ -282,6 +295,11 @@ export function OssReportPage() {
       {/* Data Display */}
       {reportData && !loading && !error && (
         <>
+          {describePaymentMethodFilter(paymentMethods) && (
+            <p className="text-sm font-medium text-blue-300" data-testid="payment-method-scope">
+              {describePaymentMethodFilter(paymentMethods)}
+            </p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card>
               <p className="text-gray-400 text-sm">Rows</p>

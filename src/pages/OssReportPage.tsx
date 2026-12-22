@@ -68,10 +68,11 @@ export function OssReportPage() {
     }
   });
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: paymentMethodKey refetches on filter change
+  const filterKey = `payment-methods:${paymentMethodKey}`;
+
   useEffect(() => {
-    loadReport();
-  }, [loadReport, paymentMethodKey]);
+    if (filterKey) loadReport();
+  }, [loadReport, filterKey]);
 
   const exportCSV = () => {
     if (!reportData) return;

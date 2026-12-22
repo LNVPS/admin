@@ -2,9 +2,22 @@ export function paymentMethodParam(selected: string[]): string | undefined {
   return selected.length > 0 ? [...selected].sort().join(",") : undefined;
 }
 
+import { AdminPaymentMethod } from "../lib/api";
+
+const PAYMENT_METHOD_LABELS: Record<AdminPaymentMethod, string> = {
+  [AdminPaymentMethod.LIGHTNING]: "Lightning",
+  [AdminPaymentMethod.REVOLUT]: "Revolut",
+  [AdminPaymentMethod.PAYPAL]: "PayPal",
+  [AdminPaymentMethod.STRIPE]: "Stripe",
+  [AdminPaymentMethod.ONCHAIN]: "On-chain (Bitcoin)",
+  [AdminPaymentMethod.CREDIT]: "Account credit",
+  [AdminPaymentMethod.FIXEDFLOAT]: "FixedFloat",
+  [AdminPaymentMethod.GATEWAY]: "Payment gateway",
+};
+
 export function paymentMethodLabel(method: string): string {
-  const names: Record<string, string> = { paypal: "PayPal", onchain: "On-chain", fixedfloat: "FixedFloat" };
-  return names[method] ?? method.charAt(0).toUpperCase() + method.slice(1);
+  const key = method === "on_chain" ? AdminPaymentMethod.ONCHAIN : method;
+  return PAYMENT_METHOD_LABELS[key as AdminPaymentMethod] ?? method;
 }
 
 export function describePaymentMethodFilter(selected: string[]): string | null {

@@ -163,12 +163,13 @@ export function SalesReportPage() {
   }, [loadCompanies]);
 
   // Load data when company changes
-  // biome-ignore lint/correctness/useExhaustiveDependencies: paymentMethodKey refetches on filter change
+  const filterKey = `payment-methods:${paymentMethodKey}`;
+
   useEffect(() => {
-    if (companyId && !companiesLoading) {
+    if (companyId && !companiesLoading && filterKey) {
       loadTimeSeriesData();
     }
-  }, [companyId, companiesLoading, paymentMethodKey, loadTimeSeriesData]);
+  }, [companyId, companiesLoading, filterKey, loadTimeSeriesData]);
 
   const baseCurrency = reportData?.payments[0]?.company_base_currency || "USD";
 
@@ -447,12 +448,12 @@ export function SalesReportPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <DocumentChartBarIcon className="h-8 w-8 text-blue-500" />
           <h1 className="text-2xl font-bold text-white">Sales Report</h1>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             onClick={loadTimeSeriesData}
             variant="secondary"

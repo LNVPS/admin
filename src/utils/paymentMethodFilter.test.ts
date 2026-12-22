@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { csvFileSuffix, describePaymentMethodFilter, paymentMethodParam } from "./paymentMethodFilter";
+import { AdminPaymentMethod } from "../lib/api";
+import {
+  csvFileSuffix,
+  describePaymentMethodFilter,
+  paymentMethodLabel,
+  paymentMethodParam,
+} from "./paymentMethodFilter";
+
+describe("payment method labels", () => {
+  it.each(Object.values(AdminPaymentMethod))("labels %s", (method) => {
+    expect(paymentMethodLabel(method)).not.toBe(method);
+  });
+
+  it("labels the on_chain payment record spelling like onchain", () => {
+    expect(paymentMethodLabel("on_chain")).toBe(paymentMethodLabel("onchain"));
+  });
+});
 
 describe("payment method filter helpers", () => {
   it("sends nothing for an empty selection", () => {

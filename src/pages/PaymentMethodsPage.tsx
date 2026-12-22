@@ -42,21 +42,7 @@ import {
   gatewayConfigFromSanitized,
   gatewayHandleLabel,
 } from "../utils/gateway";
-
-// Helper to get display name for payment method
-function getPaymentMethodName(method: AdminPaymentMethod): string {
-  const names: Record<AdminPaymentMethod, string> = {
-    [AdminPaymentMethod.LIGHTNING]: "Lightning",
-    [AdminPaymentMethod.REVOLUT]: "Revolut",
-    [AdminPaymentMethod.PAYPAL]: "PayPal",
-    [AdminPaymentMethod.STRIPE]: "Stripe",
-    [AdminPaymentMethod.ONCHAIN]: "On-chain (Bitcoin)",
-    [AdminPaymentMethod.CREDIT]: "Account credit",
-    [AdminPaymentMethod.FIXEDFLOAT]: "FixedFloat",
-    [AdminPaymentMethod.GATEWAY]: "Payment gateway",
-  };
-  return names[method] || method;
-}
+import { paymentMethodLabel as getPaymentMethodName } from "../utils/paymentMethodFilter";
 
 // Helper to get display name for provider type
 function getProviderTypeName(type: PaymentProviderType): string {

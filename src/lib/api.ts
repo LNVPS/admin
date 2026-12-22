@@ -1858,6 +1858,7 @@ export interface TimeSeriesReportData {
   start_date: string;
   end_date: string;
   payments: TimeSeriesPayment[];
+  payment_methods?: string[];
 }
 
 export interface ReferralPeriodSummary {
@@ -2308,6 +2309,7 @@ export interface OssReportData {
   end_date: string;
   period: OssReportPeriod;
   rows: OssReportRow[];
+  payment_methods?: string[];
 }
 
 // Payment Method Config Provider Types for CREATE/UPDATE requests (with actual secrets)
@@ -5197,7 +5199,13 @@ export class AdminApi {
   // list instead: `getVmIpAssignments({ vm_id })` / `({ ip_range_id })`.
 
   // Reports Management
-  async getTimeSeriesReport(params: { start_date: string; end_date: string; company_id: number; currency?: string }) {
+  async getTimeSeriesReport(params: {
+    start_date: string;
+    end_date: string;
+    company_id: number;
+    currency?: string;
+    payment_method?: string;
+  }) {
     const result = await this.handleResponse<ApiResponse<TimeSeriesReportData>>(
       await this.req("/api/admin/v1/reports/time-series", "GET", undefined, params),
     );
@@ -6122,7 +6130,13 @@ export class AdminApi {
   }
 
   // OSS (One-Stop Shop) VAT report
-  async getOssReport(params: { start_date: string; end_date: string; company_id?: number; period?: OssReportPeriod }) {
+  async getOssReport(params: {
+    start_date: string;
+    end_date: string;
+    company_id?: number;
+    period?: OssReportPeriod;
+    payment_method?: string;
+  }) {
     const result = await this.handleResponse<ApiResponse<OssReportData>>(
       await this.req("/api/admin/v1/reports/oss", "GET", undefined, params),
     );

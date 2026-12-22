@@ -73,6 +73,24 @@ describe("report page fetch counts", () => {
     expect(AdminApi.prototype.getCompanies).toHaveBeenCalledTimes(1);
   });
 
+  it("SalesReportPage fetches once per payment method change and keeps it across a company change", async () => {
+    vi.spyOn(AdminApi.prototype, "getPaymentMethodTrendReport").mockResolvedValue({
+      periods: [{ methods: [{ payment_method: "lightning" }, { payment_method: "revolut" }] }],
+    } as never);
+    const spy = vi.spyOn(AdminApi.prototype, "getTimeSeriesReport").mockResolvedValue({ payments: [] } as never);
+    mount(<SalesReportPage />);
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+    expect(spy.mock.calls[0][0]).not.toHaveProperty("payment_method");
+    fireEvent.click(await screen.findByRole("button", { name: "Revolut" }));
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(2));
+    fireEvent.click(screen.getByRole("button", { name: "Lightning" }));
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(3));
+    await settle();
+    expect(spy).toHaveBeenCalledTimes(3);
+    expect(spy.mock.calls[2][0]).toMatchObject({ company_id: 7, payment_method: "lightning,revolut" });
+    expect((await screen.findByTestId("payment-method-scope")).textContent).toBe("Lightning and Revolut only");
+  });
+
   it("PaymentMethodsReportPage fetches once, then once per filter change", async () => {
     const spy = vi
       .spyOn(AdminApi.prototype, "getPaymentMethodTrendReport")

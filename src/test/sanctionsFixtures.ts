@@ -28,6 +28,15 @@ export const listsSample: { data: AdminSanctionsList[] } = {
       fetched: "2025-06-01T02:00:00Z",
       checked: "2025-06-02T02:00:00Z",
     },
+    {
+      id: 3,
+      source: "uk_ofsi",
+      version: "never loaded",
+      sha256: "",
+      entry_count: 0,
+      fetched: "1970-01-01T00:00:00Z",
+      checked: "1970-01-01T00:00:00Z",
+    },
   ],
 };
 

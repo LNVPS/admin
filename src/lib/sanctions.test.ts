@@ -52,7 +52,7 @@ describe("sanctions api", () => {
   it("parses the lists response", async () => {
     reply = listsSample;
     const lists = await api().getSanctionsLists();
-    expect(lists.map((l) => l.source)).toEqual(["eu_fsf", "ofac_sdn"]);
+    expect(lists.map((l) => l.source)).toEqual(["eu_fsf", "ofac_sdn", "uk_ofsi"]);
     expect(lists[1].entry_count).toBe(2);
   });
 

@@ -152,6 +152,22 @@ describe("SanctionsPage queue", () => {
     expect(screen.queryByRole("button", { name: "Refresh lists" })).toBeNull();
   });
 
+  it("says Never and flags a list that has never loaded", async () => {
+    grant(["sanctions::view"]);
+    renderQueue();
+    fireEvent.click(await screen.findByRole("button", { name: "Lists" }));
+    const never = (await screen.findByText("uk_ofsi")).closest("tr") as HTMLElement;
+    const neverCells = within(never).getAllByRole("cell");
+    expect(neverCells[3].textContent).toBe("Never");
+    expect(neverCells[4].textContent).toBe("Never");
+    expect(never.className).toContain("bg-yellow-900");
+    const real = screen.getByText("eu_fsf").closest("tr") as HTMLElement;
+    const realCells = within(real).getAllByRole("cell");
+    expect(realCells[3].textContent).toBe(new Date("2025-06-01T02:00:00Z").toLocaleString());
+    expect(realCells[4].textContent).toBe(new Date("2025-06-02T02:00:00Z").toLocaleString());
+    expect(real.className).not.toContain("bg-yellow-900");
+  });
+
   it("queues a refresh with update permission", async () => {
     grant(["sanctions::view", "sanctions::update"]);
     renderQueue();

@@ -296,6 +296,14 @@ function MatchLink({ paymentRef }: { paymentRef: string }) {
   );
 }
 
+export function isNeverLoaded(date: string): boolean {
+  return new Date(date).getTime() === 0;
+}
+
+export function formatListDate(date: string): string {
+  return isNeverLoaded(date) ? "Never" : new Date(date).toLocaleString();
+}
+
 function ListsTab() {
   const adminApi = useAdminApi();
   const { hasPermission } = useUserRoles();
@@ -348,12 +356,12 @@ function ListsTab() {
             </thead>
             <tbody className="divide-y divide-gray-700">
               {(data ?? []).map((l) => (
-                <tr key={l.id}>
+                <tr key={l.id} className={clsx(isNeverLoaded(l.fetched) && "bg-yellow-900 text-yellow-300")}>
                   <td className="py-2 pr-3 whitespace-nowrap text-slate-200">{l.source}</td>
                   <td className="py-2 pr-3 whitespace-nowrap font-mono text-xs">{l.version}</td>
                   <td className="py-2 pr-3 whitespace-nowrap">{l.entry_count}</td>
-                  <td className="py-2 pr-3 whitespace-nowrap">{new Date(l.fetched).toLocaleString()}</td>
-                  <td className="py-2 pr-3 whitespace-nowrap">{new Date(l.checked).toLocaleString()}</td>
+                  <td className="py-2 pr-3 whitespace-nowrap">{formatListDate(l.fetched)}</td>
+                  <td className="py-2 pr-3 whitespace-nowrap">{formatListDate(l.checked)}</td>
                 </tr>
               ))}
             </tbody>
